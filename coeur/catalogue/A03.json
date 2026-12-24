@@ -1,0 +1,21 @@
+{
+  "id": "A03",
+  "version": 1,
+  "name": "L'atrium sans fond",
+  "family": "profondeur",
+  "kind": "static",
+  "requiredAnchors": ["Atrium.Fountain", "Atrium.DeepBalconies", "Atrium.Rail.ViewA", "Atrium.Rail.ViewB"],
+  "activation": "before_player_entry",
+  "trigger": null,
+  "normalState": "Les garde-corps encadrent la fontaine visible du RDC.",
+  "anomalyState": "La fontaine disparaît et des balcons continuent au-delà de la profondeur normale.",
+  "durableSign": "La profondeur répétée, vérifiable depuis deux positions avec parallaxe latérale.",
+  "observationAnchor": "Atrium.Rail.ViewA",
+  "commitGate": "Escalator.DownstreamThreshold",
+  "persistsUntil": "visit_committed",
+  "handler": "SwapAtriumDepth",
+  "resources": ["fontaine du RDC", "anneaux de balcons lointains"],
+  "restore": "derive_depth_and_fountain_from_logical_floor",
+  "restorationTest": "Fontaine et profondeur du niveau rétablies ; balustrade et boutiques du niveau inchangées.",
+  "testLevels": [8, 4, 1]
+}

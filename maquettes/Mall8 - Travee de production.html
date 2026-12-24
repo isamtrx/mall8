@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mall8 · Travée étalon</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.5 system-ui,sans-serif; background: #19201d; color: #f0eadb; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; }
+  main { width: min(1050px,100%); margin: auto; padding: 1.5rem clamp(1rem,4vw,2rem); }
+  h1 { margin: 0; font-size: clamp(2rem,4vw,3rem); }
+  h2 { font-size: 1.2rem; margin: .6rem 0 0; }
+  p { margin: .4rem 0 .85rem; }
+  .muted { color: #c6d0c4; }
+  nav, .transport { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .6rem 0; }
+  button { font: inherit; background: #29362f; color: inherit; border: 1px solid #576d60; border-radius: .4rem; padding: .5rem .72rem; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #f4c18a; outline-offset: 3px; }
+  button[aria-pressed="true"], #play { color: #132821; background: #b6d6c1; }
+  .card { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(230px,1fr); gap: 1rem; align-items: start; }
+  figure { margin: 0; }
+  img, canvas { display: block; width: 100%; height: auto; border-radius: .45rem; }
+  figcaption { margin-top: .35rem; font-size: .9rem; color: #c6d0c4; }
+  canvas { background: #26332c; border: 1px solid #52695b; }
+  input { flex: 1; min-width: 105px; }
+  a { color: #c8e0cd; }
+  @media (max-width: 690px) { .card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mall8 · Travée étalon</h1>
+  <p class="muted">Dix mètres, à hauteur d’œil. Choisis une pose ou suis l’aller-retour de la prise.</p>
+  <nav aria-label="Poses caméra">
+    <button data-shot="0" aria-pressed="true">Départ</button>
+    <button data-shot="1" aria-pressed="false">Longe la vitrine</button>
+    <button data-shot="2" aria-pressed="false">Regarde l’atrium</button>
+    <button data-shot="3" aria-pressed="false">Approche du palier</button>
+  </nav>
+  <div class="card">
+    <figure>
+      <img id="photo" src="../visuels/production/depart.jpeg" alt="Départ à l’étage huit du centre" width="1366" height="769">
+      <figcaption id="credit">Vue d’origine. Composition de départ.</figcaption>
+    </figure>
+    <section>
+      <canvas id="plan" width="540" height="355" role="img" aria-label="Plan de la travée de dix mètres, vitrine à gauche et garde-corps à droite"></canvas>
+      <h2 id="pose"></h2>
+      <p class="muted" id="detail"></p>
+      <a href="../visuels/production-plan-maitre.png">Plan de l’étage maître fourni</a>
+    </section>
+  </div>
+  <div class="transport">
+    <button id="play">Voir le trajet de 45 s</button>
+    <label for="timeline">Temps</label>
+    <input id="timeline" type="range" min="0" max="45" value="0" step=".1">
+    <output id="time" for="timeline">0 s</output>
+  </div>
+</main>
+<script>
+  const shots = [
+    {t:0,img:'depart',title:'Départ · 0 s',note:'Le grand 8, le banc et le panneau SORTIE orientent la marche.'},
+    {t:15,img:'mannequins',title:'Vitrine · 15 s',note:'Contrôler le verre, les trois silhouettes et la profondeur de la boutique en suivant la façade.'},
+    {t:25,img:'atrium',title:'Atrium · 25 s',note:'Observer le bassin du rez-de-chaussée au-delà des garde-corps. La vue jointe montre le cas du vide sans fond.'},
+    {t:29,img:'chiffre',title:'Palier · 29 s',note:'Lire le numéro en bas depuis la dalle, puis tourner à 180° et revenir. La vue jointe montre le cas du chiffre répété.'}
+  ];
+  const track = [
+    [0,75,148,-4], [2,75,148,-4], [8,223,82,-26], [13,235,-175,-90], [16,235,-175,-90],
+    [22,336,118,-11], [25,570,145,41.35], [26,570,145,41.35],
+    [29,795,118,-5], [30,795,118,-5], [33.5,795,118,-184],
+    [44,75,148,-184], [45,75,148,-184]
+  ];
+  const plan=document.querySelector('#plan'),ctx=plan.getContext('2d');
+  const slider=document.querySelector('#timeline'),play=document.querySelector('#play');
+  let start=null,animation=null;
+  const toPixel=(x,y)=>[38+x*.45,183+y*.36];
+  const rect=(x,y,w,h,fill)=>{
+    const [px,py]=toPixel(x,y);ctx.fillStyle=fill;ctx.fillRect(px,py,w*.45,h*.36);
+  };
+  function draw(x,y,yaw){
+    ctx.clearRect(0,0,540,355);
+    rect(0,-510,1000,210,'#6d624e');rect(0,-300,1000,500,'#b8ab90');rect(0,200,1000,240,'#17372f');
+    rect(0,-302,1000,5,'#abcbbd');rect(0,198,1000,7,'#a5cfbb');
+    rect(355,-259,181,70,'#6e563c');
+    const [px,py]=toPixel(540,-145);ctx.beginPath();ctx.arc(px,py,17,0,2*Math.PI);ctx.fillStyle='#efe4c8';ctx.fill();
+    ctx.fillStyle='#243b33';ctx.font='700 18px system-ui';ctx.fillText('8',px-5,py+6);
+    ctx.fillStyle='#f0eadb';ctx.font='650 15px system-ui';ctx.fillText('Vitrine',120,42);ctx.fillText('Atrium',120,296);
+    ctx.fillStyle='#243b33';ctx.fillText('Volée',481,165);
+    const [mx,my]=toPixel(x,y),r=yaw*Math.PI/180;
+    ctx.strokeStyle='#175941';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx+32*Math.cos(r),my+28*Math.sin(r));ctx.stroke();
+    ctx.fillStyle='#f5cb92';ctx.beginPath();ctx.arc(mx,my,8,0,2*Math.PI);ctx.fill();
+  }
+  function update(t){
+    slider.value=t;document.querySelector('#time').textContent=t.toFixed(1)+' s';
+    const idx=t<8||t>=40?0:t<22?1:t<27?2:3, shot=shots[idx];
+    document.querySelector('#pose').textContent=shot.title;
+    document.querySelector('#detail').textContent=shot.note;
+    const photo=document.querySelector('#photo'),src=`../visuels/production/${shot.img}.jpeg`;
+    if(photo.getAttribute('src')!==src)photo.src=src;
+    photo.alt=shot.title;
+    document.querySelector('#credit').textContent=idx===0?'Vue d’origine. Composition de départ.':'Autre vue du cahier. Référence du détail à contrôler sur le plan maître.';
+    document.querySelectorAll('nav button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.shot)===idx)));
+    const next=track.findIndex(frame=>frame[0]>t);
+    const upper=next===-1?track.length-1:next;
+    const a=track[Math.max(0,upper-1)], b=track[upper];
+    const f=(t-a[0])/(b[0]-a[0]), blend=f*f*(3-2*f);
+    draw(a[1]+(b[1]-a[1])*blend,a[2]+(b[2]-a[2])*blend,a[3]+(b[3]-a[3])*blend);
+  }
+  function stop(){
+    cancelAnimationFrame(animation);animation=null;start=null;play.textContent='Voir le trajet de 45 s';
+  }
+  function frame(now){
+    start??=now;
+    const t=Math.min(45,(now-start)/1000);
+    update(t);
+    if(t<45)animation=requestAnimationFrame(frame);else stop();
+  }
+  play.addEventListener('click',()=>{if(animation!==null){stop();return;}play.textContent='Arrêter';animation=requestAnimationFrame(frame);});
+  slider.addEventListener('input',()=>{stop();update(Number(slider.value));});
+  document.querySelector('nav').addEventListener('click',event=>{if(event.target.dataset.shot===undefined)return;stop();update(shots[Number(event.target.dataset.shot)].t);});
+  update(0);
+</script>
+</body>
+</html>

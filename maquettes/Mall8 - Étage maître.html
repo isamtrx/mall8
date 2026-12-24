@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Mall8 · Étage maître</title>
+<style>
+  :root {
+    color-scheme: light;
+    --stone: #eeeae0;
+    --paper: #f9f6ef;
+    --ink: #1c2826;
+    --muted: #4d5a55;
+    --line: #d3cabe;
+    --petrol: #163d37;
+    --night: #201c18;
+    --focus: #a04925;
+    font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--stone); color: var(--ink); }
+  button { font: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .shell { width: min(100% - 72px, 1312px); margin-inline: auto; }
+  .top { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand strong { font: 750 24px/1 "Segoe UI", sans-serif; letter-spacing: -.075em; color: var(--petrol); }
+  .brand span { border-left: 1px solid var(--line); padding-left: 14px; color: var(--muted); font-size: .79rem; }
+  .top button { background: transparent; padding: 8px 0; border: 0; border-bottom: 1px solid var(--petrol); color: var(--petrol); text-align: left; cursor: pointer; font-size: .85rem; font-weight: 650; }
+  .intro { padding: 26px 0 24px; display: flex; justify-content: space-between; align-items: end; gap: 26px; }
+  h1, h2, p, figure { margin: 0; }
+  h1 { font: 500 clamp(2.5rem, 4.4vw, 4.3rem)/.97 Georgia, serif; letter-spacing: -.055em; }
+  .intro p { color: var(--muted); max-width: 46ch; font-size: .95rem; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 294px; gap: 19px; align-items: start; }
+  .experience, .map, .tests { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); min-width: 0; }
+  .experience { scroll-margin-top: 12px; }
+  .stage-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 12px 17px; }
+  .stage-head strong, .orientation, .map-count { font: 600 .77rem/1.4 Consolas, monospace; letter-spacing: .035em; }
+  .stage-head strong { text-transform: uppercase; }
+  .orientation, .map-count { color: var(--petrol); }
+  .view { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--night); container-type: inline-size; }
+  .view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .view[data-look="entree"] img { transform: scale(2); transform-origin: 89% 46%; }
+  .view[data-look="vitrine"] img { transform: scale(3.215); transform-origin: 27.7% 11.7%; }
+  .view[data-look="vestibule"] img { transform: scale(1.15); transform-origin: 50% 56%; }
+  .view[data-look="rue"] img { transform: scale(2.4); transform-origin: 48% 58%; }
+  .sign { pointer-events: none; position: absolute; display: grid; place-items: center; font-weight: 750; line-height: 1; text-align: center; }
+  .current-sign, .landing-sign { z-index: 1; }
+  .current-sign { left: 3.4%; bottom: 7%; padding: 5px 11px; border-radius: 2px; background: #193832; color: #faf4e5; font-size: clamp(.85rem, 3.6cqw, 1.65rem); box-shadow: 0 2px 6px #18181570; }
+  .view[data-look="palier"] .current-sign { inset: 4.7% auto auto 7.7%; width: 9.6%; height: 22.8%; padding: 0; border-radius: 0; background: linear-gradient(90deg, #a89985, #c0ad95 70%, #b6a48a); color: #174448; font-size: 11cqw; box-shadow: none; }
+  .landing-sign { inset: 57.8% auto auto 59.4%; width: 4.9%; height: 9.7%; background: #c9b99c; color: #203d31; font-size: 3.5cqw; }
+  .landing-sign[data-ground="true"] { font-size: 1.8cqw; }
+  .return-view { position: absolute; inset: 0; overflow: hidden; background: #796957; color: #fbf3e5; }
+  .return-view > * { position: absolute; }
+  .return-atrium, .return-shops, .return-ceiling, .return-floor, .return-rail { inset: 0; }
+  .return-atrium { clip-path: polygon(0 9%, 45% 36%, 47% 60%, 22% 100%, 0 100%); background: repeating-linear-gradient(169deg, transparent 0 11%, #9da19666 11.3% 12.6%, #0c272399 13% 17%), linear-gradient(132deg, #49625a, #1a332e 57%, #101e1c); }
+  .return-shops { clip-path: polygon(57% 36%, 100% 5%, 100% 100%, 57% 61%); background: repeating-linear-gradient(90deg, #2b312c 0 1%, transparent 1% 11%, #443f36 11% 12%, transparent 12% 18%), linear-gradient(157deg, #455249 0 31%, #9a8069 31.4% 68%, #625044 68.5%); }
+  .return-ceiling { clip-path: polygon(0 0, 100% 0, 57% 34%, 44% 34%); background: repeating-linear-gradient(0deg, #7a72604f 0 1px, transparent 1px 9%), radial-gradient(ellipse at 50% 2%, #efe3c9, #bba78d 70%); }
+  .return-floor { clip-path: polygon(44% 60%, 57% 60%, 100% 100%, 0 100%); background: repeating-linear-gradient(0deg, #71675f42 0 1px, transparent 1px 10%), linear-gradient(95deg, #9e8e78, #d7c6ae 62%, #b89f84); }
+  .return-rail { clip-path: polygon(0 64%, 44% 49%, 44% 52%, 0 71%); background: linear-gradient(#819189, #c2c7af 65%, #53675c); }
+  .return-door { left: 44%; top: 34%; width: 13%; height: 29%; border: clamp(2px, .48cqw, 5px) solid #d6c6ab; border-bottom: 0; border-radius: 2px 2px 0 0; background: linear-gradient(105deg, #486058, #264239 57%, #22322d); box-shadow: 0 0 0 1px #605746, 0 4px 16px #2228206b; }
+  .return-door::after { content: ""; position: absolute; right: 12%; top: 60%; width: 16%; height: 3%; background: #d7c7ad; }
+  .return-view[data-near="true"] .return-door { transform: scale(1.34); transform-origin: center bottom; }
+  .return-label { z-index: 1; padding: 4px 8px; border: 1px solid #e8dfc94d; border-radius: 3px; background: #14332dee; color: #fff8e9; font: 650 clamp(.71rem, 2.35cqw, 1.1rem)/1.35 "Segoe UI", sans-serif; white-space: nowrap; }
+  .return-label.atrium { left: 3.4%; bottom: 8%; }
+  .return-label.shops { right: 3.4%; bottom: 8%; }
+  .return-label.sas { left: 50.5%; top: 24%; transform: translateX(-50%); }
+  .return-label.walkway { left: 50.5%; bottom: 13%; transform: translateX(-50%); color: #302c23; background: #f5e7d2ef; }
+  .transition { position: absolute; z-index: 3; inset: 0; display: grid; place-content: center; gap: 8px; text-align: center; padding: 20px; background: #201c18f5; color: #fbf3e5; }
+  .transition strong { font: 500 clamp(1.45rem, 4cqw, 2.5rem)/1.15 Georgia, serif; }
+  .transition span { font-size: .86rem; color: #e8dac7; }
+  .scene-caption { padding: 14px 17px 0; }
+  .scene-labels { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 12px; }
+  .scene-caption h2 { font-size: 1.15rem; line-height: 1.24; width: fit-content; }
+  .scene-caption p { margin-top: 5px; font-size: .92rem; color: var(--muted); min-height: 1.45em; }
+  .scene-visual-note { font-size: .73rem; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 13px 17px 15px; }
+  .control { min-height: 43px; padding: 7px 13px; border: 1px solid #aeb8af; border-radius: 5px; background: transparent; color: var(--petrol); font-weight: 650; cursor: pointer; }
+  .control:hover { background: #e3ebe1; }
+  .control.primary { color: #fffaf0; background: var(--petrol); border-color: var(--petrol); }
+  .control.primary:hover { background: #21564b; }
+  .control[aria-disabled="true"] { opacity: .63; cursor: progress; }
+  .feedback { border-top: 1px solid var(--line); color: var(--petrol); min-height: 45px; font-size: .87rem; padding: 11px 17px; }
+  .feedback:empty { padding: 0; border-top: 0; min-height: 0; }
+  .map { padding: 16px 16px 14px; }
+  .map-header { display: flex; justify-content: space-between; align-items: baseline; gap: 5px 10px; }
+  .map h2 { font: 550 1.18rem/1.2 Georgia, serif; }
+  .map-count { white-space: nowrap; }
+  .map-direction { font-size: .81rem; color: var(--muted); margin: 7px 0 14px; }
+  .route { list-style: none; margin: 0; padding: 0; }
+  .route li { position: relative; display: grid; grid-template-columns: 19px minmax(0, 1fr); align-content: center; border: 1px solid transparent; gap: 0 7px; padding: 7px 9px; border-radius: 5px; min-height: 58px; }
+  .route li::before { content: ""; position: absolute; z-index: 0; top: 0; bottom: 0; left: 17px; width: 1px; background: #a6b0a7; }
+  .route li:first-child::before { top: 50%; }
+  .route li:last-child::before { bottom: 50%; }
+  .route li::after { content: ""; display: block; position: relative; z-index: 1; grid-area: 1 / 1 / 3 / 2; align-self: center; justify-self: center; width: 8px; height: 8px; border: 1px solid #62736b; border-radius: 50%; background: var(--paper); }
+  .route li[aria-current="location"] { color: var(--petrol); background: #e3ebe1; border-color: #bdc9bb; }
+  .route li[aria-current="location"]::after { width: 10px; height: 10px; border-color: var(--petrol); background: var(--petrol); }
+  .route strong { grid-column: 2; font-size: .87rem; }
+  .route small { grid-column: 2; font-size: .75rem; color: var(--muted); }
+  .rule { margin-top: 13px; padding: 12px 0 2px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  .rule strong { color: var(--petrol); }
+  .tests { margin: 18px 0 28px; }
+  .tests summary { padding: 13px 16px; font-weight: 650; color: var(--petrol); cursor: pointer; }
+  .test-content { padding: 0 16px 16px; }
+  .test-content p { margin-bottom: 10px; font-size: .88rem; color: var(--muted); }
+  .test-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tone-note { font-size: .78rem; color: var(--muted); margin-top: 12px; }
+  @media (max-width: 1050px) {
+    .shell { width: calc(100% - 44px); }
+    .layout { grid-template-columns: minmax(0, 1fr) 245px; gap: 13px; }
+    .map { padding-inline: 12px; }
+  }
+  @media (min-width: 751px) and (max-height: 850px) {
+    .shell { max-width: 1100px; }
+    .intro { padding-block: 18px; }
+  }
+  @media (max-width: 750px) {
+    .shell { width: calc(100% - 24px); }
+    .top { min-height: 54px; }
+    .brand { gap: 8px; }
+    .brand span { padding-left: 8px; }
+    .intro { display: block; padding: 19px 0 15px; }
+    .intro p { margin-top: 9px; font-size: .88rem; }
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .stage-head, .scene-caption, .controls, .feedback { padding-inline: 11px; }
+    .controls { gap: 6px; }
+    .control { padding-inline: 10px; min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<header class="top shell">
+  <div class="brand"><strong>MALL8</strong><span>Maquette de parcours</span></div>
+  <button type="button" id="open-tests">Cas d’essai <span aria-hidden="true">↓</span></button>
+</header>
+<main class="shell" id="player">
+  <div class="intro">
+    <h1>L’étage maître</h1>
+    <p>Parcourez la galerie du sas à l’escalator. Observez les repères avant de choisir une issue.</p>
+  </div>
+  <noscript>Activez JavaScript dans le navigateur pour essayer le parcours local.</noscript>
+  <div class="layout">
+    <section class="experience" id="experience" aria-labelledby="scene-title">
+      <div class="stage-head">
+        <strong id="phase">Repérage · étage +8</strong>
+        <span class="orientation" id="direction">→ Vers l’escalator</span>
+      </div>
+      <figure>
+        <div class="view" id="view">
+          <img id="scene-image" src="../visuels/production/depart.jpeg" alt="Banc et pilier numéroté à l’entrée de la galerie.">
+          <div class="return-view" id="return-view" role="img" aria-label="Schéma provisoire vers le sas. Atrium et balustrade à gauche, galerie au centre, commerces à droite et porte de service en bout." hidden>
+            <div class="return-atrium" aria-hidden="true"></div>
+            <div class="return-shops" aria-hidden="true"></div>
+            <div class="return-ceiling" aria-hidden="true"></div>
+            <div class="return-floor" aria-hidden="true"></div>
+            <div class="return-rail" aria-hidden="true"></div>
+            <div class="return-door" aria-hidden="true"></div>
+            <span class="return-label atrium" aria-hidden="true">Atrium</span>
+            <span class="return-label shops" aria-hidden="true">Commerces</span>
+            <span class="return-label walkway" aria-hidden="true">Galerie</span>
+            <span class="return-label sas" aria-hidden="true">Sas de service</span>
+          </div>
+          <span class="sign current-sign" id="current-sign" aria-hidden="true" hidden></span>
+          <span class="sign landing-sign" id="landing-sign" aria-hidden="true" hidden></span>
+          <div class="transition" id="transition" aria-hidden="true" hidden>
+            <strong id="transition-title"></strong><span id="transition-detail"></span>
+          </div>
+        </div>
+        <figcaption class="scene-caption">
+          <div class="scene-labels">
+            <h2 tabindex="-1" id="scene-title">Sas de départ</h2>
+            <span id="scene-visual-note" class="scene-visual-note">Vue de référence · provisoire</span>
+          </div>
+          <p id="scene-note">Sortez du sas pour rejoindre le banc et le pilier.</p>
+        </figcaption>
+      </figure>
+      <nav class="controls" aria-label="Déplacements dans la galerie">
+        <button class="control primary" type="button" id="forward">Avancer</button>
+        <button class="control" type="button" id="turn">Faire demi-tour</button>
+        <button class="control" type="button" id="back">Reculer</button>
+        <button class="control primary" type="button" id="witness-end" hidden>Terminer le repérage</button>
+        <button class="control primary" type="button" id="restart" hidden>Recommencer</button>
+      </nav>
+      <p class="feedback" role="status" aria-atomic="true" id="feedback"></p>
+    </section>
+    <aside class="map" aria-labelledby="map-title">
+      <div class="map-header">
+        <h2 id="map-title">Plan de la galerie</h2>
+        <span class="map-count" id="distance">≈ 40 m × 5 m</span>
+      </div>
+      <p class="map-direction" id="axis">Aller · commerces à gauche, atrium à droite</p>
+      <ol class="route" id="route"></ol>
+      <p class="rule" id="rule"><strong>Consigne du sas.</strong> Mémorisez la galerie. Si tout est normal, descendez. Si quelque chose a changé, revenez par la porte de service.</p>
+    </aside>
+  </div>
+  <details class="tests" id="tests">
+    <summary id="tests-summary">Cas d’essai de la maquette</summary>
+    <div class="test-content">
+      <p>Visites scénarisées pour la revue. Seul l’indice du petit panneau est simulé. La reprise reste en mémoire pendant l’ouverture de cette page.</p>
+      <div class="test-buttons">
+        <button type="button" class="control" id="case-witness">Départ au +8 témoin</button>
+        <button type="button" class="control" id="case-normal">+8 normal · lire le petit panneau</button>
+        <button type="button" class="control" id="case-a01">+8 A01 · lire le petit panneau</button>
+        <button type="button" class="control" id="case-error">Erreur · retour depuis un +1 normal</button>
+        <button type="button" class="control" id="case-final">Final · +1 normal avant le peigne</button>
+        <button type="button" class="control" id="case-final-a01">Final · +1 A01 au palier</button>
+        <button type="button" class="control" id="case-resume">Reprendre à l’entrée de la visite</button>
+      </div>
+      <p class="tone-note">Règle prévue pour le jeu · sans paquet, trois visites du même type au plus, sac des six identifiants conservé.</p>
+    </div>
+  </details>
+</main>
+<script>
+  "use strict";
+  const el = (id) => document.getElementById(id);
+  const images = Object.freeze({
+    start: "../visuels/production/depart.jpeg",
+    gallery: "../visuels/mall8-galerie-normale.png",
+    atrium: "../visuels/mall8-atrium-normal.png",
+    lower7: "../visuels/mall8-palier-7.png",
+    lower8: "../visuels/mall8-palier-8.png",
+    exit: "../visuels/direction-visuelle/sortie-cible.png"
+  });
+  const galleryPlan = [
+    ["Sas de départ", "Porte de service · retour"],
+    ["Banc et pilier", "0 à 8 m"],
+    ["Vitrine et rideau", "8 à 20 m"],
+    ["Atrium et fontaine", "20 à 30 m"],
+    ["Palier et escalator", "30 à 40 m · descente"]
+  ];
+  const exitPlan = [
+    ["Rez-de-chaussée", "Arrivée des étages"],
+    ["Vestibule", "Portes sur le parvis"],
+    ["Rue", "Sortie"]
+  ];
+  const scriptedA01 = Object.freeze([false, true, false, false, true, false, true, false]);
+  const sas = 0, landing = 4, comb = 5;
+  const motion = ["forward", "turn", "back", "witness-end"];
+  let state;
+  let checkpoint;
+  let routeType;
+  let currentImage;
+  let serial = 0;
+  let changing = false;
+
+  function newVisit(phase, level, a01 = false, entry = sas, facing = 1) {
+    state = { phase, level, a01, pos: entry, facing, armed: phase === "evaluated" && entry > sas, visit: ++serial };
+    checkpoint = { ...state, pos: sas, facing: 1, armed: false };
+  }
+
+  function canEndWitness() {
+    return state.phase === "witness" && state.pos === landing && state.facing === 1;
+  }
+
+  function snapshotView() {
+    if (state.phase === "ground" || state.phase === "street") {
+      const street = state.phase === "street";
+      const door = state.pos === 1;
+      return {
+        image: images.exit, look: street ? "rue" : (door ? "vestibule" : "sortie"),
+        title: street ? "Vous êtes dans la rue" : (door ? "Portes du vestibule" : "Arrivée au rez-de-chaussée"),
+        alt: "Vue de projet du vestibule et des portes vitrées ouvertes sur le parvis nocturne.",
+        note: street ? "La ronde est terminée." : (door ? "Franchissez la porte pour rejoindre la rue." : "Traversez le vestibule jusqu’aux portes vitrées.")
+      };
+    }
+
+    if (state.pos >= landing && state.facing === 1) {
+      const lower = state.a01 ? String(state.level) : (state.level === 1 ? "RDC" : String(state.level - 1));
+      const base = state.level === 8 && state.a01 ? images.lower8 : images.lower7;
+      return {
+        image: base, look: "palier", sign: state.level !== 8, lower,
+        title: state.pos === comb ? "Devant le peigne" : "Palier haut",
+        alt: "Du haut de l’escalator, grand pilier " + state.level + " et petit panneau " + lower + " au palier inférieur.",
+        note: state.phase === "witness" ? "La plaque de fin de repérage se trouve avant la première marche."
+          : (state.pos === comb ? "Le passage sous la dalle commence au-delà du peigne." : "Le petit panneau du palier inférieur se lit depuis la dalle.")
+      };
+    }
+
+    if (state.facing === -1) {
+      const atDoor = state.pos === sas;
+      const note = atDoor ? (state.armed ? "Après la porte, le couloir de service tourne hors de vue." : "Tournez-vous et quittez la zone de départ pour commencer.")
+        : "Revenez le long des mêmes repères, en direction de la porte de service.";
+      return {
+        scheme: true, look: "arriere", visualNote: "Schéma de retour · provisoire",
+        title: atDoor ? "Porte de service" : (state.pos === comb ? "Devant le peigne"
+          : (state.pos === landing ? "Palier haut" : galleryPlan[state.pos][0])),
+        note
+      };
+    }
+
+    if (state.pos === sas || state.pos === 1) {
+      const exact = state.level === 8;
+      return {
+        image: exact ? images.start : images.gallery, look: exact ? "aller" : "entree", sign: !exact,
+        title: galleryPlan[state.pos][0],
+        alt: "Entrée de galerie au niveau " + state.level + ". Le pilier et le banc donnent le point de départ.",
+        note: state.pos === sas ? "Sortez du sas pour rejoindre le banc et le pilier." : "Le numéro du pilier indique votre étage."
+      };
+    }
+    if (state.pos === 2) {
+      return {
+        image: images.lower7, look: "vitrine", visualNote: "Détail de référence · provisoire",
+        title: galleryPlan[state.pos][0],
+        alt: "Trois silhouettes en place sur leurs socles dans une vitrine. Le rideau métallique de la boutique voisine est fermé.",
+        note: "Repérez les trois silhouettes dans la vitrine et le rideau voisin."
+      };
+    }
+    return {
+      image: images.atrium, title: galleryPlan[state.pos][0],
+      alt: "Derrière la balustrade vitrée, la fontaine marque le fond de l’atrium.",
+      note: "Regardez la fontaine au fond de l’atrium, au-delà de la balustrade."
+    };
+  }
+
+  function renderPlan() {
+    const exit = state.phase === "ground" || state.phase === "street";
+    if (routeType !== exit) {
+      routeType = exit;
+      const plan = exit ? exitPlan : galleryPlan;
+      el("route").replaceChildren(...plan.map(([title, detail]) => {
+        const row = document.createElement("li");
+        const name = document.createElement("strong");
+        const note = document.createElement("small");
+        name.textContent = title;
+        note.textContent = detail;
+        row.append(name, note);
+        return row;
+      }));
+    }
+    const here = state.phase === "street" ? 2 : (exit ? state.pos : Math.min(state.pos, landing));
+    Array.from(el("route").children).forEach((row, i) => {
+      if (i === here) row.setAttribute("aria-current", "location");
+      else row.removeAttribute("aria-current");
+    });
+    el("map-title").textContent = exit ? "Itinéraire de sortie" : "Plan de la galerie";
+    el("distance").hidden = exit;
+    el("rule").hidden = exit;
+    el("axis").textContent = exit ? "Du niveau rue au parvis"
+      : (state.facing === 1 ? "Aller · commerces à gauche, atrium à droite" : "Retour · atrium à gauche, commerces à droite");
+  }
+
+  function movementLabel(relative, fallback) {
+    const step = relative * state.facing;
+    if (state.phase === "ground" && state.pos === 1 && step > 0) return "Sortir dans la rue";
+    if (state.phase !== "evaluated") return fallback;
+    if (state.pos === comb && step > 0) return "Franchir le peigne";
+    if (state.pos === sas && state.armed && step < 0) return "Franchir la porte de service";
+    return fallback;
+  }
+
+  function render(message = "", focus = false) {
+    const scene = snapshotView();
+    el("player").dataset.phase = state.phase;
+    el("player").dataset.visit = state.visit;
+    el("player").dataset.floor = state.level;
+    el("scene-title").textContent = scene.title;
+    el("scene-note").textContent = scene.note;
+    el("scene-visual-note").textContent = scene.visualNote || "Vue de référence · provisoire";
+    el("view").dataset.look = scene.look || "aller";
+    el("return-view").hidden = !scene.scheme;
+    el("return-view").dataset.near = state.pos <= 1;
+    el("scene-image").hidden = Boolean(scene.scheme);
+    if (scene.image && scene.image !== currentImage) {
+      currentImage = scene.image;
+      el("scene-image").src = currentImage;
+    }
+    el("scene-image").alt = scene.alt || "";
+    el("current-sign").hidden = !scene.sign;
+    el("current-sign").textContent = state.level;
+    el("landing-sign").hidden = !(scene.sign && scene.lower);
+    el("landing-sign").textContent = scene.lower || "";
+    el("landing-sign").dataset.ground = scene.lower === "RDC";
+    const gallery = state.phase === "witness" || state.phase === "evaluated";
+    el("phase").textContent = gallery
+      ? (state.phase === "witness" ? "Repérage" : "En ronde") + " · étage +" + state.level
+      : (state.phase === "ground" ? "Rez-de-chaussée" : "Extérieur");
+    el("direction").textContent = state.phase === "street" ? ""
+      : state.facing === 1 ? (gallery ? "→ Vers l’escalator" : "→ Vers la rue")
+      : (gallery ? "← Vers le sas" : "← Vers la galerie");
+    for (const id of ["forward", "turn", "back"]) el(id).hidden = state.phase === "street";
+    el("forward").textContent = movementLabel(1, "Avancer");
+    el("back").textContent = movementLabel(-1, "Reculer");
+    el("witness-end").hidden = !canEndWitness();
+    el("restart").hidden = state.phase !== "street";
+    el("feedback").textContent = message;
+    renderPlan();
+    if (focus) el("scene-title").focus({ preventScroll: true });
+  }
+
+  function transition(title, detail, update, message) {
+    changing = true;
+    el("transition-title").textContent = title;
+    el("transition-detail").textContent = detail;
+    el("transition").hidden = false;
+    motion.forEach((id) => el(id).setAttribute("aria-disabled", "true"));
+    window.setTimeout(() => {
+      update();
+      el("transition").hidden = true;
+      motion.forEach((id) => el(id).removeAttribute("aria-disabled"));
+      changing = false;
+      render(message, true);
+    }, 420);
+  }
+
+  function evaluate(exit) {
+    const level = state.level;
+    const correct = exit === (state.a01 ? "service" : "stairs");
+    const destination = correct ? level - 1 : 8;
+    const nextPhase = destination === 0 ? "ground" : "evaluated";
+    transition(exit === "service" ? "Virage de service" : "Sous la dalle", "Passage hors de vue · transition simulée",
+      () => newVisit(nextPhase, destination, nextPhase === "evaluated" && scriptedA01[8 - destination]),
+      !correct ? "Mauvaise issue. Retour au +8 évalué. Carillon du palier (simulé)."
+        : destination === 0 ? "Issue correcte. Vous arrivez au rez-de-chaussée. La rue est au-delà du vestibule."
+        : "Issue correcte. Arrivée au +" + destination + ".");
+  }
+
+  function move(relative) {
+    if (changing || state.phase === "street") return;
+    const step = relative * state.facing;
+    const next = state.pos + step;
+    if (state.phase === "ground") {
+      if (next === 2) {
+        transition("Dehors", "Franchissement des portes du vestibule", () => {
+          newVisit("street", 0);
+        }, "Sortie atteinte. La ronde est terminée.");
+      } else if (next >= 0) {
+        state.pos = next;
+        render();
+      }
+      return;
+    }
+    if (next < sas) {
+      if (state.phase === "evaluated" && state.armed) evaluate("service");
+      else render(state.phase === "witness" ? "Le repérage se termine au palier haut." : "Sortez d’abord du sas et revenez par la galerie.");
+      return;
+    }
+    if (next > comb) {
+      evaluate("stairs");
+      return;
+    }
+    if (state.phase === "witness" && next === comb) {
+      if (canEndWitness()) {
+        render("Utilisez « Terminer le repérage » sur la dalle du palier.");
+        el("witness-end").focus({ preventScroll: true });
+      } else {
+        render("Tournez-vous vers l’escalator pour lire la plaque de fin de repérage.");
+      }
+      return;
+    }
+    if (state.pos === sas && next > sas && state.phase === "evaluated") state.armed = true;
+    state.pos = next;
+    render();
+  }
+
+  function reset() {
+    newVisit("witness", 8);
+    render("", true);
+  }
+
+  el("open-tests").addEventListener("click", () => {
+    el("tests").open = true;
+    el("tests-summary").focus();
+  });
+  el("forward").addEventListener("click", () => move(1));
+  el("back").addEventListener("click", () => move(-1));
+  el("turn").addEventListener("click", () => {
+    if (changing || state.phase === "street") return;
+    state.facing *= -1;
+    render(state.facing === 1 ? "Vous regardez vers l’avant." : "Vous regardez en arrière.");
+  });
+  el("witness-end").addEventListener("click", () => {
+    if (changing || !canEndWitness()) return;
+    transition("Début de la ronde", "Étage +8", () => newVisit("evaluated", 8, scriptedA01[0]),
+      "Repérage terminé. Première visite évaluée au +8.");
+  });
+  el("restart").addEventListener("click", reset);
+
+  function showTestView(message) {
+    render(message, true);
+    el("experience").scrollIntoView({ block: "start" });
+  }
+  const cases = {
+    "case-witness": ["witness", 8, false, sas, 1],
+    "case-normal": ["evaluated", 8, false, landing, 1],
+    "case-a01": ["evaluated", 8, true, landing, 1],
+    "case-error": ["evaluated", 1, false, sas, -1],
+    "case-final": ["evaluated", 1, false, comb, 1],
+    "case-final-a01": ["evaluated", 1, true, landing, 1]
+  };
+  for (const [id, args] of Object.entries(cases)) {
+    el(id).addEventListener("click", () => {
+      if (changing) return;
+      newVisit(...args);
+      if (id === "case-error") state.armed = true; // Start after the tester has approached the door.
+      showTestView("Cas d’essai chargé.");
+    });
+  }
+  el("case-resume").addEventListener("click", () => {
+    if (changing) return;
+    state = { ...checkpoint };
+    showTestView("Reprise simulée. Même visite à son entrée.");
+  });
+  newVisit("witness", 8);
+  render();
+</script>
+</body>
+</html>

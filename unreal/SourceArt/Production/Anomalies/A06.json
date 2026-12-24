@@ -1,0 +1,137 @@
+{
+  "id": "A06",
+  "version": 1,
+  "name": "Le ticket de caisse",
+  "family": "objet",
+  "kind": "triggered",
+  "requiredAnchors": [
+    "Shop.Register.Printer",
+    "Shop.Register.Ticket",
+    "Gallery.Joint.Register"
+  ],
+  "activation": "on_joint_crossed",
+  "trigger": "Gallery.Joint.Register",
+  "normalState": "Un ticket court et immobile est visible derrière la vitre.",
+  "anomalyState": "L'imprimante déroule une bande jusqu'au sol.",
+  "durableSign": "La bande au sol, visible depuis la galerie après l'arrêt du moteur.",
+  "observationAnchor": "Shop.Register.View",
+  "commitGate": "Escalator.DownstreamThreshold",
+  "persistsUntil": "visit_committed",
+  "handler": "TicketRibbon",
+  "resources": [
+    "ruban sur courbe prédéfinie",
+    "caisse et imprimante",
+    "son d'impression"
+  ],
+  "restore": "restore_short_ticket_stop_motor_clear_queue",
+  "restorationTest": "Ticket court, moteur coupé, file d'événements vide.",
+  "testLevels": [
+    8,
+    4,
+    1
+  ],
+  "sourcePages": [
+    8,
+    10
+  ],
+  "editorRequiredAnchors": [
+    "Shop.Register.Printer",
+    "Shop.Register.Ticket",
+    "Gallery.Joint.Register",
+    "Shop.Register.View"
+  ],
+  "positioning": {
+    "space": "master_floor_local",
+    "levelRule": "derive_using_logical_floor",
+    "observationAnchors": [
+      "Shop.Register.View"
+    ],
+    "notes": "Le joint longe la caisse derrière la vitre. Le ruban suit une courbe d’auteur jusqu’au sol, derrière le verre et sans simulation libre. Garder la caisse et ses lumières identiques."
+  },
+  "activationRules": {
+    "scope": "active_visit_id",
+    "maxActivationsPerVisit": 1,
+    "applyBeforeExposure": false,
+    "event": "on_joint_crossed",
+    "triggerAnchor": "Gallery.Joint.Register"
+  },
+  "variant": {
+    "triggerLocation": "alongside_register",
+    "normalTicket": "short_stationary",
+    "ticketMotion": "authored_curve",
+    "reachesFloorBehindGlass": true,
+    "freePhysics": false,
+    "glassCollision": false,
+    "stableAfterMotorStops": true,
+    "preserveRegisterAndLights": true
+  },
+  "evidence": {
+    "durable": true,
+    "worksMuted": true,
+    "persistsAfterTurningAway": true,
+    "availableBeforeEitherDecision": true,
+    "sequencePairs": "same_camera_normal_and_anomaly",
+    "receipts": [],
+    "status": "awaiting_master_floor"
+  },
+  "restoration": {
+    "method": "restore_short_ticket_stop_motor_clear_queue",
+    "restoreNormalForLogicalFloor": true,
+    "properties": [
+      "short_ticket",
+      "printer_motor_audio",
+      "event_queue",
+      "subscriptions"
+    ],
+    "clearTimersAndSubscriptions": true,
+    "removeTemporaryActors": true,
+    "repeatable": true,
+    "test": "Ticket court, moteur coupé, file d'événements vide."
+  },
+  "resourceBindings": [
+    {
+      "role": "authored_ticket_ribbon_curve",
+      "required": true,
+      "assetPath": "/Game/Mall8/Demo/Geometry/TicketLong.TicketLong",
+      "state": "bound"
+    },
+    {
+      "role": "register_and_printer",
+      "required": true,
+      "assetPath": null,
+      "state": "bound",
+      "anchor": "Shop.Register.Printer"
+    },
+    {
+      "role": "printing_audio",
+      "required": true,
+      "assetPath": "/Game/Mall8/Demo/Audio/Ticket.Ticket",
+      "state": "bound"
+    }
+  ],
+  "tests": {
+    "levels": [
+      8,
+      4,
+      1
+    ],
+    "commonCases": [
+      "matched_normal_and_anomaly_before_choice",
+      "turn_away_back_and_muted",
+      "restore_or_reload_without_stale_effect",
+      "missing_binding_blocks_dev_and_shipping_falls_back",
+      "single_active_anomaly_and_single_decision"
+    ],
+    "cases": [
+      "A06_paired_near_and_far",
+      "A06_reaches_floor_after_motor_stops",
+      "A06_no_glass_clipping",
+      "A06_short_ticket_next_visit"
+    ],
+    "distanceCount": 2,
+    "frameRates": [
+      30,
+      60
+    ]
+  }
+}

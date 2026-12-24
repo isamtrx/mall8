@@ -1,0 +1,127 @@
+{
+  "id": "A01",
+  "version": 1,
+  "name": "La descente impossible",
+  "family": "signaletique",
+  "kind": "static",
+  "requiredAnchors": [
+    "Escalator.LowerLanding.Sign"
+  ],
+  "activation": "before_player_entry",
+  "trigger": null,
+  "normalState": "Le palier du bas annonce le niveau suivant (RDC au +1).",
+  "anomalyState": "Le palier du bas répète le niveau courant.",
+  "normalValue": "label_of_next_floor",
+  "anomalyValue": "label_of_current_floor",
+  "durableSign": "Le panneau inférieur, lisible en haut des marches avec le grand chiffre.",
+  "observationAnchor": "Escalator.UpperLanding.View",
+  "commitGate": "Escalator.DownstreamThreshold",
+  "persistsUntil": "visit_committed",
+  "handler": "LowerLandingSign",
+  "resources": [
+    "texte du palier inférieur",
+    "matériau distinct de celui du grand pilier"
+  ],
+  "restore": "derive_normal_value_from_logical_floor",
+  "restorationTest": "Après A01, le palier inférieur relit le niveau suivant ; le grand pilier n'a jamais changé.",
+  "testLevels": [
+    8,
+    4,
+    1
+  ],
+  "sourcePages": [
+    8,
+    9
+  ],
+  "editorRequiredAnchors": [
+    "Escalator.LowerLanding.Sign",
+    "Escalator.UpperLanding.View",
+    "Pillar.Number",
+    "Escalator.Plaque",
+    "Escalator.CombPlate",
+    "Escalator.DownstreamThreshold"
+  ],
+  "positioning": {
+    "space": "master_floor_local",
+    "levelRule": "derive_using_logical_floor",
+    "observationAnchors": [
+      "Escalator.UpperLanding.View"
+    ],
+    "notes": "Renseigner le panneau bas depuis l’étage logique. Au +1, le témoin affiche RDC, la variante affiche 1. Le pilier courant et la plaque sont des repères distincts."
+  },
+  "activationRules": {
+    "scope": "active_visit_id",
+    "maxActivationsPerVisit": 1,
+    "applyBeforeExposure": true,
+    "event": "before_player_entry",
+    "triggerAnchor": null
+  },
+  "variant": {
+    "target": "Escalator.LowerLanding.Sign",
+    "normalLabel": "label_of_next_floor",
+    "anomalyLabel": "label_of_current_floor",
+    "streetLabel": "RDC",
+    "mutatesUpperPillar": false,
+    "mutatesDecision": false
+  },
+  "evidence": {
+    "durable": true,
+    "worksMuted": true,
+    "persistsAfterTurningAway": true,
+    "availableBeforeEitherDecision": true,
+    "sequencePairs": "same_camera_normal_and_anomaly",
+    "receipts": [],
+    "status": "awaiting_master_floor"
+  },
+  "restoration": {
+    "method": "derive_normal_value_from_logical_floor",
+    "restoreNormalForLogicalFloor": true,
+    "properties": [
+      "lower_sign_text"
+    ],
+    "clearTimersAndSubscriptions": true,
+    "removeTemporaryActors": true,
+    "repeatable": true,
+    "test": "Après A01, le palier inférieur relit le niveau suivant ; le grand pilier n'a jamais changé."
+  },
+  "resourceBindings": [
+    {
+      "role": "lower_sign_text",
+      "required": true,
+      "assetPath": null,
+      "state": "bound",
+      "anchor": "Escalator.LowerLanding.Sign"
+    },
+    {
+      "role": "lower_sign_material",
+      "required": true,
+      "assetPath": "/Game/Mall8/Materials/M_Mall8Lot1_ExitEnamel.M_Mall8Lot1_ExitEnamel",
+      "state": "bound"
+    }
+  ],
+  "tests": {
+    "levels": [
+      8,
+      4,
+      1
+    ],
+    "commonCases": [
+      "matched_normal_and_anomaly_before_choice",
+      "turn_away_back_and_muted",
+      "restore_or_reload_without_stale_effect",
+      "missing_binding_blocks_dev_and_shipping_falls_back",
+      "single_active_anomaly_and_single_decision"
+    ],
+    "cases": [
+      "A01_top_bottom_8_7_vs_8_8",
+      "A01_top_bottom_1_RDC_vs_1_1",
+      "A01_readable_before_stepping_on_escalator",
+      "A01_commit_after_comb_plate"
+    ],
+    "resolution": [
+      1920,
+      1080
+    ],
+    "useShippingAntialiasingPreset": true
+  }
+}

@@ -1,0 +1,43 @@
+schema_version: "1.0"
+
+extension:
+  id: asef
+  name: "Raccord ASEF de Mall8"
+  version: "1.0.0"
+  description: "Trace Spec Kit vers SCOPE.md et les preuves, et ferme la réalisation quand une condition ASEF manque"
+  author: mall8
+  repository: https://github.com/github/spec-kit
+  license: MIT
+
+requires:
+  speckit_version: ">=1.5.0"
+
+provides:
+  commands:
+    - name: speckit.asef.trace
+      file: commands/speckit.asef.trace.md
+      description: "Vérifier la traçabilité SCOPE, spécification, tâches et preuves"
+    - name: speckit.asef.gate
+      file: commands/speckit.asef.gate.md
+      description: "Porte ASEF avant toute réalisation"
+    - name: speckit.asef.close
+      file: commands/speckit.asef.close.md
+      description: "Reporter les preuves dans ASEF après réalisation"
+
+hooks:
+  after_tasks:
+    command: speckit.asef.trace
+    optional: false
+    description: "Contrôler la traçabilité après les tâches"
+  before_implement:
+    command: speckit.asef.gate
+    optional: false
+    description: "Porte ASEF avant réalisation"
+  after_implement:
+    command: speckit.asef.close
+    optional: false
+    description: "Reporter les preuves dans ASEF"
+
+tags:
+  - "asef"
+  - "governance"

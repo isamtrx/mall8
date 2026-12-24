@@ -1,0 +1,62 @@
+# Mall8 · suivi et reprise
+
+Dernière mise à jour : 23 décembre 2026. Périmètre : [SCOPE.md](SCOPE.md). Preuves : [VALIDATION.md](VALIDATION.md).
+
+## Lot actif · R7, acceptée par L le 23 décembre (G7)
+
+Mandat de L : « corrige les vitrines, le sol et les bruits de pas », puis « installe R7 dès que la recette passe et push ».
+
+| Élément | État |
+| --- | --- |
+| Responsable | Session Claude du 23 décembre |
+| Contenu | T1 vitrines de 2,19 m, T2 sol en 4K, T3 bruits de pas. Même parcours, mêmes anomalies |
+| Fabrication | `local\mall8\Cache\ProductionDemo\r7`, script [Fabriquer-R7.ps1](local/dossiers/r7-20261223/Fabriquer-R7.ps1) |
+| Recette | Passée, 1 000 tirages ; un lancement trop lent rejoué : [recette R7](local/dossiers/r7-20261223/recette-r7.md). [contre-revue](local/dossiers/r7-20261223/contre-revue-r7.md) : conforme avec réserves |
+| Version active | `Demo-R7` ; partie et réglages de R6 copiés, originaux gardés dans `Demo-R6` |
+| Dépôt | [isamtrx/mall8](https://github.com/isamtrx/mall8), public ; `outils\Pousser.ps1` à chaque fin de lot |
+
+**Prochaine action.** R8 demandée par L sur un constat erroné (« pas muets ») : correction prête, fabrication suspendue jusqu'à sa décision. Aucun avis de L sur le volume et le rythme des pas n'est consigné ; T5 (premiers pas en retard de 0,1 à 0,2 s, [cause](local/dossiers/r8-20261223/cause-t5.md)) et les réserves de la [contre-revue](local/dossiers/r7-20261223/contre-revue-r7.md) restent ouverts. La fiche d'essai n'a pas été remplie : T010, T012 et T015 restent ouvertes. Côté agent, si L le demande : affichage des ancrages et export du journal dans la démo (T024), ombre du joueur à contrôler à l'image. Dossier ASEF : [qualification-r7-g7.json](local/dossiers/r7-20261223/qualification-r7-g7.json).
+
+## Lot précédent · R6, acceptée par L le 23 décembre (G7)
+
+Corps du joueur retiré de l'image pendant la descente. [Recette](local/dossiers/livraison-20261222/recette-r6.md), [contre-revue](local/dossiers/livraison-20261222/contre-revue-r6.md). Mall8 reste un POC (décision de L du 23 décembre).
+
+## Lot antérieur · R5, acceptée par L le 22 décembre (G7)
+
+Touches 1 à 4 sur AZERTY et ruban du ticket A06. [Recette](local/dossiers/livraison-20261222/recette-r5.md), [suite R5](local/dossiers/livraison-20261222/recette-r5-suite.md). La fiche d'essai n'a pas été remplie : T010, T012 et T015 restent ouvertes.
+
+## Lot antérieur · R4
+
+Refactorisation sans changement de parcours, fabriquée le 20 décembre, ouverte par le bouton du 21 au 22 décembre. Reprise d'une partie R3 vérifiée, contre-revue faite le 21 décembre, réserves dans [VALIDATION.md](VALIDATION.md). [Registre du lot](local/dossiers/refonte-20261214/missions.md). Une fabrication de contrôle `r4d`, sans désactiver `Fab`, donne les mêmes 14 captures.
+
+## Obstacles
+
+- Mémoire du poste : 0,9 Gio physique et 4 Gio engageables pour fabriquer.
+- Aucun équipement cible (RTX 3060), aucun second PC et aucun panel disponibles.
+- Le projet Unreal n'est pas sous Git : copier avant de modifier.
+- Espace libre très faible sur le poste de fabrication.
+
+## File de travail · cahier des charges (G1)
+
+Fonctionnalité Spec Kit : [001-demo-huitieme-etage](specs/001-demo-huitieme-etage/tasks.md). Chaque exigence y est reliée à ses tâches ; `python -B outils/verifier_speckit_asef.py` contrôle la couverture.
+
+| Mission | Tâches | Porteur | Dépend de | Chemins réservés | État | Preuve attendue | Validation humaine |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| M1 Terminer R4 | T004 | Session qui a lancé R4 | Mémoire | `local\mall8\Cache\ProductionDemo\r4c`, `local\mall8\Windows\Demo-R4` | Terminé, remplacé par R5 | Manifeste, scénarios, captures | Non |
+| M2 Essai et écoute | T010, T012, T015 | L | M1 | Aucun | À faire | Fiche d'essai | Oui |
+| M3 Recette des règles et réglages | T008, T009, T024, T026 | Pilote | M1 | `recette/Windows` | Partiel : T008, T009 et T026 faits, T024 incomplet | Reçus par scénario | Non |
+| M4 Paires des anomalies | T018 à T023 | Pilote | M1 | `recette/Windows`, dossier de preuves | Fait sur R5 et R6 | Captures appariées | Non |
+| M5 Mesures et ressources | T013, T014, T028 | Pilote | M1 | `docs/ASSETS.md` | Partiel : T013 et T014 faits, droits de la voix ouverts (T028) | Relevé, registre | Non |
+| M6 Panel et comparaison | T029, T030 | L et participants | M2 | Aucun | Bloquée | Feuilles, notes | Oui |
+| M7 Cible et second PC | T031, T032 | L | M2, matériel | Aucun | Bloquée | Traces, reçus | Oui |
+| M8 Dossier de livraison | T033 | Pilote | M3 à M7 | `VALIDATION.md` | À faire | Dossier complet | Oui (G7) |
+
+**Estimation des forks.** Zéro fork d'écriture : M3, M4 et M5 utilisent un même jeu et un même poste, qui n'admet qu'un outil lourd. Un fork au plus, en lecture seule, pour la contre-revue avant de désigner R4 puis avant M8 : deux forks distincts au total, un actif par vague, sans sous-agent. Chemin critique : M1 → M2 → corrections éventuelles → M3 et M4 → M8. M6 et M7 dépendent de moyens absents. Coût non mesuré. Au réalisé à ce jour : aucun fork ouvert pour cette fonctionnalité.
+
+## Lot secondaire · raccord Spec Kit et ASEF (20 décembre)
+
+Spécification, plan et tâches tirés du cahier, extension `asef`, contrôle `outils/verifier_speckit_asef.py`. Dossier : [qualification-claude.json](local/dossiers/speckit-20261220/qualification-claude.json) (constitution 1.1.0 ratifiée, Codex et Claude), G2, G3 et G7 en attente ; le dossier courant du portefeuille reste celui de R4. Reste à essayer : un premier passage des skills et des crochets dans Codex ou Claude. Originaux : `local\dossiers\documentation-20261220\avant-alimentation`.
+
+## Décisions attendues de L
+
+Fabriquer R8 pour le seul retard des premiers pas, ou en rester à R7. R7 publiée le 24 décembre sur décision de L ; dépense jamais décidée ([DECISIONS](docs/DECISIONS.md)).

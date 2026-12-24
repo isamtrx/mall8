@@ -1,0 +1,32 @@
+installed:
+- asef
+settings:
+  auto_execute_hooks: true
+hooks:
+  after_tasks:
+  - extension: asef
+    command: speckit.asef.trace
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Execute speckit.asef.trace?
+    description: Contrôler la traçabilité après les tâches
+    condition: null
+  before_implement:
+  - extension: asef
+    command: speckit.asef.gate
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Execute speckit.asef.gate?
+    description: Porte ASEF avant réalisation
+    condition: null
+  after_implement:
+  - extension: asef
+    command: speckit.asef.close
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Execute speckit.asef.close?
+    description: Reporter les preuves dans ASEF
+    condition: null

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "catalogueId": "Mall8.Production.Anomalies",
+  "source": {
+    "brief": "MALL8 Cahier de production V1",
+    "file": "MALL8_Cahier_de_production.pdf",
+    "pages": [
+      4,
+      7,
+      8,
+      9,
+      10,
+      13
+    ],
+    "sha256": "33a7226755cadf61bfc459c0b639eb04171bd7ada779435a25019516d3e7b979"
+  },
+  "anchorCatalogue": "ancrages.json",
+  "sheets": [
+    {
+      "id": "A01",
+      "version": 1,
+      "file": "A01.json"
+    },
+    {
+      "id": "A02",
+      "version": 1,
+      "file": "A02.json"
+    },
+    {
+      "id": "A03",
+      "version": 1,
+      "file": "A03.json"
+    },
+    {
+      "id": "A04",
+      "version": 1,
+      "file": "A04.json"
+    },
+    {
+      "id": "A05",
+      "version": 1,
+      "file": "A05.json"
+    },
+    {
+      "id": "A06",
+      "version": 1,
+      "file": "A06.json"
+    }
+  ],
+  "maxActiveAnomaliesPerVisit": 1,
+  "validDecisionGates": [
+    "Escalator.DownstreamThreshold",
+    "Sas.ReturnThreshold"
+  ],
+  "entryDisarmsReturnGate": true,
+  "descendDecisionPlacement": "beyond_comb_plate_on_lower_deck",
+  "proofAvailableBeforeDecision": true,
+  "runtime": {
+    "prepareBeforeExposure": [
+      "resolve_anchors_and_resources",
+      "restore_previous_visit",
+      "apply_normal_for_logical_floor",
+      "apply_selected_variant",
+      "arm_events_with_visit_id"
+    ],
+    "teardownOrder": [
+      "stop_events_and_audio",
+      "restore_properties",
+      "destroy_temporary_actors"
+    ],
+    "failedBinding": {
+      "development": "block",
+      "shipping": "show_and_judge_normal_before_exposure",
+      "reportActuallyPresented": true
+    },
+    "unchosenAnomalyEffects": false
+  },
+  "evidence": {
+    "status": "awaiting_master_floor",
+    "pairedSequences": "same_camera_normal_and_anomaly",
+    "reinspect": [
+      "turn_away",
+      "return_before_decision",
+      "verify_with_sound_muted"
+    ],
+    "showTurnbackBeforeDecision": true
+  }
+}

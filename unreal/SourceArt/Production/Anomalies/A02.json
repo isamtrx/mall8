@@ -1,0 +1,136 @@
+{
+  "id": "A02",
+  "version": 1,
+  "name": "Le mannequin dans l'allée",
+  "family": "silhouette",
+  "kind": "static",
+  "requiredAnchors": [
+    "Shop.Mannequin.A",
+    "Shop.Mannequin.B",
+    "Shop.Mannequin.C",
+    "Shop.Mannequin.EmptyPlinth",
+    "Gallery.Mannequin.Stand"
+  ],
+  "activation": "before_player_entry",
+  "trigger": null,
+  "normalState": "Trois silhouettes habillées derrière la vitre.",
+  "anomalyState": "L'une des trois se tient dans l'allée avec la même tenue ; son socle reste vide.",
+  "durableSign": "Le corps debout dans l'allée et le socle vide en vitrine.",
+  "observationAnchor": "Shop.Mannequin.View",
+  "commitGate": "Escalator.DownstreamThreshold",
+  "persistsUntil": "visit_committed",
+  "handler": "MoveSingleActor",
+  "resources": [
+    "mannequin habillé unique et déplaçable",
+    "socle",
+    "collision praticable des deux côtés"
+  ],
+  "restore": "restore_transform_pose_collision",
+  "restorationTest": "Pose, position et collision identiques au témoin ; aucun double du mannequin.",
+  "testLevels": [
+    8,
+    4,
+    1
+  ],
+  "sourcePages": [
+    8,
+    9
+  ],
+  "editorRequiredAnchors": [
+    "Shop.Mannequin.A",
+    "Shop.Mannequin.B",
+    "Shop.Mannequin.C",
+    "Shop.Mannequin.EmptyPlinth",
+    "Gallery.Mannequin.Stand",
+    "Shop.Mannequin.View"
+  ],
+  "positioning": {
+    "space": "master_floor_local",
+    "levelRule": "derive_using_logical_floor",
+    "observationAnchors": [
+      "Shop.Mannequin.View"
+    ],
+    "notes": "Placer trois mannequins et leurs socles entièrement derrière la vitre en visite normale. Réutiliser un seul des acteurs, debout au centre de l’allée, avec ses pieds au sol et une ombre. Garder du passage de chaque côté si le gabarit le permet."
+  },
+  "activationRules": {
+    "scope": "active_visit_id",
+    "maxActivationsPerVisit": 1,
+    "applyBeforeExposure": true,
+    "event": "before_player_entry",
+    "triggerAnchor": null
+  },
+  "variant": {
+    "normalFiguresBehindGlass": 3,
+    "actorsRelocated": 1,
+    "duplicateActorsCreated": 0,
+    "keepOriginalOutfit": true,
+    "emptyOriginalPlinth": true,
+    "target": "Gallery.Mannequin.Stand",
+    "feetOnFloor": true,
+    "castsContactShadow": true,
+    "freePassage": "both_sides_when_gauge_allows"
+  },
+  "evidence": {
+    "durable": true,
+    "worksMuted": true,
+    "persistsAfterTurningAway": true,
+    "availableBeforeEitherDecision": true,
+    "sequencePairs": "same_camera_normal_and_anomaly",
+    "receipts": [],
+    "status": "awaiting_master_floor"
+  },
+  "restoration": {
+    "method": "restore_transform_pose_collision",
+    "restoreNormalForLogicalFloor": true,
+    "properties": [
+      "transform",
+      "pose",
+      "collision"
+    ],
+    "clearTimersAndSubscriptions": true,
+    "removeTemporaryActors": true,
+    "repeatable": true,
+    "test": "Pose, position et collision identiques au témoin ; aucun double du mannequin."
+  },
+  "resourceBindings": [
+    {
+      "role": "movable_dressed_mannequin",
+      "required": true,
+      "assetPath": null,
+      "state": "bound",
+      "anchor": "Shop.Mannequin.B"
+    },
+    {
+      "role": "display_plinth",
+      "required": true,
+      "assetPath": null,
+      "state": "bound",
+      "anchor": "Shop.Mannequin.EmptyPlinth"
+    }
+  ],
+  "tests": {
+    "levels": [
+      8,
+      4,
+      1
+    ],
+    "commonCases": [
+      "matched_normal_and_anomaly_before_choice",
+      "turn_away_back_and_muted",
+      "restore_or_reload_without_stale_effect",
+      "missing_binding_blocks_dev_and_shipping_falls_back",
+      "single_active_anomaly_and_single_decision"
+    ],
+    "cases": [
+      "A02_unique_actor_same_outfit",
+      "A02_grounded_feet_and_visible_shadow",
+      "A02_passage_gauge",
+      "A02_empty_original_plinth"
+    ],
+    "angles": [
+      "outbound",
+      "return",
+      "through_side_glazing"
+    ]
+  }
+}

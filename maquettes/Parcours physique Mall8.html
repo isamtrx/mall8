@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mall8 · Parcours physique</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #f0e9da; background: #171b1b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1240px; margin: auto; padding: 2rem clamp(1rem, 3vw, 2.5rem); }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.7rem); margin: 0 0 .35rem; }
+    h2 { font-size: 1.3rem; margin: 0 0 .6rem; }
+    p { line-height: 1.55; margin: 0 0 1rem; }
+    .hint { color: #c4c6b8; }
+    figure { margin: 1.5rem 0; }
+    img { display: block; width: 100%; height: auto; border: 1px solid #48514d; border-radius: .7rem; }
+    .test { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 24rem); gap: 1.25rem; }
+    .card { padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid #49534d; background: #222827; border-radius: .65rem; }
+    .repere { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-bottom: 1rem; }
+    .repere > div { background: #19201e; border: 1px solid #536a60; padding: .55rem .85rem; border-radius: .35rem; }
+    .repere small { display: block; color: #c4c6b8; }
+    .repere strong { font-size: 1.5rem; }
+    .buttons { display: flex; flex-wrap: wrap; gap: .55rem; margin: .85rem 0; }
+    button { font: inherit; background: #2e3934; color: #f0e9da; cursor: pointer; border: 1px solid #65776e; padding: .55rem .8rem; border-radius: .35rem; }
+    button:hover, button[aria-pressed="true"] { background: #3b5449; }
+    button:focus-visible { outline: 2px solid #f0c482; outline-offset: 3px; }
+    button.primary { color: #17241d; background: #9dc8b5; border-color: #9dc8b5; font-weight: 650; }
+    [hidden] { display: none !important; }
+    .observation { min-height: 5rem; margin: 1rem 0 .5rem; }
+    .position { color: #edc38f; }
+    dl { margin: 0; }
+    dt { font-weight: 700; }
+    dd { margin: .25rem 0 .8rem; color: #c4c6b8; }
+    @media (max-width: 760px) { .test { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Mall8 · Parcours physique</h1>
+  <p class="hint">Essaie une descente, remonte après l’arrivée et vérifie le changement d’étage. Au 7, au 6 et au 5, le décor présente une anomalie différente.</p>
+  <figure><img src="../visuels/parcours-physique-mall8.png" alt="Plan d’un palier avec les piliers en rive et coupe d’une volée avec le numéro visible depuis le haut."></figure>
+  <section class="test" aria-label="Essai du parcours">
+    <article class="card">
+      <div class="repere" aria-live="polite">
+        <div><small>Étage courant</small><strong id="floor">8</strong></div>
+        <div id="arrival"><small>Chiffre au bas de la volée</small><strong id="number">7</strong></div>
+      </div>
+      <p class="position" id="position">Palier haut</p>
+      <div id="views" class="buttons" aria-label="Vues du palier">
+        <button type="button" data-view="gallery">Galerie</button>
+        <button type="button" data-view="atrium">Atrium</button>
+        <button type="button" data-view="escalator" aria-pressed="true">Escalator</button>
+      </div>
+      <p id="observation" class="observation" aria-live="polite"></p>
+      <div class="buttons" id="actions">
+        <button type="button" id="advance" class="primary">Engager la volée</button>
+        <button type="button" id="retreat">Faire demi-tour</button>
+        <button type="button" id="reset">Repartir du 8</button>
+      </div>
+      <p class="hint" id="feedback" aria-live="polite"></p>
+    </article>
+    <aside class="card" aria-label="Composants du parcours proposé">
+      <h2>Repères du parcours</h2>
+      <dl>
+        <dt>Palier et signalétique</dt><dd>Les piliers dégagent l’axe et le chiffre du bas se lit depuis l’entrée de la volée.</dd>
+        <dt>Volée et garde-corps</dt><dd>On peut s’arrêter et remonter. Les garde-corps protègent le passage jusque sur le palier.</dd>
+        <dt>Seuil sur la dalle</dt><dd>La décision est prise après la descente. En remontant, l’indicateur retrouve l’étage où l’on revient.</dd>
+        <dt>Passage de demi-tour</dt><dd>Le retour traverse un sas dont le virage coupe la vue sur le palier. Une erreur ramène au 8.</dd>
+      </dl>
+    </aside>
+  </section>
+</main>
+<script>
+  const variants = { 7: 'number', 6: 'gallery', 5: 'atrium' };
+  const floor = document.querySelector('#floor');
+  const arrival = document.querySelector('#arrival');
+  const number = document.querySelector('#number');
+  const position = document.querySelector('#position');
+  const views = document.querySelector('#views');
+  const observation = document.querySelector('#observation');
+  const advance = document.querySelector('#advance');
+  const retreat = document.querySelector('#retreat');
+  const feedback = document.querySelector('#feedback');
+  let state = { floor: 8, place: 'upper', view: 'escalator', fromFlight: false };
+
+  function reset(message = '') {
+    state = { floor: 8, place: 'upper', view: 'escalator', fromFlight: false };
+    feedback.textContent = message;
+    render();
+  }
+
+  function enterLower(fromFlight) {
+    state = { floor: state.floor - 1, place: 'arrival', view: 'escalator', fromFlight };
+    render();
+  }
+
+  function render() {
+    const variant = variants[state.floor] || 'normal';
+    const hasView = state.place === 'upper';
+    const atExit = state.place === 'exit';
+    const ground = state.floor === 0;
+    const canReadNumber = (hasView && state.view === 'escalator') || state.place === 'flight';
+    floor.textContent = state.floor === 0 ? '0 · RDC' : state.floor;
+    arrival.hidden = !canReadNumber;
+    number.textContent = variant === 'number' ? state.floor : state.floor - 1;
+    views.hidden = !hasView;
+    for (const button of views.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', button.dataset.view === state.view);
+    }
+    const description = {
+      gallery: variant === 'gallery' ? 'Un mannequin se tient hors de la vitrine.' : 'Les mannequins restent derrière le verre et le couloir est dégagé.',
+      atrium: variant === 'atrium' ? 'Le puits se poursuit sous le rez-de-chaussée.' : 'Les balcons s’ouvrent sur le bassin visible en bas.',
+      escalator: 'Le chiffre sur la paroi du palier inférieur se lit depuis le haut de la volée.'
+    };
+    const places = {
+      upper: ['Palier haut', description[state.view], 'Engager la volée', 'Faire demi-tour'],
+      flight: ['Sur la volée', 'Le joueur reste à cet étage pendant la descente. Il peut remonter avant de s’engager.', 'Franchir le seuil sur la dalle', 'Remonter au palier haut'],
+      service: ['Dans le sas', 'Le virage masque les deux paliers. Le joueur continue à pied.', 'Passer le virage', 'Revenir au palier'],
+      arrival: ['Palier d’arrivée', ground ? 'Le passage mène au vestibule et à la porte vitrée.' : 'Le couloir longe la balustrade jusqu’au départ de la volée suivante.',
+                ground ? 'Franchir la sortie' : 'Rejoindre la volée suivante', 'Remonter la volée précédente'],
+      exit: ['Parvis', 'La partie se termine une fois au-delà des portes du vestibule.', '', '']
+    };
+    const [where, caption, forward, backward] = places[state.place];
+    position.textContent = where;
+    observation.textContent = caption;
+    advance.textContent = forward;
+    retreat.textContent = backward;
+    advance.hidden = atExit;
+    retreat.hidden = atExit || (state.place === 'arrival' && !state.fromFlight);
+  }
+
+  for (const button of views.querySelectorAll('button')) {
+    button.addEventListener('click', () => { state.view = button.dataset.view; render(); });
+  }
+  advance.addEventListener('click', () => {
+    feedback.textContent = '';
+    if (state.place === 'upper') state.place = 'flight';
+    else if (state.place === 'flight') {
+      if (variants[state.floor]) return reset('Ce passage présentait une anomalie. Retour au 8.');
+      return enterLower(true);
+    } else if (state.place === 'service') {
+      if (!variants[state.floor]) return reset('Le passage était normal. Retour au 8.');
+      return enterLower(false);
+    } else if (state.place === 'arrival') state.place = state.floor === 0 ? 'exit' : 'upper';
+    render();
+  });
+  retreat.addEventListener('click', () => {
+    feedback.textContent = '';
+    if (state.place === 'upper') state.place = 'service';
+    else if (state.place === 'arrival') {
+      state.floor++;
+      state.place = 'upper';
+      state.view = 'escalator';
+      state.fromFlight = false;
+      feedback.textContent = 'La remontée vient de rejoindre le palier précédent.';
+    } else state.place = 'upper';
+    render();
+  });
+  document.querySelector('#reset').addEventListener('click', () => reset());
+  render();
+</script>
+</body>
+</html>

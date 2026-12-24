@@ -1,0 +1,98 @@
+#pragma once
+
+// Rename to Mall8AnomalyDefinition.h in the runtime module once the master map is ready.
+#include "CoreMinimal.h"
+#include "Engine/DataAsset.h"
+#include "UObject/SoftObjectPath.h"
+#include "Mall8AnomalyDefinition.generated.h"
+
+UENUM(BlueprintType)
+enum class EMall8AnomalyActivation : uint8
+{
+    BeforePlayerEntry,
+    OnJointCrossed,
+};
+
+USTRUCT(BlueprintType)
+struct FMall8AnomalyResource
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Mall8")
+    FName Role;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Mall8")
+    FSoftObjectPath Asset;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Mall8")
+    bool bRequired = true;
+};
+
+UCLASS(BlueprintType)
+class MALL8ESCALATOR_API UMall8AnomalyDefinition : public UPrimaryDataAsset
+{
+    GENERATED_BODY()
+
+public:
+    virtual FPrimaryAssetId GetPrimaryAssetId() const override
+    {
+        return StableId.IsNone() ? FPrimaryAssetId() : FPrimaryAssetId(TEXT("Mall8Anomaly"), StableId);
+    }
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Identity")
+    FName StableId;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Identity", meta = (ClampMin = "1"))
+    int32 SchemaVersion = 1;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Identity")
+    FName Family;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Identity")
+    FText DisplayName;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Placement")
+    TArray<FName> RequiredAnchors;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Placement")
+    TArray<FName> ObservationAnchors;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Placement", meta = (MultiLine = "true"))
+    FText PositioningRule;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Activation")
+    EMall8AnomalyActivation Activation = EMall8AnomalyActivation::BeforePlayerEntry;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Activation")
+    FName TriggerAnchor;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Activation")
+    FName HandlerId;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Activation")
+    TSoftClassPtr<UObject> HandlerClass;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect", meta = (MultiLine = "true"))
+    FText NormalState;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect", meta = (MultiLine = "true"))
+    FText AnomalyState;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect", meta = (MultiLine = "true"))
+    FText DurableSign;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect", meta = (MultiLine = "true"))
+    FString VariantParametersJson;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Resources", meta = (AssetBundles = "Anomaly"))
+    TArray<FMall8AnomalyResource> Resources;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Restoration")
+    TArray<FName> RestoreProperties;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Restoration", meta = (MultiLine = "true"))
+    FText RestorationTest;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Test")
+    TArray<int32> TestLevels;
+};

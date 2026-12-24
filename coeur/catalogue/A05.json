@@ -1,0 +1,23 @@
+{
+  "id": "A05",
+  "version": 1,
+  "name": "L'annonce de fermeture",
+  "family": "annonce",
+  "kind": "triggered",
+  "requiredAnchors": ["Ceiling.Speaker", "Gallery.Panel.Service", "Gallery.Joint.Announcement"],
+  "activation": "on_joint_crossed",
+  "trigger": "Gallery.Joint.Announcement",
+  "normalState": "Le panneau double-face indique « Service de nuit ».",
+  "anomalyState": "L'annonce dit que le dernier client est parti ; le panneau affiche « Étage vide · 0 personne ».",
+  "normalValue": "Service de nuit",
+  "anomalyValue": "Étage vide · 0 personne",
+  "durableSign": "Le texte du panneau, lisible à l'aller et au retour, à volume nul.",
+  "observationAnchor": "Gallery.Panel.Service",
+  "commitGate": "Escalator.DownstreamThreshold",
+  "persistsUntil": "visit_committed",
+  "handler": "ClosingAnnouncement",
+  "resources": ["carillon", "voix originale filtrée plafond", "sous-titre descriptif", "panneau double-face"],
+  "restore": "reset_panel_stop_speaker_cancel_timers",
+  "restorationTest": "Panneau « Service de nuit », haut-parleur silencieux, aucune temporisation.",
+  "testLevels": [8, 4, 1]
+}

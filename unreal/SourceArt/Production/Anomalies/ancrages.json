@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "scope": "master_floor",
+  "note": "Chaque identifiant doit être résolu sur l’étage maître. La présence d’un objet similaire dans la travée Lot 1 ou dans le niveau historique ne constitue pas un ancrage.",
+  "anchors": [
+    "Pillar.Number",
+    "Sas.ReturnThreshold",
+    "Escalator.UpperLanding.View",
+    "Escalator.LowerLanding.Sign",
+    "Escalator.CombPlate",
+    "Escalator.DownstreamThreshold",
+    "Shop.Mannequin.A",
+    "Shop.Mannequin.B",
+    "Shop.Mannequin.C",
+    "Shop.Mannequin.EmptyPlinth",
+    "Shop.Mannequin.View",
+    "Gallery.Mannequin.Stand",
+    "Atrium.Rail.ViewA",
+    "Atrium.Rail.ViewB",
+    "Atrium.Fountain",
+    "Atrium.DeepBalconies",
+    "Shop.Curtain",
+    "Shop.Curtain.View",
+    "Gallery.Joint.Curtain",
+    "Ceiling.Speaker",
+    "Gallery.Panel.Service",
+    "Gallery.Joint.Announcement",
+    "Shop.Register.Printer",
+    "Shop.Register.Ticket",
+    "Shop.Register.View",
+    "Gallery.Joint.Register",
+    "Escalator.Plaque",
+    "Atrium.Floor.RDC",
+    "Shop.Curtain.InteriorSign",
+    "Gallery.Panel.Service.ViewA",
+    "Gallery.Panel.Service.ViewB"
+  ],
+  "anchorStates": {
+    "Pillar.Number": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Pillar.Number"
+      }
+    },
+    "Sas.ReturnThreshold": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Sas.ReturnThreshold"
+      }
+    },
+    "Escalator.UpperLanding.View": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Escalator.UpperLanding.View"
+      }
+    },
+    "Escalator.LowerLanding.Sign": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Escalator.LowerLanding.Sign"
+      }
+    },
+    "Escalator.CombPlate": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Escalator.CombPlate"
+      }
+    },
+    "Escalator.DownstreamThreshold": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Escalator.DownstreamThreshold"
+      }
+    },
+    "Shop.Mannequin.A": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Shop.Mannequin.A"
+      }
+    },
+    "Shop.Mannequin.B": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Shop.Mannequin.B"
+      }
+    },
+    "Shop.Mannequin.C": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Shop.Mannequin.C"
+      }
+    },
+    "Shop.Mannequin.EmptyPlinth": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Shop.Mannequin.EmptyPlinth"
+      }
+    },
+    "Shop.Mannequin.View": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Shop.Mannequin.View"
+      }
+    },
+    "Gallery.Mannequin.Stand": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Gallery.Mannequin.Stand"
+      }
+    },
+    "Atrium.Rail.ViewA": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Atrium.Rail.ViewA"
+      }
+    },
+    "Atrium.Rail.ViewB": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Atrium.Rail.ViewB"
+      }
+    },
+    "Atrium.Fountain": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Atrium.Fountain"
+      }
+    },
+    "Atrium.DeepBalconies": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Atrium.DeepBalconies"
+      }
+    },
+    "Shop.Curtain": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Shop.Curtain"
+      }
+    },
+    "Shop.Curtain.View": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Shop.Curtain.View"
+      }
+    },
+    "Gallery.Joint.Curtain": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Gallery.Joint.Curtain"
+      }
+    },
+    "Ceiling.Speaker": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Ceiling.Speaker"
+      }
+    },
+    "Gallery.Panel.Service": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Gallery.Panel.Service"
+      }
+    },
+    "Gallery.Joint.Announcement": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Gallery.Joint.Announcement"
+      }
+    },
+    "Shop.Register.Printer": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Shop.Register.Printer"
+      }
+    },
+    "Shop.Register.Ticket": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Shop.Register.Ticket"
+      }
+    },
+    "Shop.Register.View": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Shop.Register.View"
+      }
+    },
+    "Gallery.Joint.Register": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Gallery.Joint.Register"
+      }
+    },
+    "Escalator.Plaque": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Escalator.Plaque"
+      }
+    },
+    "Atrium.Floor.RDC": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Atrium.Floor.RDC"
+      }
+    },
+    "Shop.Curtain.InteriorSign": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Shop.Curtain.InteriorSign"
+      }
+    },
+    "Gallery.Panel.Service.ViewA": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Gallery.Panel.Service.ViewA"
+      }
+    },
+    "Gallery.Panel.Service.ViewB": {
+      "state": "placed",
+      "binding": {
+        "map": "/Game/Mall8/Demo/Mall8Demo",
+        "actorTag": "Gallery.Panel.Service.ViewB"
+      }
+    }
+  }
+}

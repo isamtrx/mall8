@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "extensions": {
+    "asef": {
+      "version": "1.0.0",
+      "source": "local",
+      "manifest_hash": "sha256:29942a0727ae0e2a002ced1ccd680e5adada7daa1068427bd17630e1b6ae9960",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "codex": [
+          "speckit.asef.trace",
+          "speckit.asef.gate",
+          "speckit.asef.close"
+        ],
+        "claude": [
+          "speckit.asef.trace",
+          "speckit.asef.gate",
+          "speckit.asef.close"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-20T13:43:39.786125+00:00"
+    }
+  }
+}

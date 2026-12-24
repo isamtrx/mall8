@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mall8 · Un seul atrium</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; color: #f0ecdd; background: #171d1b; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; }
+  main { width: min(1120px, 100%); margin: auto; padding: 1.5rem clamp(1rem, 3.5vw, 2rem); }
+  h1 { margin: 0; line-height: 1.12; font-size: clamp(2rem, 4vw, 3rem); }
+  h2 { font-size: 1.08rem; margin: 0 0 .4rem; }
+  p { margin: .4rem 0 1rem; }
+  .muted { color: #c3cdc2; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(255px, .7fr); gap: 1rem; align-items: start; }
+  .bar, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .7rem 0; }
+  button, select { font: inherit; color: inherit; background: #28352f; border: 1px solid #53675c; border-radius: .4rem; padding: .48rem .7rem; }
+  button { cursor: pointer; }
+  button:focus-visible, select:focus-visible { outline: 2px solid #f2bf87; outline-offset: 3px; }
+  button:hover, button[aria-pressed="true"] { border-color: #9dc5ad; background: #3a5549; }
+  button.primary { color: #14281e; background: #b7d6bf; border-color: #b7d6bf; font-weight: 650; }
+  button:disabled { opacity: .48; cursor: default; }
+  .plan { width: 100%; height: auto; display: block; border: 1px solid #4d6358; border-radius: .55rem; background: #222d28; }
+  article { padding: .85rem 1rem; background: #222d28; border: 1px solid #46594f; border-radius: .55rem; }
+  figure { margin: .55rem 0 .75rem; }
+  figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: .35rem; }
+  figcaption { color: #c0cbbc; font-size: .85rem; margin-top: .25rem; }
+  .feedback { min-height: 1.5rem; color: #f3cb92; }
+  .number { display: inline-block; font-size: 1.55rem; font-weight: 700; min-width: 2.4rem; text-align: center; background: #345b4d; border-radius: .35rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  a { color: #c3dfca; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mall8 · Un seul atrium</h1>
+  <p class="muted">Au palier, les trois indices sont à portée de regard. Suis la galerie jusqu’au rez-de-chaussée.</p>
+  <div class="bar">
+    <label for="course">Parcours</label>
+    <select id="course">
+      <option value="normal">Passages normaux</option>
+      <option value="mixed">Parcours avec anomalies</option>
+    </select>
+    <button id="restart">Repartir du 8</button>
+  </div>
+  <div class="layout">
+    <section>
+      <canvas class="plan" id="plan" width="651" height="672" role="img" aria-label="Plan du palier avec deux volées, les balcons, l’escalier de service et la sortie."></canvas>
+      <p class="muted" id="path-caption"></p>
+    </section>
+    <article>
+      <h2 id="floor"></h2>
+      <nav aria-label="Observer depuis le palier">
+        <button data-view="gallery" aria-pressed="true">Vitrine</button>
+        <button data-view="atrium" aria-pressed="false">Balcon</button>
+        <button data-view="stair" aria-pressed="false">Escalator</button>
+      </nav>
+      <figure id="reference">
+        <img id="photo" width="1672" height="941" src="../visuels/mall8-galerie-normale.png" alt="">
+        <figcaption>Image de référence pour l’observation</figcaption>
+      </figure>
+      <p id="landing" hidden>Numéro au palier inférieur <span class="number" id="lower"></span></p>
+      <p id="view-note"></p>
+      <div class="bar" id="decisions">
+        <button class="primary" id="descend">Descendre</button>
+        <button id="turn">Faire demi-tour</button>
+        <button class="primary" id="exit" hidden>Franchir le vestibule</button>
+      </div>
+      <p class="feedback" role="status" id="status"></p>
+      <details>
+        <summary>Comparer le tracé</summary>
+        <p>Les deux volées publiques se rejoignent sur un palier. Le balcon regarde toujours le même atrium. Le retour emprunte un escalier de service derrière les commerces.</p>
+        <a href="../visuels/plan-mall8-continuite.png">Voir le plan comparatif</a>
+      </details>
+    </article>
+  </div>
+</main>
+<script>
+  const floorLabel = document.querySelector('#floor');
+  const course = document.querySelector('#course');
+  const caption = document.querySelector('#path-caption');
+  const status = document.querySelector('#status');
+  const photo = document.querySelector('#photo');
+  const figure = document.querySelector('#reference');
+  const viewNote = document.querySelector('#view-note');
+  const landing = document.querySelector('#landing');
+  const lower = document.querySelector('#lower');
+  const descend = document.querySelector('#descend');
+  const turn = document.querySelector('#turn');
+  const exit = document.querySelector('#exit');
+  const nav = document.querySelector('nav');
+  const plan = document.querySelector('#plan');
+  const ctx = plan.getContext('2d');
+  const variants = ['atrium','repeat','gallery','atrium','normal','normal','normal','gallery'];
+  let floor = 8, scene = 'gallery', won = false;
+  const anomaly = () => floor && course.value === 'mixed' ? variants[8 - floor] : 'normal';
+  const scale = 18.6, planLeft = 156, planTop = 41;
+  const point = ([x,y]) => [planLeft+x*scale,planTop+(28-y)*scale];
+
+  function box(x, y, w, h, color) {
+    const [px,py] = point([x,y+h]);
+    ctx.fillStyle = color; ctx.fillRect(px,py,w*scale,h*scale);
+  }
+  function label(x,y,text,color='#14271f') {
+    const [px,py] = point([x,y]);
+    ctx.fillStyle=color; ctx.font='600 15px system-ui'; ctx.textAlign='center';
+    ctx.fillText(text,px,py);
+  }
+  function path(points,color,dashes=[]) {
+    ctx.beginPath();
+    points.forEach((value,i) => {
+      const xy=point(value);
+      if (i===0) ctx.moveTo(...xy); else ctx.lineTo(...xy);
+    });
+    ctx.strokeStyle=color; ctx.lineWidth=4; ctx.lineJoin='round'; ctx.setLineDash(dashes); ctx.stroke(); ctx.setLineDash([]);
+    const end=point(points.at(-1)), prior=point(points.at(-2));
+    const angle=Math.atan2(end[1]-prior[1],end[0]-prior[0]);
+    ctx.beginPath(); ctx.moveTo(...end);
+    for (const sign of [-1,1]) ctx.lineTo(end[0]-12*Math.cos(angle+sign*.52),end[1]-12*Math.sin(angle+sign*.52));
+    ctx.closePath(); ctx.fillStyle=color; ctx.fill();
+  }
+  function dot(location,color,radius=6) {
+    ctx.beginPath(); ctx.arc(...point(location),radius,0,Math.PI*2); ctx.fillStyle=color; ctx.fill();
+  }
+  function draw() {
+    ctx.clearRect(0,0,plan.width,plan.height);
+    box(0,0,18,28,'#b4ab92');
+    box(3.5,7.5,11,19.5,'#19392f');
+    box(3.5,7.41,11,.16,'#9bceb6');
+    for (const x of [.3,16.2]) for (const y of [8,13,18,23]) box(x,y,1.5,3.55,'#776c57');
+    if (anomaly() !== 'atrium' || scene !== 'atrium') dot([9,17.1],'#77a696',25);
+    label(9,24.4,'Atrium commun','#e1e9d8');
+    const even = floor % 2 === 0;
+    for (const [start,lane] of [[4.2,1.75],[8,4.2]]) {
+      box(start,lane-1.05,5.6,2.1,'#21392f');
+      for (let x=start+.32; x<start+5.55; x+=.31) box(x,lane-1.05,.043,2.1,'#7e9684');
+    }
+    box(1.2,-4.8,13.8,4.8,'#46594b');
+    box(15.05,-1.35,2.6,3.9,'#667c66');
+    label(8.15,-3.6,'Escalier de service','#f0e2c7');
+    label(16.34,.25,'Vestibule','#182b22');
+    if (floor===0) {
+      path([[7.25,4.2],[7.25,6.45],[14.45,6.45],[15.9,3.6],[16.4,-1.35]],'#127556');
+      dot(won ? [16.4,-3.25] : [7.25,4.2],'#eed69a',8);
+      return;
+    }
+    const y = even ? 1.75 : 4.2;
+    const side = even ? 3.35 : 14.45;
+    const far = even ? 9.8 : 8;
+    const arrival = even ? [7.25,4.2] : [10.55,1.75];
+    const balcony = [even ? 7.25 : 14.25,6.7];
+    path([arrival,[side,arrival[1]],[side,y],[far,y]],'#167653');
+    path(even ? [arrival,balcony] : [arrival,[side,arrival[1]],[side,6.4],balcony],'#ae662d',[7,5]);
+    const entry = even ? 2.4 : 14.45;
+    path([[side,y],[entry,.55],[entry,-2.5],[even?8:9.6,-2.5]],'#bf654e',[7,5]);
+    label(even?11.33:6.25,y,`Vers ${floor-1}`);
+    label(balcony[0],7.02,'Balcon');
+    const marker = scene==='atrium' ? balcony : scene==='stair' ? [side,y] : arrival;
+    dot(marker,'#fce2a1',8);
+  }
+  function render() {
+    floorLabel.textContent = floor ? `Palier du ${floor}` : 'Rez-de-chaussée';
+    caption.textContent = floor
+      ? 'La volée suivante est visible à l’arrivée. Quelques pas suffisent pour regarder dans l’atrium.'
+      : 'La galerie de l’atrium mène au vestibule et au parvis.';
+    nav.hidden = descend.hidden = turn.hidden = floor===0;
+    exit.hidden = floor!==0;
+    exit.disabled = won;
+    landing.hidden = floor===0 || scene!=='stair';
+    figure.hidden = floor>0 && scene==='stair';
+    if (floor===0) {
+      photo.src='../visuels/direction-visuelle/sortie-cible.png'; photo.alt='Vestibule vitré donnant sur le parvis';
+      viewNote.textContent='Le même atrium sert de repère jusqu’à l’entrée du vestibule.';
+    } else if (scene==='gallery') {
+      photo.src=anomaly()==='gallery' ? '../visuels/mall8-galerie-anomalie.png' : '../visuels/mall8-galerie-normale.png';
+      photo.alt='Galerie commerçante vue depuis le palier';
+      viewNote.textContent='La vitrine et la galerie sont visibles depuis le point d’arrivée.';
+    } else if (scene==='atrium') {
+      photo.src=anomaly()==='atrium' ? '../visuels/mall8-atrium-anomalie.png' : '../visuels/mall8-atrium-normal.png';
+      photo.alt='Vue depuis le garde-corps de l’atrium';
+      viewNote.textContent='Le balcon donne sur le même vide et permet d’inspecter le fond.';
+    } else {
+      lower.textContent=anomaly()==='repeat' ? floor : floor-1;
+      viewNote.textContent='Le chiffre est visible avant d’engager la volée.';
+    }
+    nav.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.view===scene)));
+    draw();
+  }
+  function restart(message='') {
+    floor=8; scene='gallery'; won=false;
+    status.textContent=message;
+    render();
+  }
+  function choose(action) {
+    if (!floor) return;
+    if ((action==='descend') !== (anomaly()==='normal')) {
+      restart('Erreur. Tu repars du 8.');
+      return;
+    }
+    floor--;
+    scene='gallery';
+    status.textContent=floor===0 ? 'Tu as rejoint le vestibule.'
+      : action==='descend' ? `Arrivée au ${floor} par la volée publique.`
+      : `Arrivée au ${floor} par l’escalier de service.`;
+    render();
+  }
+  nav.addEventListener('click', event => {
+    if (!event.target.dataset.view) return;
+    scene=event.target.dataset.view; render();
+  });
+  course.addEventListener('change',()=>restart());
+  document.querySelector('#restart').addEventListener('click',()=>restart());
+  descend.addEventListener('click',()=>choose('descend'));
+  turn.addEventListener('click',()=>choose('return'));
+  exit.addEventListener('click',()=>{
+    won=true; status.textContent='Sortie atteinte sur le parvis.'; render();
+  });
+  restart();
+</script>
+</body>
+</html>

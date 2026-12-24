@@ -1,0 +1,27 @@
+{
+  "id": "A02",
+  "version": 1,
+  "name": "Le mannequin dans l'allée",
+  "family": "silhouette",
+  "kind": "static",
+  "requiredAnchors": [
+    "Shop.Mannequin.A",
+    "Shop.Mannequin.B",
+    "Shop.Mannequin.C",
+    "Shop.Mannequin.EmptyPlinth",
+    "Gallery.Mannequin.Stand"
+  ],
+  "activation": "before_player_entry",
+  "trigger": null,
+  "normalState": "Trois silhouettes habillées derrière la vitre.",
+  "anomalyState": "L'une des trois se tient dans l'allée avec la même tenue ; son socle reste vide.",
+  "durableSign": "Le corps debout dans l'allée et le socle vide en vitrine.",
+  "observationAnchor": "Shop.Mannequin.View",
+  "commitGate": "Escalator.DownstreamThreshold",
+  "persistsUntil": "visit_committed",
+  "handler": "MoveSingleActor",
+  "resources": ["mannequin habillé unique et déplaçable", "socle", "collision praticable des deux côtés"],
+  "restore": "restore_transform_pose_collision",
+  "restorationTest": "Pose, position et collision identiques au témoin ; aucun double du mannequin.",
+  "testLevels": [8, 4, 1]
+}

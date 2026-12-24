@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mall8 · Reprise de la travée Windows</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #101914; color: #f3efe3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1200px, 100%); margin: auto; padding: 28px clamp(16px, 4vw, 40px) 48px; }
+    h1 { margin: 0; font-size: clamp(24px, 4vw, 40px); line-height: 1.15; }
+    h2 { margin: 0 0 .4rem; font-size: 1.35rem; }
+    p { margin: 0; max-width: 77ch; }
+    .muted, figcaption, dd { color: #cbd4ca; }
+    .route { padding: clamp(16px, 3vw, 28px); background: #1d2b24; border-radius: 12px; }
+    .route p { margin: .55rem 0 1.1rem; }
+    nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    button { font: inherit; color: inherit; background: #283a30; border: 1px solid #687c6e; border-radius: 7px; cursor: pointer; }
+    button:hover { border-color: #e4d7b6; }
+    button:focus-visible { outline: 3px solid #f0cb8c; outline-offset: 3px; }
+    nav button { text-align: left; padding: 0; min-height: 100%; }
+    nav button[aria-pressed="true"] { background: #dae8d8; color: #14251b; }
+    nav img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px 6px 0 0; }
+    nav span { display: block; padding: 9px 10px 11px; font-size: .9rem; font-weight: 650; }
+    .observation, .components { margin-top: 26px; }
+    .views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 15px 0 10px; }
+    figure { min-width: 0; margin: 0; }
+    img { display: block; }
+    figure img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #19241e; border-radius: 7px; }
+    figcaption { margin-top: 5px; font-size: .875rem; }
+    .transport { display: flex; gap: 8px; margin-top: 14px; }
+    .transport button { padding: 7px 12px; }
+    button:disabled { opacity: .48; cursor: default; }
+    dl { display: grid; grid-template-columns: minmax(135px, .34fr) 1fr; gap: 7px 14px; max-width: 900px; }
+    dt { font-weight: 650; }
+    dd { margin: 0; }
+    [hidden] { display: none !important; }
+    @media (max-width: 690px) { nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } .views { grid-template-columns: 1fr; } }
+    @media (max-width: 420px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: .35rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header id="parcours" class="route">
+    <h1>Mall8 · Les dix premiers mètres</h1>
+    <p class="muted">Départ à hauteur d’œil au 8, marche le long de la vitrine, regard vers le bassin, approche du palier et retour.</p>
+    <nav aria-label="Parcours de la travée">
+      <button type="button" data-step="0" aria-pressed="true"><img src="../visuels/production/depart.jpeg" alt=""><span>Départ au 8</span></button>
+      <button type="button" data-step="1" aria-pressed="false"><img src="../visuels/mall8-galerie-normale.png" alt=""><span>Longer la vitrine</span></button>
+      <button type="button" data-step="2" aria-pressed="false"><img src="../visuels/production/depart.jpeg" alt="" style="object-fit:none;object-position:90% 92%;"><span>Observer le bassin</span></button>
+      <button type="button" data-step="3" aria-pressed="false"><img src="../visuels/mall8-palier-7.png" alt=""><span>Lire le palier 7</span></button>
+      <button type="button" data-step="4" aria-pressed="false"><img src="../visuels/mall8-galerie-normale.png" alt="" style="object-position:left;"><span>Se retourner et revenir</span></button>
+    </nav>
+  </header>
+
+  <section class="observation" aria-labelledby="pose">
+    <div aria-live="polite">
+      <h2 id="pose">Départ au 8</h2>
+      <p id="expectation">Au premier regard, on identifie une galerie de commerces autour d'un atrium, le pilier 8, le panneau SORTIE et l’accès à l’escalator.</p>
+    </div>
+    <div class="views">
+      <figure><img id="reference" src="../visuels/production/depart.jpeg" alt="Centre commercial lumineux vu depuis le huitième étage"><figcaption id="reference-note">Référence du cahier de production.</figcaption></figure>
+      <figure id="baseline"><img id="v3" alt="Capture de la travée Windows V3"><figcaption id="baseline-note">Windows V3 · Cadrage de contrôle.</figcaption></figure>
+    </div>
+    <p id="check" class="muted">La verrière se lit en volume. Les vitrines et les rideaux se distinguent sur les étages visibles.</p>
+    <div class="transport" aria-label="Se déplacer dans la maquette">
+      <button id="previous" type="button" disabled>Revenir à l’observation précédente</button>
+      <button id="next" type="button">Continuer</button>
+    </div>
+  </section>
+
+  <section class="components" aria-labelledby="pieces">
+    <h2 id="pieces">Composants de la reprise</h2>
+    <dl>
+      <dt>Galerie et signalétique</dt><dd>Donner de la profondeur à l’axe marchant, rendre lisibles le pilier 8, le panneau et la volée depuis le départ.</dd>
+      <dt>Atrium et bassin</dt><dd>Reprendre la verrière cintrée, différencier les devantures des étages opposés et faire lire le bassin au rez-de-chaussée.</dd>
+      <dt>Vitrine et étalage</dt><dd>Donner du volume à la boutique avec les portants, étoffes et mannequins et vérifier les silhouettes en longeant le verre.</dd>
+      <dt>Éclairage et matières</dt><dd>Raccorder les reflets du carrelage et du verre aux plafonniers et aux vitrines. Vérifier les ombres de contact au pied du mobilier.</dd>
+      <dt>Caméra, volée et son</dt><dd>Rejouer les pas, les pivots, la lecture du 7 avant la descente et la localisation des sons depuis le lanceur Windows.</dd>
+    </dl>
+  </section>
+</main>
+<script>
+  const capture = '../local/mall8/Logs/Production-Lot1-v3/Capture-D3D11-20261203-012959489/Images/';
+  const steps = [
+    {
+      title: 'Départ au 8',
+      reference: '../visuels/production/depart.jpeg', alt: 'Centre commercial lumineux vu depuis le huitième étage', shot: '01-depart.png',
+      target: 'Au premier regard, on identifie une galerie de commerces autour d’un atrium, le pilier 8, le panneau SORTIE et l’accès à l’escalator.',
+      check: 'La verrière se lit en volume. Les vitrines et les rideaux se distinguent sur les étages visibles.'
+    },
+    {
+      title: 'Longer la vitrine',
+      reference: '../visuels/mall8-galerie-normale.png', alt: 'Vitrine garnie et reflets du plafond sur le verre', shot: '02-vitrine.png',
+      target: 'Les portants et les silhouettes en retrait donnent de la profondeur à la boutique.',
+      check: 'En avançant latéralement, le reflet sur le vitrage change avec le regard. Les silhouettes, les vêtements et les lignes du carrelage restent lisibles.',
+      note: 'Référence de galerie. Cadrage différent de la prise V3.'
+    },
+    {
+      title: 'Observer le bassin',
+      reference: '../visuels/production/depart.jpeg', alt: 'Garde-corps, étages éclairés et bassin visible en dessous', shot: '04-atrium.png',
+      target: 'Le regard descend du garde-corps vers le sol du rez-de-chaussée en suivant les balcons.',
+      check: 'Le bassin se reconnaît immédiatement à son emplacement et à sa margelle. Les balcons restent distincts pendant le pivot.',
+      note: 'Référence du bassin dans la composition de départ. Cadrage différent de la prise V3.'
+    },
+    {
+      title: 'Lire le palier 7',
+      reference: '../visuels/mall8-palier-7.png', alt: 'Vue normale du chiffre 7 à travers la volée', shot: '03-palier.png',
+      target: 'L’escalator et le numéro du palier inférieur se comprennent en arrivant sur la dalle.',
+      check: 'Le 7 se lit avant la première marche. Le garde-corps et le peigne indiquent où commence la volée.',
+      note: 'Référence du palier normal.'
+    },
+    {
+      title: 'Se retourner et revenir',
+      reference: '../visuels/mall8-galerie-normale.png', alt: 'Galerie et vitrines avec un éclairage régulier',
+      target: 'Faire demi-tour à la dalle et revoir les mêmes repères en marchant vers le départ.',
+      check: 'Pendant le pivot, les matières, la verrière et l’éclairage restent stables. Vérifier le retour depuis les commandes réelles dans Windows.',
+      note: 'Référence d’ambiance pour le retour. Le pivot est à vérifier dans le jeu.'
+    }
+  ];
+  const buttons = [...document.querySelectorAll('[data-step]')];
+  const previous = document.querySelector('#previous');
+  const next = document.querySelector('#next');
+  const pose = document.querySelector('#pose');
+  const expectation = document.querySelector('#expectation');
+  const check = document.querySelector('#check');
+  const reference = document.querySelector('#reference');
+  const referenceNote = document.querySelector('#reference-note');
+  const baseline = document.querySelector('#baseline');
+  const v3 = document.querySelector('#v3');
+  const baselineNote = document.querySelector('#baseline-note');
+  let step = 0;
+
+  function show(index) {
+    step = index;
+    const item = steps[index];
+    pose.textContent = item.title;
+    expectation.textContent = item.target;
+    check.textContent = item.check;
+    reference.src = item.reference;
+    reference.alt = item.alt;
+    referenceNote.textContent = item.note ?? 'Référence du cahier de production.';
+    baseline.hidden = !item.shot;
+    if (item.shot) {
+      baselineNote.textContent = 'Windows V3 · Cadrage de contrôle.';
+      v3.hidden = false;
+      v3.src = capture + item.shot;
+      v3.alt = 'Windows V3 · ' + item.title;
+    }
+    buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    previous.disabled = index === 0;
+    next.textContent = index === steps.length - 1 ? 'Reprendre au départ' : 'Continuer';
+  }
+
+  v3.addEventListener('error', () => {
+    v3.hidden = true;
+    baselineNote.textContent = 'La capture V3 nécessite l’archive locale sur E:.';
+  });
+  buttons.forEach((button, index) => button.addEventListener('click', () => show(index)));
+  previous.addEventListener('click', () => {
+    show(step - 1);
+    if (previous.disabled) buttons[0].focus();
+  });
+  next.addEventListener('click', () => show((step + 1) % steps.length));
+  show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": "A06",
+  "version": 1,
+  "name": "Le ticket de caisse",
+  "family": "objet",
+  "kind": "triggered",
+  "requiredAnchors": ["Shop.Register.Printer", "Shop.Register.Ticket", "Gallery.Joint.Register"],
+  "activation": "on_joint_crossed",
+  "trigger": "Gallery.Joint.Register",
+  "normalState": "Un ticket court et immobile est visible derrière la vitre.",
+  "anomalyState": "L'imprimante déroule une bande jusqu'au sol.",
+  "durableSign": "La bande au sol, visible depuis la galerie après l'arrêt du moteur.",
+  "observationAnchor": "Shop.Register.View",
+  "commitGate": "Escalator.DownstreamThreshold",
+  "persistsUntil": "visit_committed",
+  "handler": "TicketRibbon",
+  "resources": ["ruban sur courbe prédéfinie", "caisse et imprimante", "son d'impression"],
+  "restore": "restore_short_ticket_stop_motor_clear_queue",
+  "restorationTest": "Ticket court, moteur coupé, file d'événements vide.",
+  "testLevels": [8, 4, 1]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "A03",
+  "version": 1,
+  "name": "L'atrium sans fond",
+  "family": "profondeur",
+  "kind": "static",
+  "requiredAnchors": [
+    "Atrium.Fountain",
+    "Atrium.DeepBalconies",
+    "Atrium.Rail.ViewA",
+    "Atrium.Rail.ViewB"
+  ],
+  "activation": "before_player_entry",
+  "trigger": null,
+  "normalState": "Les garde-corps encadrent la fontaine visible du RDC.",
+  "anomalyState": "La fontaine disparaît et des balcons continuent au-delà de la profondeur normale.",
+  "durableSign": "La profondeur répétée, vérifiable depuis deux positions avec parallaxe latérale.",
+  "observationAnchor": "Atrium.Rail.ViewA",
+  "commitGate": "Escalator.DownstreamThreshold",
+  "persistsUntil": "visit_committed",
+  "handler": "SwapAtriumDepth",
+  "resources": [
+    "fontaine du RDC",
+    "anneaux de balcons lointains"
+  ],
+  "restore": "derive_depth_and_fountain_from_logical_floor",
+  "restorationTest": "Fontaine et profondeur du niveau rétablies ; balustrade et boutiques du niveau inchangées.",
+  "testLevels": [
+    8,
+    4,
+    1
+  ],
+  "sourcePages": [
+    8,
+    9
+  ],
+  "editorRequiredAnchors": [
+    "Atrium.Fountain",
+    "Atrium.DeepBalconies",
+    "Atrium.Rail.ViewA",
+    "Atrium.Rail.ViewB",
+    "Atrium.Floor.RDC"
+  ],
+  "positioning": {
+    "space": "master_floor_local",
+    "levelRule": "derive_using_logical_floor",
+    "observationAnchors": [
+      "Atrium.Rail.ViewA",
+      "Atrium.Rail.ViewB"
+    ],
+    "notes": "Fonder les points de vue sur la balustrade de l’étage courant. Préserver la balustrade et les boutiques proches. Masquer les raccords sous les nez de dalle et maintenir le volume inférieur hors d’atteinte."
+  },
+  "activationRules": {
+    "scope": "active_visit_id",
+    "maxActivationsPerVisit": 1,
+    "applyBeforeExposure": true,
+    "event": "before_player_entry",
+    "triggerAnchor": null
+  },
+  "variant": {
+    "hideFountain": true,
+    "substituteNormalGround": true,
+    "extendBelowNormalDepth": "simplified_balcony_rings",
+    "preserveNearRail": true,
+    "preserveCurrentFloorShops": true,
+    "nearRailParallax": true,
+    "lowerVolumeReachable": false
+  },
+  "evidence": {
+    "durable": true,
+    "worksMuted": true,
+    "persistsAfterTurningAway": true,
+    "availableBeforeEitherDecision": true,
+    "sequencePairs": "same_camera_normal_and_anomaly",
+    "receipts": [],
+    "status": "awaiting_master_floor"
+  },
+  "restoration": {
+    "method": "derive_depth_and_fountain_from_logical_floor",
+    "restoreNormalForLogicalFloor": true,
+    "properties": [
+      "normal_depth_for_logical_floor",
+      "ground_floor",
+      "fountain"
+    ],
+    "clearTimersAndSubscriptions": true,
+    "removeTemporaryActors": true,
+    "repeatable": true,
+    "test": "Fontaine et profondeur du niveau rétablies ; balustrade et boutiques du niveau inchangées."
+  },
+  "resourceBindings": [
+    {
+      "role": "normal_fountain",
+      "required": true,
+      "assetPath": null,
+      "state": "bound",
+      "anchor": "Atrium.Fountain"
+    },
+    {
+      "role": "normal_ground_floor",
+      "required": true,
+      "assetPath": null,
+      "state": "bound",
+      "anchor": "Atrium.Floor.RDC"
+    },
+    {
+      "role": "simplified_balcony_rings",
+      "required": true,
+      "assetPath": null,
+      "state": "bound",
+      "anchor": "Atrium.DeepBalconies"
+    }
+  ],
+  "tests": {
+    "levels": [
+      8,
+      4,
+      1
+    ],
+    "commonCases": [
+      "matched_normal_and_anomaly_before_choice",
+      "turn_away_back_and_muted",
+      "restore_or_reload_without_stale_effect",
+      "missing_binding_blocks_dev_and_shipping_falls_back",
+      "single_active_anomaly_and_single_decision"
+    ],
+    "cases": [
+      "A03_compare_matched_viewpoints",
+      "A03_distinct_lateral_parallax",
+      "A03_occlude_seams_with_slab_noses",
+      "A03_lower_volume_unreachable",
+      "A03_restore_fountain_and_normal_depth"
+    ],
+    "distinctLateralPositions": 2
+  }
+}

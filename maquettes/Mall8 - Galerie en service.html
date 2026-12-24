@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mall8 · Galerie en service</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; color: #f0eee3; background: #171d1b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(1110px, 100%); margin: auto; padding: 1.6rem clamp(1rem, 3.5vw, 2rem); }
+  h1 { margin: 0; line-height: 1.12; font-size: clamp(2rem, 5vw, 3rem); }
+  p { margin: .4rem 0 1rem; }
+  .muted { color: #cad0c6; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 284px; gap: 1rem; align-items: start; }
+  nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+  nav { margin-bottom: .8rem; }
+  button, select { font: inherit; color: inherit; background: #28342f; border: 1px solid #53675d; border-radius: .45rem; padding: .5rem .72rem; }
+  button { cursor: pointer; }
+  button:focus-visible, select:focus-visible, input:focus-visible, .view:focus-visible { outline: 3px solid #d5b078; outline-offset: 3px; }
+  button:hover, button[aria-current="step"] { background: #435c50; }
+  button:disabled { opacity: .48; cursor: default; }
+  button.primary { color: #11291f; background: #b6d5bd; border-color: #b6d5bd; font-weight: 650; }
+  .view { position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: #28342e; border: 1px solid #647266; border-radius: .6rem; touch-action: none; cursor: grab; }
+  .view:active { cursor: grabbing; }
+  .image { position: absolute; inset: 0; background: url('../visuels/galerie-en-service-mall8.png') 0 0 / 200% 200% no-repeat; transform: translate(var(--look-x, 0), var(--look-y, 0)) scale(1.19); transition: transform 110ms ease-out; }
+  .image[data-view="atrium"] { background-position: 100% 0; }
+  .image[data-view="stair"] { background-position: 0 100%; }
+  .image[data-view="exit"] { background-position: 100% 100%; transform-origin: center 16%; }
+  .image[data-anomaly="gallery"] { background-image: url('../visuels/mall8-galerie-anomalie.png'); background-size: cover; background-position: center; }
+  .image[data-anomaly="atrium"] { background-image: url('../visuels/mall8-atrium-anomalie.png'); background-size: cover; background-position: center; }
+  .image[data-anomaly="repeat"] { background-image: url('../visuels/mall8-palier-8.png'); background-size: cover; background-position: center; }
+  .view-label { position: absolute; left: .65rem; bottom: .65rem; max-width: calc(100% - 1.3rem); padding: .28rem .55rem; background: #13231ce8; border-radius: .3rem; font-size: .9rem; pointer-events: none; }
+  .actions { margin: .8rem 0 .4rem; }
+  .status { min-height: 1.55rem; margin: .45rem 0; color: #edd4a7; }
+  aside { padding: .85rem 1rem; background: #222b26; border: 1px solid #405249; border-radius: .6rem; }
+  aside h2 { font-size: 1rem; margin: 0 0 .4rem; }
+  aside p, aside li { font-size: .9rem; }
+  aside label { display: flex; align-items: center; gap: .4rem; padding: .25rem 0; }
+  aside select { width: 100%; margin-top: .2rem; }
+  details { margin-top: .8rem; }
+  summary { cursor: pointer; font-weight: 650; }
+  ul { padding-inline-start: 1.2rem; }
+  a { color: #c3dec9; }
+  .plan { display: block; width: 100%; height: auto; margin: .6rem 0 .1rem; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .image { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mall8 · Galerie en service</h1>
+  <p class="muted">Glisse dans l’image ou utilise les flèches pour regarder. Échap recentre le regard.</p>
+  <div class="layout">
+    <section>
+      <nav aria-label="Points d’observation">
+        <button data-view="gallery" aria-current="step">Galerie</button>
+        <button data-view="atrium">Atrium</button>
+        <button data-view="stair">Escalator</button>
+        <button data-view="exit">Sortie</button>
+      </nav>
+      <div class="view" id="view" tabindex="0" aria-label="Rendu de direction visuelle. Glisser pour regarder.">
+        <div class="image" id="image" role="img"></div>
+        <span class="view-label" id="caption"></span>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="next">Suivre la galerie</button>
+        <button type="button" id="walk">Faire quelques pas</button>
+        <button type="button" id="descend" hidden disabled>Descendre</button>
+        <button type="button" id="return" hidden disabled>Faire demi-tour</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <p class="muted" id="description"></p>
+    </section>
+    <aside aria-label="Essais de comportement">
+      <h2>Caméra</h2>
+      <label><input id="natural" type="checkbox"> Mouvement léger des pas</label>
+      <p class="muted">Le regard reste stable à l’arrêt. Glisser permet de regarder si la capture de la souris échoue.</p>
+      <h2>Cas à essayer au 8</h2>
+      <select aria-label="Passage à observer" id="scenario">
+        <option value="normal">Passage normal</option>
+        <option value="gallery">Mannequin dans la galerie</option>
+        <option value="atrium">Atrium sans fond</option>
+        <option value="repeat">Numéro répété</option>
+      </select>
+      <details>
+        <summary>Implantation du pilier du 8</summary>
+        <canvas class="plan" id="plan" width="270" height="172" role="img" aria-label="Trémie au nord, garde-corps à sa rive. Le pilier recule sur la dalle et laisse le passage libre."></canvas>
+        <p class="muted">Le pilier repère recule sur la dalle. Le garde-corps continue jusqu’au peigne sans passer dans le pilier.</p>
+      </details>
+      <details>
+        <summary>Mobilier et vitrines</summary>
+        <ul>
+          <li>Portants chargés, étagères et comptoirs derrière les vitrines.</li>
+          <li>Bancs, bacs plantés, tri et plan dans les retraits.</li>
+          <li>Éclairage des boutiques et du vestibule. Axe libre jusqu’au parvis.</li>
+        </ul>
+      </details>
+    </aside>
+  </div>
+</main>
+<script>
+  const view = document.querySelector('#view');
+  const image = document.querySelector('#image');
+  const caption = document.querySelector('#caption');
+  const description = document.querySelector('#description');
+  const scenario = document.querySelector('#scenario');
+  const next = document.querySelector('#next');
+  const walk = document.querySelector('#walk');
+  const descend = document.querySelector('#descend');
+  const turn = document.querySelector('#return');
+  const natural = document.querySelector('#natural');
+  const status = document.querySelector('#status');
+  const scenes = {
+    gallery: {title: 'Galerie · étage 8', next: 'Longer les vitrines', text: 'Des portants, des étagères et des comptoirs éclairés donnent de la profondeur aux vitrines. Les poteaux rejoignent les montants des boutiques.'},
+    atrium: {title: 'Atrium · étage 8', next: 'Rejoindre l’escalator', text: 'Les balcons éclairés conduisent le regard jusqu’à la fontaine. Le banc et le bac libèrent la rive de circulation.'},
+    stair: {title: 'Escalator · étage 8', next: 'Approcher le palier', text: 'La volée motorisée mène au peigne. Le choix reste sur la dalle, après le temps d’observation.'},
+    exit: {title: 'Vestibule · rez-de-chaussée', next: 'Franchir le seuil', text: 'Vitrines garnies, tapis, portes vitrées et parvis éclairé. Les assises sont placées sur le côté.'}
+  };
+  let scene = 'gallery';
+  let choiceReady = false;
+  let x = 0, y = 0, drag = null, stride = null;
+  natural.checked = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (value, limit) => Math.min(limit, Math.max(-limit, value));
+
+  function look(dx, dy) {
+    x = clamp(x + dx, 7);
+    y = clamp(y + dy, scene === 'exit' ? 2.4 : 7);
+    image.style.setProperty('--look-x', x + '%');
+    image.style.setProperty('--look-y', y + '%');
+  }
+  function recenter() { look(-x, -y); }
+  function show(id, message = '') {
+    scene = id;
+    choiceReady = false;
+    stride?.cancel();
+    recenter();
+    image.dataset.view = id;
+    image.dataset.anomaly = (id === 'stair' && scenario.value === 'repeat') || scenario.value === id ? scenario.value : '';
+    image.setAttribute('aria-label', scenes[id].title);
+    caption.textContent = scenes[id].title;
+    description.textContent = scenes[id].text;
+    next.textContent = scenes[id].next;
+    next.disabled = false;
+    status.textContent = message;
+    descend.hidden = turn.hidden = id !== 'stair';
+    descend.disabled = turn.disabled = true;
+    document.querySelectorAll('nav button').forEach(button => {
+      if (button.dataset.view === id) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    });
+  }
+  function steps() {
+    if (!natural.checked) return;
+    stride?.cancel();
+    stride = image.animate(
+      Array.from({length: 13}, (_, index) => {
+        const up = Math.sin(index * Math.PI / 2) * 0.58;
+        return {transform: `translate(${x}%, ${y + up}%) scale(1.19)`};
+      }), {duration: 1420, easing: 'linear'}
+    );
+  }
+  document.querySelector('nav').addEventListener('click', event => {
+    const id = event.target.dataset.view;
+    if (id) show(id);
+  });
+  view.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = {x: event.clientX, y: event.clientY};
+    view.setPointerCapture(event.pointerId);
+    view.focus({preventScroll: true});
+  });
+  view.addEventListener('pointermove', event => {
+    if (!drag) return;
+    stride?.cancel();
+    look((event.clientX - drag.x) / 22, (event.clientY - drag.y) / 18);
+    drag = {x: event.clientX, y: event.clientY};
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => view.addEventListener(type, () => { drag = null; }));
+  view.addEventListener('keydown', event => {
+    const delta = {ArrowLeft:[2,0],ArrowRight:[-2,0],ArrowUp:[0,2],ArrowDown:[0,-2]}[event.key];
+    if (delta) { event.preventDefault(); look(...delta); }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { stride?.cancel(); recenter(); }
+  });
+  walk.addEventListener('click', steps);
+  natural.addEventListener('change', () => { if (!natural.checked) stride?.cancel(); });
+  scenario.addEventListener('change', () => show(scene));
+  next.addEventListener('click', () => {
+    if (scene === 'gallery') show('atrium');
+    else if (scene === 'atrium') show('stair');
+    else if (scene === 'stair') {
+      choiceReady = true;
+      descend.disabled = turn.disabled = false;
+      status.textContent = 'Sur la dalle. Choisis après avoir observé les trois vues.';
+    } else {
+      status.textContent = 'Sortie atteinte sur le parvis.';
+      next.disabled = true;
+    }
+    steps();
+  });
+  function decide(isDescent) {
+    if (!choiceReady) return;
+    const success = isDescent === (scenario.value === 'normal');
+    show('gallery', success ? 'Bon choix. Le jeu mène à l’étage 7. Ici, retour à la vue d’essai du 8.' : 'Erreur. Retour à l’étage 8.');
+  }
+  descend.addEventListener('click', () => decide(true));
+  turn.addEventListener('click', () => decide(false));
+
+  const ctx = document.querySelector('#plan').getContext('2d');
+  ctx.fillStyle = '#b4aa91'; ctx.fillRect(0, 0, 270, 172);
+  ctx.fillStyle = '#303d35'; ctx.fillRect(85, 0, 185, 66);
+  ctx.fillStyle = '#3c6154'; ctx.fillRect(85, 67, 185, 4);
+  ctx.fillStyle = '#243c33'; ctx.font = '12px system-ui'; ctx.fillText('Garde-corps', 156, 88);
+  ctx.fillStyle = '#f0e5ce'; ctx.fillText('Trémie', 202, 33);
+  function pillar(px, py, dotted, color) {
+    ctx.beginPath(); ctx.arc(px, py, 19, 0, Math.PI * 2);
+    if (dotted) { ctx.setLineDash([4,3]); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]); }
+    else { ctx.fillStyle = color; ctx.fill(); }
+  }
+  pillar(127, 57, true, '#f4c38d');
+  pillar(173, 114, false, '#285640');
+  ctx.fillStyle = '#14281e'; ctx.fillText('Ancien emplacement', 8, 151); ctx.fillText('Proposé', 167, 151);
+  show('gallery');
+</script>
+</body>
+</html>

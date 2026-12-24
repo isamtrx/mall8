@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "scope": "Référence préparatoire JavaScript. Le modèle d’écriture utilise deux chaînes en mémoire.",
+  "coverage": {
+    "firstSeed": 0,
+    "lastSeed": 999,
+    "seeds": 1000,
+    "packetsPerSeed": 16,
+    "visits": 128000,
+    "maximumRunEnforced": 2,
+    "packets": 16000,
+    "boundaries": 15000,
+    "normal": 64000,
+    "abnormal": 64000,
+    "completeIdBags": 10000,
+    "partialIdBags": 1000,
+    "packetReloads": 16000,
+    "activeReloads": 1000,
+    "wrongDecisions": 1000,
+    "interruptedWrites": 4000,
+    "confirmedDestinations": 1000
+  },
+  "distributionSha256": "c5b87518f84d21803f7f1eef4a0851fc307a616fb5b4dba382a2b9e2eed8fec3",
+  "unverified": [
+    "Moteur Unreal et seuils réels",
+    "Écriture sur disque et arrêt du processus",
+    "Rendu et jouabilité"
+  ]
+}

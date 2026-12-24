@@ -1,0 +1,21 @@
+{
+  "id": "A04",
+  "version": 1,
+  "name": "Le rideau qui suit les pas",
+  "family": "mecanisme",
+  "kind": "triggered",
+  "requiredAnchors": ["Shop.Curtain", "Gallery.Joint.Curtain"],
+  "activation": "on_joint_crossed",
+  "trigger": "Gallery.Joint.Curtain",
+  "normalState": "Rideau entièrement relevé.",
+  "anomalyState": "Le rideau descend en trois impulsions et reste à mi-hauteur.",
+  "durableSign": "Le tablier à mi-hauteur coupe l'enseigne intérieure éclairée, lisible en muet.",
+  "observationAnchor": "Shop.Curtain.View",
+  "commitGate": "Escalator.DownstreamThreshold",
+  "persistsUntil": "visit_committed",
+  "handler": "CurtainTimeline",
+  "resources": ["tablier coulissant et caisson", "enseigne intérieure", "son métallique localisé"],
+  "restore": "raise_curtain_stop_motor_cancel_timeline",
+  "restorationTest": "Rideau relevé, moteur silencieux, aucun événement en attente.",
+  "testLevels": [8, 4, 1]
+}

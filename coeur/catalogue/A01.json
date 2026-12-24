@@ -1,0 +1,23 @@
+{
+  "id": "A01",
+  "version": 1,
+  "name": "La descente impossible",
+  "family": "signaletique",
+  "kind": "static",
+  "requiredAnchors": ["Escalator.LowerLanding.Sign"],
+  "activation": "before_player_entry",
+  "trigger": null,
+  "normalState": "Le palier du bas annonce le niveau suivant (RDC au +1).",
+  "anomalyState": "Le palier du bas répète le niveau courant.",
+  "normalValue": "label_of_next_floor",
+  "anomalyValue": "label_of_current_floor",
+  "durableSign": "Le panneau inférieur, lisible en haut des marches avec le grand chiffre.",
+  "observationAnchor": "Escalator.UpperLanding.View",
+  "commitGate": "Escalator.DownstreamThreshold",
+  "persistsUntil": "visit_committed",
+  "handler": "LowerLandingSign",
+  "resources": ["texte du palier inférieur", "matériau distinct de celui du grand pilier"],
+  "restore": "derive_normal_value_from_logical_floor",
+  "restorationTest": "Après A01, le palier inférieur relit le niveau suivant ; le grand pilier n'a jamais changé.",
+  "testLevels": [8, 4, 1]
+}

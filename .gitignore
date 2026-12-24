@@ -1,0 +1,20 @@
+# Le dépôt GitHub est public : ne committer ni contenu Epic, ni voix de l'annonce, ni partie de joueur. Seul paquet admis : R7, dans installation/.
+coeur/build/*
+!coeur/build/tests.txt
+save-test/
+.historique/
+__pycache__/
+*.pyc
+*.obj
+*.exe
+*.wav
+*.uasset
+*.umap
+.claude/settings.local.json
+# Vues tirées du cahier de production
+visuels/production/
+# Jeu installé par le lanceur
+jeu/
+Mall8-Demo-*.zip
+# Raccourcis et chemins propres au poste
+/local/

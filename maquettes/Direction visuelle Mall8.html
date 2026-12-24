@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mall8 · Direction visuelle</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+      background: #171d1b;
+      color: #e9eee9;
+      --muted: #becac3;
+      --border: #435149;
+      --surface: #222b27;
+      --accent: #c1e0cf;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1540px; margin-inline: auto; padding: 32px clamp(16px, 4vw, 56px) 40px; }
+    h1 { margin: 0; font-size: clamp(29px, 5vw, 54px); font-weight: 650; line-height: 1.1; }
+    header p { margin: 10px 0 24px; color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    button {
+      font: inherit;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    nav button[aria-pressed="true"] { color: #16241e; border-color: var(--accent); background: var(--accent); }
+    button:disabled { opacity: .48; cursor: default; }
+    h2 { margin: 0; font-size: clamp(19px, 2.5vw, 27px); }
+    .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+    figure { min-width: 0; margin: 0; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; background: var(--surface); }
+    figure button { display: block; border: 0; border-radius: 0; padding: 0; width: 100%; }
+    figure button:hover img { filter: brightness(1.05); }
+    figure button:focus-visible { outline-offset: -3px; position: relative; z-index: 1; }
+    img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0e1210; }
+    figcaption { padding: 10px 13px; font-size: 15px; color: var(--muted); }
+    .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+    .notes section { padding: 12px 14px; border-left: 2px solid #6b9783; background: var(--surface); }
+    .notes h3 { margin: 0 0 3px; font-size: 16px; }
+    .notes p { margin: 0; color: var(--muted); font-size: 15px; }
+    footer { display: flex; justify-content: space-between; gap: 10px; }
+    dialog { width: min(96vw, 1500px); max-width: calc(100vw - 24px); padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; color: inherit; }
+    dialog::backdrop { background: #060907d9; }
+    dialog header { display: flex; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    dialog img { max-height: 76dvh; }
+    @media (max-width: 760px) {
+      main { padding-block-start: 22px; }
+      .compare, .notes { grid-template-columns: 1fr; }
+      .notes { gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mall8</h1>
+      <p>Compare les captures prises avant la refonte à la direction visuelle validée, de la galerie à la sortie.</p>
+    </header>
+    <nav aria-label="Espaces à comparer">
+      <button type="button" data-scene="0" aria-pressed="false">Galerie</button>
+      <button type="button" data-scene="1" aria-pressed="false">Atrium</button>
+      <button type="button" data-scene="2" aria-pressed="false">Escalator</button>
+      <button type="button" data-scene="3" aria-pressed="true">Sortie</button>
+    </nav>
+    <h2 id="scene-title" aria-live="polite">Sortie du rez-de-chaussée</h2>
+    <div class="compare">
+      <figure>
+        <button type="button" data-expand="current" aria-label="Agrandir la capture en jeu">
+          <img id="current" width="1280" height="720" alt="">
+        </button>
+        <figcaption>Avant la refonte</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-expand="reference" aria-label="Agrandir l’image cible">
+          <img id="reference" width="1672" height="941" alt="">
+        </button>
+        <figcaption id="reference-label">Concept visuel du rez-de-chaussée</figcaption>
+      </figure>
+    </div>
+    <div class="notes" aria-label="Détails à transposer">
+      <section><h3>Matières</h3><p id="materials"></p></section>
+      <section><h3>Lumière</h3><p id="lighting"></p></section>
+      <section><h3>Décor</h3><p id="decor"></p></section>
+    </div>
+    <footer aria-label="Parcours visuel">
+      <button id="previous" type="button">← Précédent</button>
+      <button id="next" type="button">Suivant →</button>
+    </footer>
+  </main>
+  <dialog id="zoom" aria-labelledby="zoom-title">
+    <header>
+      <h2 id="zoom-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>Fermer</button></form>
+    </header>
+    <img id="zoom-image" alt="">
+  </dialog>
+  <script>
+    const art = '../visuels/direction-visuelle/';
+    const scenes = [
+      {
+        title: 'Galerie',
+        current: art + 'galerie-actuelle.png',
+        reference: '../visuels/mall8-galerie-normale.png',
+        materials: 'Dalles claires de teinte plus régulière, joints fins et rideaux métalliques qui accrochent la lumière.',
+        lighting: 'Plafonniers neutres, vitrines chaudes et ombres de contact au pied des montants.',
+        decor: 'Alignement de vitrines et de rideaux fermés. Bancs et plantes disposés en périphérie.'
+      },
+      {
+        title: 'Atrium',
+        current: art + 'atrium-actuel.png',
+        reference: '../visuels/mall8-atrium-normal.png',
+        materials: 'Verre légèrement teinté, lisses en inox brossé et bandeaux de balcon en enduit minéral.',
+        lighting: 'Sources alignées sur les plafonniers. Les paliers éloignés restent lisibles et plus sombres.',
+        decor: 'Les façades se répètent sur les balcons. En bas, la fontaine et le vestibule donnent une fin visible au puits.'
+      },
+      {
+        title: 'Escalator',
+        current: art + 'escalator-actuel.png',
+        reference: '../visuels/mall8-palier-7.png',
+        materials: 'Inox brossé, caoutchouc mat, verre clair et rainures visibles sur les marches.',
+        lighting: 'Reflets de plafonniers plus diffus sur le sol et plus étroits sur les mains courantes.',
+        decor: 'Vitrines et signalétique dans l’axe des volées. Sous-faces habillées sur les volées superposées.'
+      },
+      {
+        title: 'Sortie du rez-de-chaussée',
+        current: art + 'sortie-actuelle.png',
+        reference: art + 'sortie-cible.png',
+        concept: true,
+        materials: 'Pierre claire à l’intérieur, tapis technique au seuil et pavage gris mat à l’extérieur.',
+        lighting: 'Lumière chaude du vestibule et lueur froide du parvis visibles depuis la galerie.',
+        decor: 'Porte vitrée encadrée, vitrine latérale, banc et plante. Le parvis se lit jusque derrière la porte.'
+      }
+    ];
+    const select = Array.from(document.querySelectorAll('nav button'));
+    const previous = document.querySelector('#previous');
+    const next = document.querySelector('#next');
+    const zoom = document.querySelector('#zoom');
+    let active = 3;
+
+    function show(index) {
+      if (index < 0 || index >= scenes.length) return;
+      active = index;
+      const scene = scenes[index];
+      document.querySelector('#scene-title').textContent = scene.title;
+      for (const kind of ['current', 'reference']) {
+        const img = document.querySelector('#' + kind);
+        img.src = scene[kind];
+        img.alt = scene.title + (kind === 'current' ? ' dans le jeu' : ' dans la direction visuelle cible');
+      }
+      document.querySelector('#reference-label').textContent =
+        scene.concept ? 'Concept visuel du rez-de-chaussée' : 'Image de départ';
+      for (const kind of ['materials', 'lighting', 'decor']) {
+        document.querySelector('#' + kind).textContent = scene[kind];
+      }
+      for (const [i, button] of select.entries()) {
+        button.setAttribute('aria-pressed', String(i === index));
+      }
+      previous.disabled = index === 0;
+      next.disabled = index === scenes.length - 1;
+    }
+
+    for (const button of select) {
+      button.addEventListener('click', () => show(Number(button.dataset.scene)));
+    }
+    previous.addEventListener('click', () => show(active - 1));
+    next.addEventListener('click', () => show(active + 1));
+    for (const button of document.querySelectorAll('[data-expand]')) {
+      button.addEventListener('click', () => {
+        const image = document.querySelector('#' + button.dataset.expand);
+        const large = document.querySelector('#zoom-image');
+        large.src = image.src;
+        large.alt = image.alt;
+        document.querySelector('#zoom-title').textContent = image.alt;
+        zoom.showModal();
+      });
+    }
+    show(active);
+  </script>
+</body>
+</html>

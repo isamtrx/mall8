@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mall8 · Escalator motorisé</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #f0e9da; background: #141918; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1120px, 100%); margin: auto; padding: 1.65rem clamp(1rem, 3.5vw, 2.4rem); }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.55rem); margin: 0 0 .4rem; }
+    p { line-height: 1.5; }
+    .hint { margin: .25rem 0 1.1rem; color: #c4c6b8; }
+    .bar, .controls { display: flex; flex-wrap: wrap; gap: .55rem; margin: .7rem 0; align-items: center; }
+    label { color: #dddacc; }
+    button, select { font: inherit; background: #28332e; color: #f0e9da; border: 1px solid #63776c; border-radius: .45rem; padding: .55rem .75rem; }
+    button { cursor: pointer; touch-action: manipulation; }
+    button[data-move] { touch-action: none; user-select: none; }
+    button:hover, button[aria-pressed="true"] { background: #3c5549; }
+    button:focus-visible, select:focus-visible { outline: 2px solid #f4c38d; outline-offset: 3px; }
+    .primary { color: #12241d; background: #9cd0b6; border-color: #9cd0b6; font-weight: 650; }
+    .primary:hover { color: #f0e9da; }
+    canvas { width: 100%; height: auto; display: block; border: 1px solid #46574f; border-radius: .65rem; background: #222926; }
+    .reading { color: #f4c38d; font-weight: 650; margin: .75rem 0 .15rem; min-height: 1.6rem; }
+    .position { color: #c4c6b8; margin: .1rem 0 .65rem; font-variant-numeric: tabular-nums; }
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; margin: 1rem 0 0; }
+    dl > div { background: #222926; border: 1px solid #46574f; border-radius: .5rem; padding: .75rem .85rem; }
+    dt { font-weight: 650; }
+    dd { margin: .35rem 0 .15rem; color: #c4c6b8; line-height: 1.45; }
+    kbd { font: inherit; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Mall8 · Escalator motorisé</h1>
+  <p class="hint">Monte sur la première marche et relâche les touches. Remonte à mi-volée ou laisse-toi porter jusqu’au palier bas. Le seuil se franchit ensuite à pied.</p>
+  <div class="bar">
+    <label for="scenario">Passage</label>
+    <select id="scenario">
+      <option value="normal">Normal</option>
+      <option value="repeat">Chiffre répété</option>
+    </select>
+    <button id="board" type="button" class="primary">Monter sur la marche</button>
+    <button id="reset" type="button">Repartir du 8</button>
+  </div>
+  <canvas id="scene" width="960" height="390" role="img" aria-label="Coupe de l’escalator. Les marches et la main courante avancent vers le palier bas."></canvas>
+  <p id="status" class="reading" aria-live="polite"></p>
+  <p id="position" class="position" aria-live="off"></p>
+  <div class="controls" aria-label="Commandes à maintenir">
+    <button type="button" data-move="1" aria-pressed="false">Descendre à pied · <kbd>Z</kbd> / <kbd>W</kbd> / <kbd>↑</kbd></button>
+    <button type="button" data-move="-1" aria-pressed="false">Remonter à pied · <kbd>S</kbd> / <kbd>↓</kbd></button>
+  </div>
+  <dl aria-label="Composants de l’escalator">
+    <div><dt>Marches et mains courantes</dt><dd>Les marches passent sous les peignes. La surface des mains courantes défile dans le même sens.</dd></div>
+    <div><dt>Entraînement au sol</dt><dd>À 0,50 m/s sur la pente, le mouvement de la bande s’ajoute à la marche. Le pas permet de remonter.</dd></div>
+    <div><dt>Peignes et seuils</dt><dd>Le transport s’arrête au pied. Le seuil sur la dalle et l’indice en bas gardent leur rôle.</dd></div>
+  </dl>
+</main>
+<script>
+  const run = 5.60;
+  const rise = 3.20;
+  const treadPitch = run / 18;
+  const beltSpeed = 0.50 * run / Math.hypot(run, rise);
+  const walkSpeed = 1.45;
+  const outfeed = run + 0.05;
+  const threshold = 6.02;
+  const topReturn = -0.42;
+  const start = -1.32;
+  const end = 6.64;
+  const canvas = document.querySelector('#scene');
+  const ctx = canvas.getContext('2d');
+  const scenario = document.querySelector('#scenario');
+  const board = document.querySelector('#board');
+  const status = document.querySelector('#status');
+  const position = document.querySelector('#position');
+  const buttons = Array.from(document.querySelectorAll('[data-move]'));
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const keyDirection = new Map([['z', 1], ['w', 1], ['arrowup', 1], ['s', -1], ['arrowdown', -1]]);
+  const held = new Map();
+  let x = start;
+  let floor = 8;
+  let phase = 0;
+  let now = performance.now();
+  let notice = '';
+
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const elevation = metres => rise * (1 - clamp(metres / run, 0, 1));
+  const px = metres => 151 + 105 * metres;
+  const py = metres => 333 - 63 * metres;
+
+  function line(points, color, width = 2) {
+    ctx.beginPath();
+    points.forEach(([a, b], index) => {
+      if (index) ctx.lineTo(px(a), py(b));
+      else ctx.moveTo(px(a), py(b));
+    });
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  function text(label, x, y, color = '#f0e9da') {
+    ctx.fillStyle = color;
+    ctx.font = '17px system-ui';
+    ctx.fillText(label, px(x), py(y));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, 960, 390);
+    ctx.fillStyle = '#222926';
+    ctx.fillRect(0, 0, 960, 390);
+    ctx.fillStyle = '#625f53';
+    ctx.fillRect(px(-1.43), py(rise), 1.43 * 105, 17);
+    ctx.fillRect(px(run), py(0), (7.72 - run) * 105, 17);
+    const rail = [[-.68, 3.89], [0, 4.12], [run, .92], [6.22, .39]];
+    line(rail, '#818c80', 11);
+    ctx.setLineDash([12, 14]);
+    ctx.lineDashOffset = reduceMotion ? 0 : -phase * 105;
+    line(rail, '#b8ccbf', 2.5);
+    ctx.setLineDash([]);
+    const stepPhase = reduceMotion ? 0 : phase % treadPitch;
+    for (let lead = stepPhase - treadPitch; lead < run; lead += treadPitch) {
+      const first = Math.max(0, lead);
+      const last = Math.min(run, lead + treadPitch);
+      const z = elevation(lead);
+      line([[first, z], [last, z], [last, elevation(lead + treadPitch)]], '#ded9c8');
+      line([[last - .035, z], [last, z]], '#f4c38d', 2.5);
+    }
+    ctx.setLineDash([5, 6]);
+    line([[threshold, 0], [threshold, 1.35]], '#f4c38d', 1.5);
+    ctx.setLineDash([]);
+    text('Seuil', 6.13, 1.28, '#f4c38d');
+    text('Palier 8', -1.24, 2.76);
+    text('Palier 7', 6.75, -.52);
+    ctx.fillStyle = '#2c5146';
+    ctx.fillRect(px(6.76), py(2.16), 48, 47);
+    ctx.fillStyle = '#f0e9da';
+    ctx.font = '700 28px system-ui';
+    ctx.fillText(scenario.value === 'repeat' ? '8' : '7', px(6.76) + 15, py(2.16) + 33);
+
+    const z = elevation(x);
+    line([[x, z + .59], [x, z + 1.14]], '#9cd0b6', 5);
+    line([[x - .115, z], [x, z + .59], [x + .115, z]], '#9cd0b6', 4);
+    line([[x - .18, z + .73], [x, z + 1.0], [x + .15, z + .76]], '#9cd0b6', 4);
+    ctx.beginPath();
+    ctx.arc(px(x), py(z + 1.38), 10, 0, 2 * Math.PI);
+    ctx.fillStyle = '#9cd0b6';
+    ctx.fill();
+  }
+
+  function riderOnBand(at) { return at >= 0 && at < outfeed; }
+
+  function release() {
+    held.clear();
+    for (const button of buttons) button.setAttribute('aria-pressed', 'false');
+  }
+
+  function reset(message = '') {
+    x = start;
+    floor = 8;
+    notice = message;
+    release();
+  }
+
+  function frame(time) {
+    const dt = clamp((time - now) / 1000, 0, .06);
+    now = time;
+    phase = (phase + beltSpeed * dt) % (treadPitch * 260);
+    const intention = Array.from(held.values()).at(-1) || 0;
+    const carried = riderOnBand(x);
+    const velocity = intention * walkSpeed + (carried ? beltSpeed : 0);
+    let next = clamp(x + velocity * dt, start, end);
+    if (!intention && carried) next = Math.min(next, outfeed);
+    if (floor === 8 && x < threshold && next >= threshold) {
+      if (scenario.value === 'repeat') {
+        reset('Erreur. Le chiffre était répété. Retour au 8.');
+        next = x;
+      } else {
+        floor = 7;
+        notice = 'Le seuil sur la dalle est franchi.';
+      }
+    } else if (floor === 7 && x > topReturn && next <= topReturn) {
+      floor = 8;
+      notice = 'Le palier du 8 est de nouveau atteint.';
+    }
+    x = next;
+    draw();
+    const zone = riderOnBand(x) ? 'Sur la bande' : (x >= outfeed ? 'Sur la dalle basse' : 'Sur le palier haut');
+    const message = 'Étage ' + floor + ' · ' + zone + (notice ? ' · ' + notice : '');
+    if (status.textContent !== message) status.textContent = message;
+    position.dataset.x = x.toFixed(3);
+    position.dataset.floor = floor;
+    position.textContent = 'Distance depuis le début de la volée ' + x.toFixed(2).replace('.', ',') + ' m';
+    requestAnimationFrame(frame);
+  }
+
+  function press(id, direction) { held.set(id, direction); notice = ''; }
+  board.addEventListener('click', () => { reset(); x = .28; });
+  document.querySelector('#reset').addEventListener('click', () => reset());
+  scenario.addEventListener('change', () => reset());
+  window.addEventListener('blur', release);
+  window.addEventListener('keydown', event => {
+    if (event.target === scenario || event.ctrlKey || event.altKey || event.metaKey) return;
+    const key = event.key.toLowerCase();
+    if (!keyDirection.has(key)) return;
+    event.preventDefault();
+    if (!event.repeat) press(key, keyDirection.get(key));
+  });
+  window.addEventListener('keyup', event => held.delete(event.key.toLowerCase()));
+  for (const button of buttons) {
+    const direction = Number(button.dataset.move);
+    const set = () => { press(button, direction); button.setAttribute('aria-pressed', 'true'); };
+    const clear = () => { held.delete(button); button.setAttribute('aria-pressed', 'false'); };
+    button.addEventListener('pointerdown', event => { button.setPointerCapture(event.pointerId); set(); });
+    button.addEventListener('pointerup', clear);
+    button.addEventListener('pointercancel', clear);
+    button.addEventListener('lostpointercapture', clear);
+    button.addEventListener('keydown', event => {
+      if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); if (!event.repeat) set(); }
+    });
+    button.addEventListener('keyup', event => {
+      if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); clear(); }
+    });
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>

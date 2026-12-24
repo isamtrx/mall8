@@ -1,0 +1,144 @@
+{
+  "id": "A05",
+  "version": 1,
+  "name": "L'annonce de fermeture",
+  "family": "annonce",
+  "kind": "triggered",
+  "requiredAnchors": [
+    "Ceiling.Speaker",
+    "Gallery.Panel.Service",
+    "Gallery.Joint.Announcement"
+  ],
+  "activation": "on_joint_crossed",
+  "trigger": "Gallery.Joint.Announcement",
+  "normalState": "Le panneau double-face indique « Service de nuit ».",
+  "anomalyState": "L'annonce dit que le dernier client est parti ; le panneau affiche « Étage vide · 0 personne ».",
+  "normalValue": "Service de nuit",
+  "anomalyValue": "Étage vide · 0 personne",
+  "durableSign": "Le texte du panneau, lisible à l'aller et au retour, à volume nul.",
+  "observationAnchor": "Gallery.Panel.Service",
+  "commitGate": "Escalator.DownstreamThreshold",
+  "persistsUntil": "visit_committed",
+  "handler": "ClosingAnnouncement",
+  "resources": [
+    "carillon",
+    "voix originale filtrée plafond",
+    "sous-titre descriptif",
+    "panneau double-face"
+  ],
+  "restore": "reset_panel_stop_speaker_cancel_timers",
+  "restorationTest": "Panneau « Service de nuit », haut-parleur silencieux, aucune temporisation.",
+  "testLevels": [
+    8,
+    4,
+    1
+  ],
+  "sourcePages": [
+    8,
+    10
+  ],
+  "editorRequiredAnchors": [
+    "Ceiling.Speaker",
+    "Gallery.Panel.Service",
+    "Gallery.Joint.Announcement",
+    "Gallery.Panel.Service.ViewA",
+    "Gallery.Panel.Service.ViewB"
+  ],
+  "positioning": {
+    "space": "master_floor_local",
+    "levelRule": "derive_using_logical_floor",
+    "observationAnchors": [
+      "Gallery.Panel.Service.ViewA",
+      "Gallery.Panel.Service.ViewB"
+    ],
+    "notes": "Joint situé au milieu de la galerie. Suspendre le panneau entre vitrine et escalator et orienter ses deux faces sur les lignes de vue aller et retour, avant les deux seuils de décision."
+  },
+  "activationRules": {
+    "scope": "active_visit_id",
+    "maxActivationsPerVisit": 1,
+    "applyBeforeExposure": false,
+    "event": "on_joint_crossed",
+    "triggerAnchor": "Gallery.Joint.Announcement"
+  },
+  "variant": {
+    "triggerLocation": "middle_of_gallery",
+    "chime": true,
+    "announceLastCustomerAlreadyLeftFloor": true,
+    "originalCeilingFilteredVoice": true,
+    "panelDoubleSided": true,
+    "normalText": "Service de nuit",
+    "anomalyText": "Étage vide · 0 personne"
+  },
+  "evidence": {
+    "durable": true,
+    "worksMuted": true,
+    "persistsAfterTurningAway": true,
+    "availableBeforeEitherDecision": true,
+    "sequencePairs": "same_camera_normal_and_anomaly",
+    "receipts": [],
+    "status": "awaiting_master_floor"
+  },
+  "restoration": {
+    "method": "reset_panel_stop_speaker_cancel_timers",
+    "restoreNormalForLogicalFloor": true,
+    "properties": [
+      "both_panel_faces",
+      "speaker_audio",
+      "timers",
+      "subscriptions"
+    ],
+    "clearTimersAndSubscriptions": true,
+    "removeTemporaryActors": true,
+    "repeatable": true,
+    "test": "Panneau « Service de nuit », haut-parleur silencieux, aucune temporisation."
+  },
+  "resourceBindings": [
+    {
+      "role": "chime",
+      "required": true,
+      "assetPath": "/Game/Mall8/Demo/Audio/Chime.Chime",
+      "state": "bound"
+    },
+    {
+      "role": "original_filtered_voice",
+      "required": true,
+      "assetPath": "/Game/Mall8/Demo/Audio/Announce.Announce",
+      "state": "bound"
+    },
+    {
+      "role": "double_sided_panel",
+      "required": true,
+      "assetPath": null,
+      "state": "bound",
+      "anchor": "Gallery.Panel.Service"
+    },
+    {
+      "role": "descriptive_caption",
+      "required": false,
+      "assetPath": null,
+      "state": "bound",
+      "function": "FMall8DemoStage::Subtitle"
+    }
+  ],
+  "tests": {
+    "levels": [
+      8,
+      4,
+      1
+    ],
+    "commonCases": [
+      "matched_normal_and_anomaly_before_choice",
+      "turn_away_back_and_muted",
+      "restore_or_reload_without_stale_effect",
+      "missing_binding_blocks_dev_and_shipping_falls_back",
+      "single_active_anomaly_and_single_decision"
+    ],
+    "cases": [
+      "A05_normal_sign_unchanged",
+      "A05_first_crossing_plays_chime_and_voice",
+      "A05_exact_sign_both_faces_before_both_choices",
+      "A05_sign_readable_muted",
+      "A05_restore_both_faces_and_silence"
+    ]
+  }
+}

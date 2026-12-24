@@ -1,0 +1,133 @@
+{
+  "id": "A04",
+  "version": 1,
+  "name": "Le rideau qui suit les pas",
+  "family": "mecanisme",
+  "kind": "triggered",
+  "requiredAnchors": [
+    "Shop.Curtain",
+    "Gallery.Joint.Curtain"
+  ],
+  "activation": "on_joint_crossed",
+  "trigger": "Gallery.Joint.Curtain",
+  "normalState": "Rideau entièrement relevé.",
+  "anomalyState": "Le rideau descend en trois impulsions et reste à mi-hauteur.",
+  "durableSign": "Le tablier à mi-hauteur coupe l'enseigne intérieure éclairée, lisible en muet.",
+  "observationAnchor": "Shop.Curtain.View",
+  "commitGate": "Escalator.DownstreamThreshold",
+  "persistsUntil": "visit_committed",
+  "handler": "CurtainTimeline",
+  "resources": [
+    "tablier coulissant et caisson",
+    "enseigne intérieure",
+    "son métallique localisé"
+  ],
+  "restore": "raise_curtain_stop_motor_cancel_timeline",
+  "restorationTest": "Rideau relevé, moteur silencieux, aucun événement en attente.",
+  "testLevels": [
+    8,
+    4,
+    1
+  ],
+  "sourcePages": [
+    8,
+    10
+  ],
+  "editorRequiredAnchors": [
+    "Shop.Curtain",
+    "Gallery.Joint.Curtain",
+    "Shop.Curtain.View",
+    "Shop.Curtain.InteriorSign"
+  ],
+  "positioning": {
+    "space": "master_floor_local",
+    "levelRule": "derive_using_logical_floor",
+    "observationAnchors": [
+      "Shop.Curtain.View"
+    ],
+    "notes": "Premier joint de carrelage devant la boutique. La trajectoire et la collision du tablier suivent le plan de la vitrine. À mi-hauteur, le bas du tablier coupe l’enseigne intérieure éclairée."
+  },
+  "activationRules": {
+    "scope": "active_visit_id",
+    "maxActivationsPerVisit": 1,
+    "applyBeforeExposure": false,
+    "event": "on_joint_crossed",
+    "triggerAnchor": "Gallery.Joint.Curtain"
+  },
+  "variant": {
+    "triggerJoint": "first_floor_joint_in_front_of_shop",
+    "impulses": 3,
+    "finalLoweredFraction": 0.5,
+    "obscuresLitInteriorSign": true,
+    "spatialMetalSound": true,
+    "curtainCollisionPlane": "shopfront"
+  },
+  "evidence": {
+    "durable": true,
+    "worksMuted": true,
+    "persistsAfterTurningAway": true,
+    "availableBeforeEitherDecision": true,
+    "sequencePairs": "same_camera_normal_and_anomaly",
+    "receipts": [],
+    "status": "awaiting_master_floor"
+  },
+  "restoration": {
+    "method": "raise_curtain_stop_motor_cancel_timeline",
+    "restoreNormalForLogicalFloor": true,
+    "properties": [
+      "curtain_height",
+      "curtain_collision",
+      "motor_audio",
+      "timeline",
+      "subscriptions"
+    ],
+    "clearTimersAndSubscriptions": true,
+    "removeTemporaryActors": true,
+    "repeatable": true,
+    "test": "Rideau relevé, moteur silencieux, aucun événement en attente."
+  },
+  "resourceBindings": [
+    {
+      "role": "sliding_rolling_curtain_and_box",
+      "required": true,
+      "assetPath": null,
+      "state": "bound",
+      "anchor": "Shop.Curtain"
+    },
+    {
+      "role": "lit_interior_sign",
+      "required": true,
+      "assetPath": null,
+      "state": "bound",
+      "anchor": "Shop.Curtain.InteriorSign"
+    },
+    {
+      "role": "local_metal_motor_audio",
+      "required": true,
+      "assetPath": "/Game/Mall8/Demo/Audio/Curtain.Curtain",
+      "state": "bound"
+    }
+  ],
+  "tests": {
+    "levels": [
+      8,
+      4,
+      1
+    ],
+    "commonCases": [
+      "matched_normal_and_anomaly_before_choice",
+      "turn_away_back_and_muted",
+      "restore_or_reload_without_stale_effect",
+      "missing_binding_blocks_dev_and_shipping_falls_back",
+      "single_active_anomaly_and_single_decision"
+    ],
+    "cases": [
+      "A04_first_forward_crossing",
+      "A04_first_backward_crossing",
+      "A04_three_impulses_then_half_height",
+      "A04_back_after_ten_seconds",
+      "A04_next_visit_raised_and_silent"
+    ],
+    "reinspectAfterSeconds": 10
+  }
+}
