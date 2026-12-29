@@ -22,7 +22,7 @@ Pour R4, remplacer `-Package` par le chemin du paquet candidat et créer un sous
 
 La valeur `ExpectedDraws` de l’exemple reprend la référence historique de seed 0 de la recette du 10/12. Elle ne s’applique à R4 que si le candidat garde ce contrat. Le seed 16 de R3 a un tirage distinct, consigné dans le script. Ne pas réutiliser un profil de jeu réel.
 
-Autres scénarios : `Boot`, `Fresh`, `Errors`, `Eight`, `Resume`, `Anomaly`, `Walk`, `WalkReturn`, `Panneau`. `-Render` active les captures D3D11 hors écran; `Panneau` l’exige. `-Audio` laisse le son actif, mais ne mesure pas sa qualité. Sans `-Render`, le scénario logique utilise NullRHI, pas une mesure de fluidité. Les vérifications de confort, d’écoute et de comparaison visuelle restent des tâches humaines décrites dans la matrice QA.
+Autres scénarios : `Boot`, `Reperage`, `Fresh`, `Errors`, `Eight`, `Resume`, `Anomaly`, `Walk`, `WalkReturn`, `Panneau`. `-Render` active les captures D3D11 hors écran; `Panneau` l’exige. `-Audio` laisse le son actif, mais ne mesure pas sa qualité. Sans `-Render`, le scénario logique utilise NullRHI, pas une mesure de fluidité. Les vérifications de confort, d’écoute et de comparaison visuelle restent des tâches humaines décrites dans la matrice QA.
 
 La commande `-DryRun` valide les calendriers et l’oracle synthétique sans démarrer le jeu. Le banc refuse l’exécution quand Unreal Editor, le compilateur ou le jeu est déjà actif. Cette protection évite de concurrencer une construction en cours.
 
@@ -51,6 +51,7 @@ Il vérifie la syntaxe, les calendriers et l’oracle, l’absence des anciennes
 | `paires` | Témoin, anomalie, visite suivante pour A02 à A06, même caméra. Rendu D3D11 |
 | `restauration` | Remise en état empêchée : message affiché, joueur retenu, reprise après relance |
 | `muette` | Volume nul : sous-titres présents, puis absents une fois l'événement passé ou l'option coupée. Rendu D3D11 |
+| `obstacles` | Marche libre dans le hall de départ : ni chute, ni traversée du banc, du pilier, des vitrines ou du garde-corps |
 | `moire` | Huit vues rapprochées de la galerie, à regarder : le lot ne juge rien lui-même |
 
 ```powershell
@@ -65,6 +66,10 @@ python -B recette/Windows/Verifier-Livraison.py --package local/mall8/Windows/De
 `outils/exporter_journal.py` tire d'un journal la liste des visites en CSV. `outils/releve_carte.py` tire du relevé de `MeasureMall8Demo.py` les mesures et le plan des ancrages.
 
 Deux jeux à la fois au plus sur ce poste : à quatre, la mémoire sature et des lancements restent bloqués. Les deux outils refusent de démarrer si un jeu ou une fabrication est déjà ouvert. Les vues libres emploient `BugItGo`, commande du moteur : elles prouvent l'image, pas le trajet.
+
+## Depuis R9
+
+À la première visite, la plaque n'accepte la fin du repérage qu'après un passage à la porte de service. Tous les essais font donc d'abord ce passage ; `Reperage`, `Walk` et `WalkReturn` le font à pied. `Reperage` vérifie aussi qu'une descente trop tôt ramène au départ. Les vues de `paires` pour A03 et A06, et le champ de vision attendu par `reglages`, sont ceux de R9 : ces lots échouent sur un paquet plus ancien.
 
 ## Provenance
 

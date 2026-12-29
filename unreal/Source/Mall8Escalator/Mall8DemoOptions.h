@@ -9,7 +9,7 @@ class FMall8DemoOptions
 public:
     static constexpr int32 KeyCount = 4;
 
-    float Fov = 85.0f;
+    float Fov = 78.0f;
     float Sensitivity = 0.16f;
     float Volume = 1.0f;
     bool Motion = false;

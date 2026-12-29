@@ -39,10 +39,11 @@ namespace
 constexpr float FadeSeconds = 0.23f;
 constexpr double ArmReturnDistance = 150.0;
 constexpr double ArmPassageDistance = 45.0;
+constexpr double SeenDoorDistance = 250.0;
 constexpr double FullStrideSpeed = 410.0;
 constexpr float SlabStepVolume = 0.34f;
 constexpr float CombStepVolume = 0.30f;
-const TCHAR* const MarkerNames[] = { TEXT("Arrival"), TEXT("Learn"), TEXT("Down"), TEXT("Return"), TEXT("Ground"), TEXT("Street"),
+const TCHAR* const MarkerNames[] = { TEXT("Start"), TEXT("Arrival"), TEXT("Learn"), TEXT("Down"), TEXT("Return"), TEXT("Ground"), TEXT("Street"),
     TEXT("JointCurtain"), TEXT("JointAnnounce"), TEXT("JointTicket"),
     TEXT("SeamDown"), TEXT("SeamReturn"), TEXT("ArrivalLink"), TEXT("GroundLink") };
 
@@ -184,6 +185,8 @@ void AMall8DemoMode::ReadScene()
         }
     }
     LearnPlane = MakePlane(*Markers.FindRef(TEXT("Learn")).Get());
+    // The landing in front of the escalator is wider than the gallery.
+    LearnPlane.halfWidth = 520.0;
     Down = MakeUnique<mall8::DecisionGate>(MakePlane(*Markers.FindRef(TEXT("Down")).Get()), 30.0);
     Return = MakeUnique<mall8::DecisionGate>(MakePlane(*Markers.FindRef(TEXT("Return")).Get()), ArmReturnDistance);
     Street = MakeUnique<mall8::DecisionGate>(MakePlane(*Markers.FindRef(TEXT("Street")).Get()), 30.0);
@@ -371,7 +374,7 @@ bool AMall8DemoMode::MoveTo(const FVector& Location, const FRotator& Rotation)
 bool AMall8DemoMode::CanReadLearn() const
 {
     if (!Body.IsValid() || !Player.IsValid() || !Director() ||
-        Director()->State().phase != mall8::Phase::Tutorial)
+        Director()->State().phase != mall8::Phase::Tutorial || !bGallerySeen)
     {
         return false;
     }
@@ -384,6 +387,31 @@ bool AMall8DemoMode::CanReadLearn() const
         FMath::Abs(FVector::DotProduct(Offset, Normal)) <= 175.0 &&
         FMath::Abs(FVector::DotProduct(Offset, Right)) <= LearnPlane.halfWidth &&
         FMath::Abs(Offset.Z) <= LearnPlane.halfHeight;
+}
+
+void AMall8DemoMode::WatchGallery(const FVector& Position)
+{
+    // The first visit opens in front of the escalator. The exit plate only works
+    // once the player has walked the gallery back to the service door.
+    const AActor* Door = Markers.FindRef(TEXT("Return")).Get();
+    if (!Door)
+    {
+        return;
+    }
+    const FVector Forward = Door->GetActorForwardVector().GetSafeNormal2D();
+    const FVector Offset = Position - Door->GetActorLocation();
+    if (FVector::DotProduct(Offset, Forward) >= -SeenDoorDistance && FMath::Abs(Offset.Z) <= 165.0)
+    {
+        bGallerySeen = true;
+        Stage->SetLearnReady(true);
+        SetNotice(TEXT("Galerie mémorisée. Revenez vers l’escalator."), 6.0);
+        LogState(TEXT("GALLERY"));
+    }
+    else if (mall8::CrossingDirection(LearnPlane, ToCore(LastSeenPosition), ToCore(Position)) > 0)
+    {
+        SetNotice(TEXT("Parcourez d’abord la galerie, jusqu’à la porte de service."), 5.0);
+    }
+    LastSeenPosition = Position;
 }
 
 void AMall8DemoMode::OnMovement(float, FVector OldLocation, FVector)
@@ -412,13 +440,18 @@ void AMall8DemoMode::OnMovement(float, FVector OldLocation, FVector)
     switch (Run->State().phase)
     {
     case mall8::Phase::Tutorial:
+        if (!bGallerySeen)
+        {
+            WatchGallery(Position);
+        }
         if (mall8::CrossingDirection(LearnPlane, ToCore(OldLocation), Point) > 0 && CanReadLearn())
         {
             StartEvaluation();
         }
         else if (Down->Update(Point))
         {
-            NextNotice = TEXT("Le repérage se termine face à l’escalator, avant la première marche.");
+            NextNotice = bGallerySeen ? TEXT("Le repérage se termine face à l’escalator, avant la première marche.") :
+                TEXT("Parcourez d’abord la galerie, jusqu’à la porte de service.");
             FadeTo([this] { PresentVisitAfterSave(); });
         }
         break;

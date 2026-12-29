@@ -23,6 +23,7 @@ public:
 
     void Tick(float DeltaSeconds, const FVector& Position);
     void SetTutorial(bool bInTutorial);
+    void SetLearnReady(bool bReady);
     void Teleported();
     void PlayChime();
     FString Subtitle() const;
@@ -48,6 +49,9 @@ private:
     float EventSeconds = -1.0f;
     float ChimeSeconds = 0.0f;
     bool bTutorial = true;
+    bool bLearnReady = false;
+    int32 LowerView = -1;
+    int32 StreetView = -1;
     bool bTrace = false;
 
     const FActorGroup& Group(FName Tag) const;
@@ -56,6 +60,7 @@ private:
     bool HasAudio(FName Tag) const;
     bool HasMovableActors(FName Tag) const;
     void SetText(FName Tag, const FText& Text) const;
+    void SetDigit(int Level) const;
     void SetVisible(FName Tag, bool bVisible) const;
     void SetAudio(FName Tag, bool bPlaying) const;
     void Trace(const TCHAR* Event) const;

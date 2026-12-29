@@ -1,8 +1,22 @@
 # Mall8 · suivi et reprise
 
-Dernière mise à jour : 23 décembre 2026. Périmètre : [SCOPE.md](SCOPE.md). Preuves : [VALIDATION.md](VALIDATION.md).
+Dernière mise à jour : 29 décembre 2026. Périmètre : [SCOPE.md](SCOPE.md). Preuves : [VALIDATION.md](VALIDATION.md).
 
-## Lot actif · R7, acceptée par L le 23 décembre (G7)
+## Lot actif · R9, installée le 29 décembre, acceptation de L attendue (G7)
+
+Mandat de L : « Fabrique R9 », puis « installe R9 dès que la recette passe et push » ([décisions](docs/DECISIONS.md)).
+
+| Élément | État |
+| --- | --- |
+| Contenu | Hall de départ conforme au cahier, aller-retour obligatoire, regard à 1,30 m, champ de vision 78, sons de pas préchargés |
+| Fabrication | Session `r9b`, script [Fabriquer-R9.ps1](local/dossiers/r9-20261229/Fabriquer-R9.ps1) ; scène : [r9-depart](local/dossiers/r9-depart-20261227/LISEZMOI.md) |
+| Recette | 23 étapes réussies, 1 000 tirages ; un essai recalé puis rejoué : [recette R9](local/dossiers/r9-20261229/recette-r9.md) |
+| Version active | `Demo-R9` sur le poste de L ; partie et réglages copiés depuis R7, originaux gardés |
+| Dépôt public | Code et documents de R9 ; le jeu installable y reste R7 |
+
+**Prochaine action.** Essai de R9 par L, puis sa décision d'acceptation. Reste ouvert : contre-revue indépendante, publication du paquet R9 (non décidée), tache au sol sous la fontaine avec A03, teinte plus jaune de l'ancienne galerie.
+
+## Lot précédent · R7, acceptée par L le 23 décembre (G7)
 
 Mandat de L : « corrige les vitrines, le sol et les bruits de pas », puis « installe R7 dès que la recette passe et push ».
 
@@ -12,12 +26,12 @@ Mandat de L : « corrige les vitrines, le sol et les bruits de pas », puis « i
 | Contenu | T1 vitrines de 2,19 m, T2 sol en 4K, T3 bruits de pas. Même parcours, mêmes anomalies |
 | Fabrication | `local\mall8\Cache\ProductionDemo\r7`, script [Fabriquer-R7.ps1](local/dossiers/r7-20261223/Fabriquer-R7.ps1) |
 | Recette | Passée, 1 000 tirages ; un lancement trop lent rejoué : [recette R7](local/dossiers/r7-20261223/recette-r7.md). [contre-revue](local/dossiers/r7-20261223/contre-revue-r7.md) : conforme avec réserves |
-| Version active | `Demo-R7` ; partie et réglages de R6 copiés, originaux gardés dans `Demo-R6` |
+| Version | `Demo-R7` ; partie et réglages de R6 copiés, originaux gardés dans `Demo-R6` |
 | Dépôt | [isamtrx/mall8](https://github.com/isamtrx/mall8), public ; `outils\Pousser.ps1` à chaque fin de lot |
 
-**Prochaine action.** R8 demandée par L sur un constat erroné (« pas muets ») : correction prête, fabrication suspendue jusqu'à sa décision. Aucun avis de L sur le volume et le rythme des pas n'est consigné ; T5 (premiers pas en retard de 0,1 à 0,2 s, [cause](local/dossiers/r8-20261223/cause-t5.md)) et les réserves de la [contre-revue](local/dossiers/r7-20261223/contre-revue-r7.md) restent ouverts. La fiche d'essai n'a pas été remplie : T010, T012 et T015 restent ouvertes. Côté agent, si L le demande : affichage des ancrages et export du journal dans la démo (T024), ombre du joueur à contrôler à l'image. Dossier ASEF : [qualification-r7-g7.json](local/dossiers/r7-20261223/qualification-r7-g7.json).
+**Restes.** R8 fabriquée mais jamais installée, sa recette ayant échoué ; sa correction des premiers pas est reprise dans R9. Aucun avis de L sur le volume et le rythme des pas n'est consigné ; les réserves de la [contre-revue](local/dossiers/r7-20261223/contre-revue-r7.md) restent ouverts. La fiche d'essai n'a pas été remplie : T010, T012 et T015 restent ouvertes. Côté agent, si L le demande : affichage des ancrages et export du journal dans la démo (T024), ombre du joueur à contrôler à l'image. Dossier ASEF : [qualification-r7-g7.json](local/dossiers/r7-20261223/qualification-r7-g7.json).
 
-## Lot précédent · R6, acceptée par L le 23 décembre (G7)
+## Lot antérieur · R6, acceptée par L le 23 décembre (G7)
 
 Corps du joueur retiré de l'image pendant la descente. [Recette](local/dossiers/livraison-20261222/recette-r6.md), [contre-revue](local/dossiers/livraison-20261222/contre-revue-r6.md). Mall8 reste un POC (décision de L du 23 décembre).
 
@@ -59,4 +73,4 @@ Spécification, plan et tâches tirés du cahier, extension `asef`, contrôle `o
 
 ## Décisions attendues de L
 
-Fabriquer R8 pour le seul retard des premiers pas, ou en rester à R7. R7 publiée le 24 décembre sur décision de L ; dépense jamais décidée ([DECISIONS](docs/DECISIONS.md)).
+Accepter ou non R9 après essai ; publier ou non son paquet. R7 publiée le 24 décembre sur décision de L ; dépense jamais décidée ([DECISIONS](docs/DECISIONS.md)).

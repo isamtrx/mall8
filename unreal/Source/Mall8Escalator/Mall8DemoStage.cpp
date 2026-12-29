@@ -2,10 +2,15 @@
 
 #include "Components/AudioComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Engine/PostProcessVolume.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/Actor.h"
+#include "GameFramework/PlayerController.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "Sound/AmbientSound.h"
@@ -19,6 +24,14 @@ const FName Manikin(TEXT("Mall8.Demo.Manikin"));
 const FName ManikinCollision(TEXT("Mall8.Demo.ManikinCollision"));
 const FName ManikinOut(TEXT("Mall8.Demo.ManikinOut"));
 const FName Basin(TEXT("Mall8.Demo.Basin"));
+const FName BasinNear(TEXT("Mall8.Demo.BasinNear"));
+const FName FloorDigit(TEXT("Mall8.Demo.FloorDigit"));
+const FName LowPassage(TEXT("Mall8.Demo.LowPassage"));
+const FName HighCover(TEXT("Mall8.Demo.HighCover"));
+const FName NearLook(TEXT("Mall8.Demo.NearLook"));
+const FName UpperHall(TEXT("Mall8.Demo.UpperHall"));
+const FName PlanDot(TEXT("Mall8.Demo.PlanDot"));
+constexpr double PlanDotStep = 10.57;
 const FName VoidFloor(TEXT("Mall8.Demo.Void"));
 const FName Curtain(TEXT("Mall8.Demo.Curtain"));
 const FName Announce(TEXT("Mall8.Demo.Announce"));
@@ -33,9 +46,9 @@ const FName TicketAudio(TEXT("Mall8.Demo.Audio.Ticket"));
 const FName ChimeAudio(TEXT("Mall8.Demo.Audio.Chime"));
 
 const FName StageTags[] = {FloorSign, LowerSign, LearnSign, Manikin, ManikinCollision, ManikinOut, Basin,
-    VoidFloor, Curtain, Announce, Ticket, TicketShort, JointCurtain, JointAnnounce, JointTicket,
+    BasinNear, FloorDigit, LowPassage, HighCover, NearLook, UpperHall, PlanDot, VoidFloor, Curtain, Announce, Ticket, TicketShort, JointCurtain, JointAnnounce, JointTicket,
     CurtainAudio, AnnounceAudio, TicketAudio, ChimeAudio};
-const FName MutableTags[] = {FloorSign, LowerSign, LearnSign, Manikin, ManikinCollision, ManikinOut, Basin, VoidFloor,
+const FName MutableTags[] = {FloorSign, LowerSign, LearnSign, Manikin, ManikinCollision, ManikinOut, Basin, BasinNear, PlanDot, VoidFloor,
     Curtain, Announce, Ticket, TicketShort};
 
 mall8::Vec3 ToStagePoint(const FVector& Value)
@@ -227,10 +240,17 @@ bool FMall8DemoStage::Resolve(const std::string& AnomalyId)
 void FMall8DemoStage::ApplyNormal(int Level)
 {
     ActiveId.Reset();
-    SetVisible(LearnSign, bTutorial);
+    SetVisible(LearnSign, bTutorial && bLearnReady);
     SetVisible(TicketShort, true);
     SetVisible(Ticket, false);
     SetVisible(Basin, true);
+    SetVisible(BasinNear, true);
+    SetDigit(Level);
+    for (const auto& Ref : Group(PlanDot))
+    {
+        const FBaseline* Baseline = Baselines.Find(Ref.Get());
+        if (Baseline) Ref->SetActorLocation(Baseline->Transform.GetLocation() - FVector(0, 0, (8 - Level) * PlanDotStep));
+    }
     SetVisible(VoidFloor, false);
     SetText(FloorSign, ToText(mall8::PillarLabel(Level)));
     SetText(LowerSign, ToText(mall8::LowerLandingLabel(Level, "")));
@@ -281,6 +301,7 @@ bool FMall8DemoStage::ApplyAnomaly(const std::string& AnomalyId, int Level)
     else if (AnomalyId == "A03")
     {
         SetVisible(Basin, false);
+        SetVisible(BasinNear, false);
         SetVisible(VoidFloor, true);
     }
     return true;
@@ -298,7 +319,7 @@ void FMall8DemoStage::ArmEvents(std::uint64_t VisitId)
         const FVector Forward = Joint->GetActorForwardVector().GetSafeNormal2D();
         const FVector Right = FVector::CrossProduct(FVector::UpVector, Forward);
         const mall8::GatePlane Plane{ToStagePoint(Joint->GetActorLocation()), ToStagePoint(Forward), ToStagePoint(Right),
-            275.0, 155.0};
+            ActiveId == TEXT("A06") ? 520.0 : 275.0, 155.0};
         Trigger = MakeUnique<mall8::PassageTrigger>(Plane);
     }
     Trace(TEXT("presented"));
@@ -331,6 +352,35 @@ void FMall8DemoStage::BeginEvent()
 void FMall8DemoStage::Tick(float DeltaSeconds, const FVector& Position)
 {
     ChimeSeconds = FMath::Max(0.0f, ChimeSeconds - DeltaSeconds);
+    // The street lies under the opening hall: nothing of the hall may show in its sky.
+    if (const int32 Street = Position.Z < -1200.0 ? 1 : 0; Street != StreetView)
+    {
+        StreetView = Street;
+        for (const auto& Ref : Group(UpperHall))
+        {
+            const AActor* Actor = Ref.Get();
+            if (USceneComponent* Root = Actor ? Actor->GetRootComponent() : nullptr) Root->SetVisibility(Street == 0, true);
+        }
+    }
+    // The opening hall has its own grading. It fades in with the camera, on the upper floor only.
+    for (const auto& Ref : Group(NearLook))
+    {
+        APostProcessVolume* Volume = Cast<APostProcessVolume>(Ref.Get());
+        const APlayerController* Controller = Volume ? Volume->GetWorld()->GetFirstPlayerController() : nullptr;
+        if (Controller && Controller->PlayerCameraManager)
+        {
+            const FVector Eye = Controller->PlayerCameraManager->GetCameraLocation();
+            Volume->BlendWeight = Eye.Z > -100.0 && Eye.Z < 900.0 ?
+                static_cast<float>(FMath::SmoothStep(1300.0, 1700.0, Eye.X)) : 0.0f;
+        }
+    }
+    // The lower corridor crosses the open atrium. It only exists for the eye once the player is down there.
+    if (const int32 Lower = Position.Z < 285.0 ? 1 : 0; Lower != LowerView)
+    {
+        LowerView = Lower;
+        for (const auto& Ref : Group(LowPassage)) if (AActor* Actor = Ref.Get()) Actor->SetActorHiddenInGame(Lower == 0);
+        for (const auto& Ref : Group(HighCover)) if (AActor* Actor = Ref.Get()) Actor->SetActorHiddenInGame(Lower == 1);
+    }
     if (EventSeconds < 0 && Trigger && Trigger->Update(ToStagePoint(Position)))
     {
         BeginEvent();
@@ -437,6 +487,33 @@ void FMall8DemoStage::DestroyTemporaries()
 void FMall8DemoStage::SetTutorial(bool bInTutorial)
 {
     bTutorial = bInTutorial;
+}
+
+void FMall8DemoStage::SetLearnReady(bool bReady)
+{
+    bLearnReady = bReady;
+    SetVisible(LearnSign, bTutorial && bLearnReady);
+}
+
+void FMall8DemoStage::SetDigit(int Level) const
+{
+    for (const auto& Ref : Group(FloorDigit))
+    {
+        const AActor* Actor = Ref.Get();
+        UStaticMeshComponent* Mesh = Actor ? Actor->FindComponentByClass<UStaticMeshComponent>() : nullptr;
+        for (int32 Index = 0; Mesh && Index < Mesh->GetNumMaterials(); ++Index)
+        {
+            const UMaterialInterface* Material = Mesh->GetMaterial(Index);
+            float Current = 0.0f;
+            if (Material && Material->GetScalarParameterValue(FName(TEXT("Chiffre")), Current))
+            {
+                if (UMaterialInstanceDynamic* Dynamic = Mesh->CreateDynamicMaterialInstance(Index))
+                {
+                    Dynamic->SetScalarParameterValue(TEXT("Chiffre"), static_cast<float>(Level));
+                }
+            }
+        }
+    }
 }
 
 void FMall8DemoStage::Teleported()

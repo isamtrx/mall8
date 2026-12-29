@@ -44,7 +44,7 @@ void FMall8DemoOptions::Load()
     GConfig->GetFloat(OptionsSection, TEXT("Fov"), Fov, GGameUserSettingsIni);
     GConfig->GetFloat(OptionsSection, TEXT("Sensitivity"), Sensitivity, GGameUserSettingsIni);
     GConfig->GetFloat(OptionsSection, TEXT("Volume"), Volume, GGameUserSettingsIni);
-    Fov = FMath::IsFinite(Fov) ? FMath::Clamp(Fov, 65.0f, 105.0f) : 85.0f;
+    Fov = FMath::IsFinite(Fov) ? FMath::Clamp(Fov, 65.0f, 105.0f) : 78.0f;
     Sensitivity = FMath::IsFinite(Sensitivity) ? FMath::Clamp(Sensitivity, 0.06f, 0.40f) : 0.16f;
     Volume = FMath::IsFinite(Volume) ? FMath::Clamp(Volume, 0.0f, 1.0f) : 1.0f;
     GConfig->GetBool(OptionsSection, TEXT("Motion"), Motion, GGameUserSettingsIni);

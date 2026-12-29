@@ -103,6 +103,7 @@ try {
         'Eight' {
             Queue-Command 'Mall8DemoFresh'
             State 45
+            Cross 'Return'
             Cross 'Learn'
             # Seed 0 in the verified SplitMix64 core: A03, A04, normal, A02, normal, A06, normal, A05.
             foreach ($id in 'A03','A04','Normal','A02','Normal','A06','Normal','A05') {

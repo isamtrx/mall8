@@ -164,7 +164,8 @@ void AMall8DemoMode::PresentVisitAfterSave()
     const bool bGround = Phase == mall8::Phase::GroundFloor;
     const bool bFinished = Phase == mall8::Phase::Completed;
     AActor* Anchor = Markers.FindRef(bFinished ? FName(TEXT("Street")) :
-        bGround ? FName(TEXT("Ground")) : FName(TEXT("Arrival"))).Get();
+        bGround ? FName(TEXT("Ground")) :
+        Phase == mall8::Phase::Tutorial && !bGallerySeen ? FName(TEXT("Start")) : FName(TEXT("Arrival"))).Get();
     if (!Anchor || !MoveTo(Anchor->GetActorLocation() +
         (bFinished ? Anchor->GetActorForwardVector().GetSafeNormal2D() * 110.0 : FVector::ZeroVector),
         Anchor->GetActorRotation()))
@@ -182,6 +183,8 @@ void AMall8DemoMode::PresentAtCurrentPosition()
     const mall8::RunDirector& Run = *Director();
     const mall8::Phase Phase = Run.State().phase;
     Stage->SetTutorial(Phase == mall8::Phase::Tutorial);
+    Stage->SetLearnReady(bGallerySeen);
+    LastSeenPosition = Body->GetCapsuleComponent()->GetComponentLocation();
     if (Phase == mall8::Phase::Completed)
     {
         Sequencer->Teardown();
@@ -231,8 +234,9 @@ void AMall8DemoMode::StartNew()
         bLinkPending = false;
         bRetryPresentInPlace = false;
         Runs->Restart(RunSeed());
+        bGallerySeen = false;
         bChimeOnArrival = false;
-        NextNotice = TEXT("Mémorisez la galerie et rejoignez la plaque avant l’escalator.");
+        NextNotice = TEXT("Mémorisez la galerie jusqu’à la porte de service, derrière vous, puis revenez à l’escalator.");
         PresentVisitAfterSave();
     });
 }

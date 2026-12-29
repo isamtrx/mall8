@@ -88,7 +88,7 @@ def touches(bench):
 
 def archive(bench):
     """Emplacement tronqué, comme après une coupure en cours d'écriture : A archive, puis la visite valide reprend."""
-    _, profile, code, events = bench.play("depart", base.Calendar().cross("Learn").force(5, "A03"))
+    _, profile, code, events = bench.play("depart", base.Calendar().repere().force(5, "A03"))
     files = sorted(base.slots(profile).glob("run.*"), key=lambda f: f.stat().st_mtime_ns)
     base.need(code == 0 and len(files) == 2, "deux emplacements attendus")
     damaged, kept = files[1], files[0].read_bytes()   # le dernier écrit est celui qu'une coupure abîme
@@ -117,7 +117,7 @@ if __name__ == "__main__":
     saved = options(profile)
     print("Enregistré :", saved)
     checks["reglages ecrits"] = (float(saved.get("fov", 0)), round(float(saved.get("sensitivity", 0)), 2),
-        round(float(saved.get("volume", 9)), 1), saved.get("forward"), saved.get("back", "")) == (95.0, 0.20, 0.7, "I", "")
+        round(float(saved.get("volume", 9)), 1), saved.get("forward"), saved.get("back", "")) == (88.0, 0.20, 0.7, "I", "")
     checks["bascules ecrites"] = [saved.get(k, "?").lower() for k in ("motion", "blur", "subtitles")] == ["true", "true", "false"]
     checks["partie presentee"] = len(base.pick(events, "PRESENT")) == 1
     # Relance : un cran de plus sur chaque curseur prouve que la valeur relue sert de départ, puis retour des touches par défaut.
@@ -125,7 +125,7 @@ if __name__ == "__main__":
     again = options(profile)
     print("Après relance :", again)
     checks["reglages relus"] = (float(again["fov"]), round(float(again["sensitivity"]), 2), round(float(again["volume"]), 1),
-                                again["forward"]) == (100.0, 0.22, 0.6, "I")
+                                again["forward"]) == (93.0, 0.22, 0.6, "I")
     checks["bascule relue"] = again["motion"].lower() != saved["motion"].lower() and again["blur"] == saved["blur"] and again["subtitles"] == saved["subtitles"]
     checks["partie independante"] = len(base.pick(events, "OPEN")) == 1 and base.pick(events, "OPEN")[0]["visit"] == "1"
     ok = all(checks.values())

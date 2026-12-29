@@ -4,14 +4,14 @@ Complète Verifier-Demo.ps1 sans le remplacer. Chaque cas lance le paquet dans u
 Exemple : python -B Verifier-Livraison.py --package local/mall8/Windows/Demo-R4 --proof <dossier> seuils
 Les cas logiques tournent en parallèle (--jobs), sous garde de mémoire. Les rendus se lancent un par un.
 """
-import argparse, ctypes, hashlib, json, os, random, re, shutil, subprocess, sys, threading, time
+import argparse, ctypes, hashlib, json, math, os, random, re, shutil, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 FIELD = re.compile(r"(\w+)=([^\s]+)")
-LINE = re.compile(r"MALL8 DEMO (STATE|OPEN|PRESENT|LEARN|STREET|VERDICT|WRITE_PENDING|LINK_START|LINK_END|LINK_FAILED|"
+LINE = re.compile(r"MALL8 DEMO (STATE|OPEN|PRESENT|LEARN|GALLERY|STREET|VERDICT|WRITE_PENDING|LINK_START|LINK_END|LINK_FAILED|"
                   r"PLACE_FAILED|SCENE|SAVE|FORCE refused|KEY refused|PLACE)\b(.*)$|MALL8_DEMO_STAGE (\w+) (.*)$")
 memory_lock = threading.Lock()
 
@@ -60,6 +60,10 @@ class Calendar:
     def key(self, name, held): return self.add(f"Mall8DemoKey {name} true").add(f"Mall8DemoKey {name} false", held)
     def place(self, gate): return self.add(f"Mall8DemoPlace {gate}")
     def cross(self, gate, held=34): return self.place(gate).key("W", held).state(44)
+    def repere(self):
+        """Première visite : la plaque n'accepte la fin du repérage qu'après un passage à la porte de service."""
+        return self.place("Return").key("W", 8).state(6).cross("Learn")
+
     def force(self, floor, name): return self.add(f"Mall8DemoForce {floor} {name}").state(45)
 
     def pose(self, x, y, yaw, z=418.15, pitch=0):
@@ -154,7 +158,7 @@ def need(ok, text):
 def seuils(bench, jobs, names=()):
     def rebond(gate, fps):
         def build(_):
-            c = Calendar(fps).cross("Learn").force(8, "Normal" if gate == "Down" else "A01")
+            c = Calendar(fps).repere().force(8, "Normal" if gate == "Down" else "A01")
             c.place(gate).key("W", 6).state().key("S", 14).state()          # approche, recul : aucun verdict
             c.key("W", 40).state().key("S", 60).state().key("W", 60).state()  # franchi, repassé à rebours, refranchi
             return c
@@ -163,13 +167,13 @@ def seuils(bench, jobs, names=()):
     def reculons(gate, fps):
         x, yaw, z = (3575, 180, 98.15) if gate == "Down" else (-780, 0, 418.15)
         def build(_):
-            c = Calendar(fps).cross("Learn").force(8, "Normal" if gate == "Down" else "A01")
+            c = Calendar(fps).repere().force(8, "Normal" if gate == "Down" else "A01")
             return c.pose(x, 0 if gate == "Down" else -46, yaw, z).key("S", 40).state(20)
         return build
 
     def arrivee(_):
         # Sortir du sas puis y revenir en restant avant la ligne d'armement ne valide rien.
-        c = Calendar().cross("Learn").force(8, "Normal")
+        c = Calendar().repere().force(8, "Normal")
         return c.state().key("S", 20).state().key("W", 12).state().key("S", 20).state(20)
 
     cases = {}
@@ -181,7 +185,7 @@ def seuils(bench, jobs, names=()):
     def variable(gate):
         """Temps réel : la limite de cadence change toutes les 6 images, de l'approche au franchissement."""
         def build(_):
-            c = Calendar().cross("Learn").add("t.MaxFPS 60").add("Mall8DemoState", 90)
+            c = Calendar().repere().add("t.MaxFPS 60").add("Mall8DemoState", 90)
             c.force(8, "Normal" if gate == "Down" else "A01").add("Mall8DemoState", 90).place(gate)
             c.add("Mall8DemoKey W true")
             for i in range(20): c.add(f"t.MaxFPS {(8, 120, 12, 60)[i % 4]}", 6)
@@ -225,7 +229,7 @@ def tirages(bench, jobs, oracle, seeds):
     def one(item):
         name, (seed, draws) = item
         def build(_):
-            c = Calendar().cross("Learn")
+            c = Calendar().repere()
             for d in draws:
                 gate = "Down" if d == "Normal" else "Return"
                 c.cross(gate).cross("Seam" + gate)
@@ -253,7 +257,7 @@ def interruptions(bench, jobs):
     forced = {str(i + 3): (str(8 - i % 8), ("Normal", "A02", "A05")[i % 3]) for i in range(30)}
 
     def busy(_):
-        c = Calendar().cross("Learn")
+        c = Calendar().repere()
         for floor, drawn in forced.values(): c.force(int(floor), drawn)
         return c
 
@@ -283,7 +287,7 @@ def interruptions(bench, jobs):
         return f"dernière visite journalisée {last}, repris à {got['visit']} (+{got['floor']})"
 
     def seeded():
-        run, profile, code, events = bench.play("depart", Calendar().cross("Learn").force(5, "A03"))
+        run, profile, code, events = bench.play("depart", Calendar().repere().force(5, "A03"))
         need(code == 0 and len(list(slots(profile).iterdir())) == 2, "deux emplacements attendus")
         return profile
     source = seeded()
@@ -331,12 +335,12 @@ def joueur(bench, jobs):
 
 
 # --- Paires visuelles (T019 à T023) ----------------------------------------------------------------------------
-VIEWS = {  # poses de lecture de CreateMall8Demo.py
+VIEWS = {  # poses de lecture de CreateMall8Demo.py ; A03 et A06 depuis le nouveau hall
     "A02": [("allee", 60, -46, 0, 0), ("vitrine", 452, 60, -90, -4)],
-    "A03": [("garde-corps-A", 1250, 154, 112, -65), ("garde-corps-B", 1700, 153, 129, -62)],
+    "A03": [("depart", 2140, -35, 2.2, -5.7), ("garde-corps", 2559, 6, 40, -16)],
     "A04": [("enseigne", 805, -60, -90, 6), ("retour", 1150, -50, 200, 3)],
     "A05": [("aller", 1000, -50, 0, 5), ("retour", 1480, -50, 180, 5)],
-    "A06": [("proche", 1745, -160, -90, -14), ("loin", 1560, 40, -62, -8)],
+    "A06": [("proche", 1762, -316, -92, -14), ("loin", 1585, -109, -64, -8)],
 }
 JOINT = {"A04": "JointCurtain", "A05": "JointAnnounce", "A06": "JointTicket"}
 
@@ -349,7 +353,7 @@ def paires(bench, jobs, names):
         name, (anomaly, fps) = item
         views = VIEWS[anomaly]
         def build(run):
-            c = Calendar(fps).cross("Learn")
+            c = Calendar(fps).repere()
             def shots(label):
                 for view, x, y, yaw, pitch in views:
                     c.add(f"BugItGo {x} {y} 418.15 {pitch} {yaw} 0").state(12)
@@ -405,7 +409,7 @@ def muette(bench, jobs):
         options(profile, Volume="0.000000", Subtitles=subtitles)
         def build(run):
             def shot(c, label, delay): c.add(f"Shot FILENAME={run / (label + '.png')} -NOSUFFIX", delay)
-            c = Calendar().cross("Learn")
+            c = Calendar().repere()
             for anomaly, joint in JOINT.items():
                 c.force(8, anomaly).place(joint).key("W", 29)
                 shot(c, anomaly, 20)
@@ -439,7 +443,7 @@ def restauration(bench, jobs):
     def one(item):
         name, (anomaly, gate) = item
         def build(run):
-            c = Calendar().cross("Learn").force(5, anomaly)
+            c = Calendar().repere().force(5, anomaly)
             c.add("DestroyAll TextRenderActor").cross(gate).place("Seam" + gate).key("W", 34).state(20)
             c.add(f"Shot FILENAME={run / 'message.png'} -NOSUFFIX", 10)
             return c.key("W", 34).state(20)
@@ -468,7 +472,7 @@ def moire(bench, jobs):
     def one(item):
         name, (x, y, yaw, pitch) = item
         def build(run):
-            c = Calendar().cross("Learn").force(8, "Normal")
+            c = Calendar().repere().force(8, "Normal")
             for i in range(8):
                 c.add(f"BugItGo {x + i} {y} 418.15 {pitch} {yaw} 0", 6)
                 c.add(f"Shot FILENAME={run / f'{i}.png'} -NOSUFFIX", 6)
@@ -483,7 +487,7 @@ def pas(bench, jobs):
     """Bruits de pas : cadence en marche, silence à l'arrêt et porté par les marches, jamais deux fois le même de suite."""
     def one(item):
         name, fps = item
-        cal = Calendar(fps).cross("Learn").force(8, "Normal")
+        cal = Calendar(fps).repere().force(8, "Normal")
         cal.pose(-900, -46, 0).state(10).key("W", 180).add("Mall8DemoState", 8).state(60)            # galerie (600 cm/s, sans atteindre la volée), puis arrêt
         cal.pose(2880, 0, 0).state(10).key("W", 32).add("Mall8DemoState", 8).state(40).key("W", 12).state(8)  # volée
         run, _, code, _ = bench.play(name, cal, fps=fps, timeout=300)
@@ -505,6 +509,48 @@ def pas(bench, jobs):
     return pool([(f"pas-{fps}", fps) for fps in (30, 60)], one, 1)
 
 
+# --- Obstacles du hall de départ --------------------------------------------------------------------------------
+def hall(d, l):
+    """Repère du hall : d vers l'escalator et l vers la droite, en mètres depuis le départ ; rend des centimètres du monde."""
+    c, s = math.cos(math.radians(2.2)), math.sin(math.radians(2.2))
+    return round(2140 + 100 * (d * c - l * s)), round(-35 + 100 * (d * s + l * c))
+
+
+def obstacles(bench, jobs):
+    """Marche libre contre les murs, le garde-corps, le banc et le pilier : ni chute, ni traversée."""
+    # nom : départ (d, l), cap, limite à ne pas franchir le long du cap, en mètres
+    fronts = {"banc": ((2.6, -1.73), 0, 2.0), "pilier": ((6.56, 0.2), -90, 1.6), "garde-corps": ((3.0, 0.0), 90, 2.6),
+              "vitrines": ((3.2, -2.6), -90, 3.0)}
+    free = [(0, 0), (3.4, -2.7), (9.2, -2.4), (-3.5, 0), (-5.0, -1.8)]
+
+    def face(_):
+        c = Calendar().repere().force(8, "Normal")
+        for (at, yaw, _l) in fronts.values(): c.pose(*hall(*at), yaw + 2.2).state(12).key("W", 60).state(8)
+        return c
+
+    def around(at):
+        def build(_):
+            c = Calendar().repere().force(8, "Normal")
+            for turn in range(45, 316, 30): c.pose(*hall(*at), turn + 2.2).state(12).key("W", 75).state(8)
+            return c
+        return build
+
+    def one(item):
+        name, at = item
+        run, _, code, events = bench.play(name, face if at is None else around(at), timeout=300)
+        need(code == 0, f"exécution {code}")
+        need(not pick(events, "VERDICT"), "verdict inattendu")
+        n = 2 * (len(fronts) if at is None else 10)
+        states = [tuple(float(e[k]) for k in "xyz") for e in pick(events, "STATE")[-n:]]
+        need(len(states) == n and all(405 <= z <= 432 or x > 2950 and abs(y) < 80 and z > 90 for x, y, z in states), f"hauteur anormale : {[tuple(map(round, p)) for p in states]}")
+        moved = [round(math.dist(a[:2], b[:2]) / 100, 2) for a, b in zip(states[::2], states[1::2])]
+        if at is None:
+            for (label, (_, _, limit)), m in zip(fronts.items(), moved): need(0.15 < m < limit, f"{label} : {m} m parcourus, limite {limit} ({moved})")
+        need(max(moved) > 0.3, f"joueur bloqué : {moved}")
+        return f"parcours en mètres {moved} · arrivées {[tuple(map(round, p[:2])) for p in states[1::2]]}"
+    return pool([("de-face", None)] + [(f"libre-{i}", p) for i, p in enumerate(free)], one, jobs)
+
+
 def pool(cases, run_one, jobs):
     def guarded(item):
         begun = time.time()
@@ -517,7 +563,7 @@ def pool(cases, run_one, jobs):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("lot", choices=["seuils", "tirages", "interruptions", "joueur", "paires", "muette", "restauration", "moire", "pas"])
+    parser.add_argument("lot", choices=["seuils", "tirages", "interruptions", "joueur", "paires", "muette", "restauration", "moire", "pas", "obstacles"])
     parser.add_argument("noms", nargs="*")
     parser.add_argument("--package", required=True)
     parser.add_argument("--proof", required=True)
@@ -529,7 +575,7 @@ if __name__ == "__main__":
     extra = {"tirages": (a.oracle, a.seeds), "paires": (a.noms,), "seuils": (a.noms,)}.get(a.lot, ())
     begun = datetime.now()
     results = {"seuils": seuils, "tirages": tirages, "interruptions": interruptions, "joueur": joueur, "paires": paires,
-               "muette": muette, "restauration": restauration, "moire": moire, "pas": pas}[a.lot](bench, a.jobs, *extra)
+               "muette": muette, "restauration": restauration, "moire": moire, "pas": pas, "obstacles": obstacles}[a.lot](bench, a.jobs, *extra)
     failed = [r["cas"] for r in results if not r["ok"]]
     report = bench.proof / f"bilan-{begun:%Y%m%d-%H%M%S}.json"
     report.write_text(json.dumps({"lot": a.lot, "paquet": str(bench.package), "sha256": bench.sha, "debut": begun.isoformat(),

@@ -1,5 +1,6 @@
 @echo off
 rem Un seul bouton : installe la demo dans "jeu\" a cote de ce fichier si besoin, puis la lance.
+rem Si une demo plus recente (Demo-R9) est deja dans "jeu\", c'est elle qui s'ouvre. Le depot public contient R7.
 rem Tout est dans ce depot (dossier "installation") : aucun telechargement, aucun autre disque.
 rem   --check   : dit si le jeu est installe, sans rien installer ni lancer
 rem   --install : installe sans lancer
@@ -14,6 +15,14 @@ set "MALL8_HOME=%JEU%\%VERSION%"
 set "ZIP=%JEU%\%ARCHIVE%"
 set "TMPDIR8=%JEU%\%VERSION%.partiel"
 set "SYS=%SystemRoot%\System32"
+set "NOM=Demo R7"
+
+if not exist "%JEU%\Demo-R9\Mall8Escalator.exe" goto publique
+set "MALL8_HOME=%JEU%\Demo-R9"
+set "NOM=Demo R9"
+goto installe
+
+:publique
 
 if exist "%MALL8_HOME%\Mall8Escalator.exe" goto installe
 if /i "%~1"=="--check" goto absent
@@ -49,10 +58,10 @@ echo Installation terminee.
 echo.
 
 :installe
-echo Mall8 Demo R7 - /Game/Mall8/Demo/Mall8Demo
+echo Mall8 %NOM% - /Game/Mall8/Demo/Mall8Demo
 if /i "%~1"=="--check" exit /b 0
 if /i "%~1"=="--install" exit /b 0
-start "Mall8 - Demo R7" /D "%MALL8_HOME%" "%MALL8_HOME%\Mall8Escalator.exe" /Game/Mall8/Demo/Mall8Demo -d3d11 -windowed -ResX=1280 -ResY=720 %*
+start "Mall8 - %NOM%" /D "%MALL8_HOME%" "%MALL8_HOME%\Mall8Escalator.exe" /Game/Mall8/Demo/Mall8Demo -d3d11 -windowed -ResX=1280 -ResY=720 %*
 exit /b %errorlevel%
 
 :absent

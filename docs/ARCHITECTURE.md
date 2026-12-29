@@ -50,7 +50,7 @@ Une anomalie impossible à installer donne une visite normale journalisée (`pre
 | Donnée | Emplacement | Format |
 | --- | --- | --- |
 | Partie | `Saved/SaveGames/Mall8/run.a`, `run.b` du paquet | En-tête : magie `M8SV`, schéma (4 o), séquence (8 o), longueur (4 o) ; état ; CRC32 |
-| Réglages | `GameUserSettings.ini`, section `Mall8.Demo.Options` | FOV 65 à 105 (85), sensibilité 0,06 à 0,40 (0,16), volume, balancement, flou, sous-titres, touches |
+| Réglages | `GameUserSettings.ini`, section `Mall8.Demo.Options` | FOV 65 à 105 (78 depuis R9, 85 avant), sensibilité 0,06 à 0,40 (0,16), volume, balancement, flou, sous-titres, touches |
 
 La séquence la plus élevée parmi les enregistrements valides est reprise. L'écriture vise l'autre emplacement puis relit les octets. Un schéma plus récent bloque lecture et écriture. Les réglages sont indépendants de la partie.
 

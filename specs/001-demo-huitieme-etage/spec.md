@@ -100,7 +100,7 @@ L reçoit un paquet autonome, ses sources, ses preuves et la liste des écarts.
 **Lieu et rendu**
 
 - **FR-001** [L1-01]: Le départ DOIT reprendre l'implantation de l'image de départ (pilier clair au grand 8 vert sombre, banc à lattes, panneau suspendu SORTIE ↓, boutiques fermées à gauche, escalator devant, garde-corps vitré et atrium à droite, fontaine au fond), dans un centre entretenu juste après la fermeture, hors fêtes.
-- **FR-002** [L1-02]: La travée de référence DOIT respecter environ 10 m, module de 4 m, largeur utile 5 m, hauteur libre 3,2 m, caméra à 1,65 m, 2 à 3 m de profondeur derrière la vitre, garde-corps épais et fixé, quatre travées jointes sans jour.
+- **FR-002** [L1-02]: La travée de référence DOIT respecter environ 10 m, module de 4 m, largeur utile 5 m, hauteur libre 3,2 m, caméra à 1,65 m (1,30 m dans le jeu à partir de R9, décision de L du 29 décembre), 2 à 3 m de profondeur derrière la vitre, garde-corps épais et fixé, quatre travées jointes sans jour.
 - **FR-003** [L1-02]: L'escalator DOIT avoir marches, main courante synchronisée, peigne et joues ; le joueur DOIT se déplacer sur une rampe continue ; la silhouette lointaine ne DOIT pas produire de moiré.
 - **FR-004** [L1-03]: Le sol (dalle de départ de 60 × 60 cm), les pivots (grille de 10 cm), les cartes de texture et les densités (512 px/m architecture, 1 024 px/m objets proches, à ajuster) DOIVENT suivre la chaîne source, export, matériau.
 - **FR-005** [L1-03]: Chiffres, SORTIE ↓, pictogrammes et enseignes fictives DOIVENT être vectoriels à la source ; la flèche DOIT se lire à 10 m et le palier bas depuis le haut.
@@ -111,7 +111,7 @@ L reçoit un paquet autonome, ses sources, ses preuves et la liste des écarts.
 
 - **FR-008** [L2-01]: Un seul étage maître d'environ 40 m DOIT réunir sas et pilier (0 à 8 m), vitrine aux trois silhouettes et rideau, point de lecture de l'atrium et palier d'observation avant la première marche (jusqu'à 40 m), avec les mêmes axes à l'aller et au retour.
 - **FR-009** [L2-02]: La consigne DOIT être affichée dans le monde (« Mémorisez cette galerie. Si tout est normal, descendez. Si quelque chose a changé, revenez par la porte de service. »), avec pictogramme de descente à l'escalator et aucun compteur permanent.
-- **FR-010** [L2-02]: La visite témoin DOIT être garantie normale et s'achever à la plaque « Fin du repérage » avant la première marche.
+- **FR-010** [L2-02]: La visite témoin DOIT être garantie normale et s'achever à la plaque « Fin du repérage » avant la première marche. À partir de R9, la partie s'ouvre à 8 m de l'escalator et la plaque ne s'active qu'après un passage à la porte de service (décision de L du 28 décembre).
 - **FR-011** [L2-02]: Le grand chiffre du pilier DOIT toujours indiquer le niveau réel ; le panneau du palier inférieur a sa propre donnée ; au +1 la destination normale est RDC.
 - **FR-012** [L2-03]: Seul un franchissement orienté d'un seuil matérialisé engage la décision ; le seuil de descente est au-delà du peigne ; le sas s'arme quand le joueur a quitté la zone d'arrivée.
 - **FR-013** [L2-03]: Le changement d'étage DOIT être masqué (passage sous la dalle, coude de service), en conservant direction, allure et son, sans dépendre d'une durée sonore ni de la cadence d'image.

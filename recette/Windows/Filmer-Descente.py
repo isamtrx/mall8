@@ -17,7 +17,7 @@ parser.add_argument("--package", required=True); parser.add_argument("--proof", 
 parser.add_argument("--reglage", action="store_true")
 a = parser.parse_args()
 bench = base.Bench(a.package, a.proof)
-cal = base.Calendar().cross("Learn").force(1, "Normal").state(20)
+cal = base.Calendar().repere().force(1, "Normal").state(20)
 begin = cal.frame
 for key, held in ROUTE: cal.key(key, held).state(3)
 cal.state(40)

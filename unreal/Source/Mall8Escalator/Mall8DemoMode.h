@@ -95,6 +95,7 @@ private:
     void ResetGates(bool bSamplePosition);
     bool MoveTo(const FVector& Location, const FRotator& Rotation);
     bool CanReadLearn() const;
+    void WatchGallery(const FVector& Position);
     bool IsPlaying() const;
     void FadeTo(TFunction<void()> Action);
     void TickFade(float DeltaSeconds);
@@ -154,6 +155,8 @@ private:
     FMall8DemoOptions Options;
     int32 RemapIndex = INDEX_NONE;
     bool bMapReady = false;
+    bool bGallerySeen = false;
+    FVector LastSeenPosition = FVector::ZeroVector;
     bool bResumeInPlace = false;
     bool bLinkPending = false;
     bool bRetryPresentInPlace = false;

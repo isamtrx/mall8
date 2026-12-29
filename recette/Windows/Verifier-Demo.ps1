@@ -5,7 +5,7 @@ param(
     [ValidateRange(0,2147483647)][int] $Seed = 16,
     [ValidateRange(0,2147483647)][int] $WalkSeed = 2,
     [string[]] $ExpectedDraws = @('A05','A01','A06','Normal','A03','A04','Normal','A02'),
-    [ValidateSet('Boot','Fresh','Errors','Eight','Resume','Anomaly','Walk','WalkReturn','Panneau','All')][string] $Scenario = 'Eight',
+    [ValidateSet('Boot','Reperage','Fresh','Errors','Eight','Resume','Anomaly','Walk','WalkReturn','Panneau','All')][string] $Scenario = 'Eight',
     [ValidateRange(45,900)][int] $TimeoutSeconds = 450,
     [switch] $Render,
     [switch] $Audio,
@@ -62,6 +62,13 @@ function Get-Calendar ([string] $Name, [string] $Run) {
     function Shot ([string] $Label, [int] $Delay = 8) {
         if ($Render) { Queue-Command ('Shot FILENAME={0} -NOSUFFIX' -f (Join-Path $Run "$Label.png")) $Delay }
     }
+    # Première visite : la plaque n'accepte la fin du repérage qu'après un passage à la porte de service.
+    function Learn {
+        Queue-Command 'Mall8DemoPlace Return'
+        Key 'W' 8
+        State 6
+        Cross 'Learn'
+    }
     function Force-Visit ([int] $Floor, [string] $Id) {
         Queue-Command "Mall8DemoForce $Floor $Id"
         State 45
@@ -75,6 +82,14 @@ function Get-Calendar ([string] $Name, [string] $Run) {
 
     State
     switch ($Name) {
+        'Reperage' {
+            Key 'E' 3
+            Cross 'Learn' 200
+            State 60
+            Key 'S' 206
+            State 6
+            Cross 'Learn'
+        }
         'Fresh' {
             Queue-Command 'Mall8DemoPlace LearnBack'
             Key 'E' 3
@@ -85,14 +100,14 @@ function Get-Calendar ([string] $Name, [string] $Run) {
             Shot '02-visite-evaluee'
         }
         'Errors' {
-            Cross 'Learn'
+            Learn
             Force-Visit 8 'A01'
             Cross-Decision 'Down'
             Force-Visit 1 'Normal'
             Cross-Decision 'Return'
         }
         'Eight' {
-            Cross 'Learn'
+            Learn
             foreach ($id in $draws) {
                 Visit-Joint $id
                 Cross-Decision $(if ($id -eq 'Normal') { 'Down' } else { 'Return' })
@@ -102,6 +117,8 @@ function Get-Calendar ([string] $Name, [string] $Run) {
             Shot '02-rue'
         }
         'Walk' {
+            Key 'S' 170
+            State 12
             Queue-Command 'Mall8DemoKey W true' 12
             $pressFrame = $clock.Frame
             State 95
@@ -122,7 +139,9 @@ function Get-Calendar ([string] $Name, [string] $Run) {
             Shot $walkShots[3] 1
         }
         'WalkReturn' {
-            Key 'W' 209
+            Key 'S' 162
+            State 12
+            Key 'W' 204
             State 46
             Key 'W' 23
             State 10
@@ -142,7 +161,7 @@ function Get-Calendar ([string] $Name, [string] $Run) {
             Shot $returnShots[3]
         }
         'Panneau' {
-            Cross 'Learn'
+            Learn
             $shot = 0
             foreach ($floor in 8,4,1) {
                 foreach ($variant in 'Normal','A01') {
@@ -155,7 +174,7 @@ function Get-Calendar ([string] $Name, [string] $Run) {
             }
         }
         'ResumeWrite' {
-            Cross 'Learn'
+            Learn
             Cross 'Return'
         }
         'ResumeRead' {
@@ -163,7 +182,7 @@ function Get-Calendar ([string] $Name, [string] $Run) {
             Shot '01-reprise'
         }
         'Anomaly' {
-            Cross 'Learn'
+            Learn
             foreach ($id in 'A01','A02','A03','A04','A05','A06') {
                 Force-Visit 8 $id
                 Visit-Joint $id
@@ -198,7 +217,7 @@ function Read-Trace ([string[]] $Lines) {
             })
             continue
         }
-        $match = [regex]::Match($line,'\bMALL8 DEMO (STATE|OPEN|PRESENT|LEARN|STREET|VERDICT|PLACE|SCENE|WRITE_PENDING|PLACE_FAILED|LINK_START|LINK_END) (.*)$')
+        $match = [regex]::Match($line,'\bMALL8 DEMO (STATE|OPEN|PRESENT|LEARN|GALLERY|STREET|VERDICT|PLACE|SCENE|WRITE_PENDING|PLACE_FAILED|LINK_START|LINK_END) (.*)$')
         $prefix = ''
         if (!$match.Success) {
             $inputEvent = [regex]::Match($line,'\bCSVEvent "CsvExecCommand : Mall8DemoKey (\w+) (true|false)"')
@@ -360,7 +379,20 @@ function Inspect ([string] $Name, [string[]] $Lines) {
         foreach ($verdict in $verdicts) { $null = Assert-Link $events $verdict }
     }
 
+    if ($learn.Count) {
+        $seen = @($events | Where-Object Type -eq 'GALLERY')
+        Require ($seen.Count -eq 1 -and $seen[0].Index -lt $learn[0].Index) 'Le repérage doit passer une fois par la porte de service avant la plaque.'
+    }
     switch ($Name) {
+        'Reperage' {
+            Require ($verdicts.Count -eq 0) 'Verdict déclenché pendant le témoin.'
+            $first = @($events | Where-Object { $_.Type -eq 'PLACE' -and $_.Data.marker -eq 'Learn' })
+            Require ($first.Count -eq 2 -and $first[0].Index -lt $seen[0].Index) 'La plaque doit être essayée avant et après la galerie.'
+            Require ([Math]::Abs([double]$states[0].Data.x - 2140) -le 5) 'La partie doit s’ouvrir face à l’escalator.'
+            $back = @($present | Where-Object { $_.Index -gt $first[0].Index -and $_.Index -lt $seen[0].Index -and
+                [Math]::Abs([double]$_.Data.x - 2140) -le 60 -and $_.Data.phase -eq 'tutorial' })
+            Require ($back.Count -ge 1) 'Une descente sans repérage doit ramener au départ.'
+        }
         'Fresh' {
             Require ($verdicts.Count -eq 0) 'Verdict déclenché pendant le témoin.'
             $wrongFacing = @($events | Where-Object { $_.Type -eq 'PLACE' -and $_.Data.marker -eq 'LearnBack' })
@@ -418,7 +450,7 @@ function Inspect ([string] $Name, [string[]] $Lines) {
                     $origin.Data.saved -eq '1' -and $origin.Data.visit -eq $verdict.Data.visit) (
                     'La première visite évaluée est incorrecte.')
             Require ($learn[0].Data.ContainsKey('x') -and
-                    [Math]::Abs([double]$learn[0].Data.x - 2750) -le 110) 'Le témoin doit finir à la plaque.'
+                    [Math]::Abs([double]$learn[0].Data.x - 2820) -le 60) 'Le témoin doit finir à la plaque.'
             $turns = @($events | Where-Object { $_.Type -eq 'KEY' -and $_.Data.Key -eq $turn -and
                 $_.Data.Pressed -eq 'true' -and $_.Index -gt $link.Start.Index -and $_.Index -lt $link.End.Index })
             $paused = @($states | Where-Object { $_.Data.passage -eq $route -and
@@ -584,6 +616,7 @@ function Test-TraceOracle {
     $fixture.Add("LogLoad: LoadMap: /Game/Mall8/Demo/Mall8Demo?Name=Player")
     $fixture.Add("LogLoad: Game class is 'Mall8DemoMode'")
     $fixture.Add('MALL8 DEMO PRESENT phase=tutorial floor=8 visit=1 drawn=Normal presented=Normal saved=1')
+    $fixture.Add('MALL8 DEMO GALLERY phase=tutorial floor=8 visit=1 drawn=Normal presented=Normal saved=1')
     $fixture.Add('MALL8 DEMO LEARN phase=evaluated floor=8 visit=2 drawn=A05 presented=A05 saved=1')
     for ($i = 0; $i -lt $draws.Count; $i++) {
         $id = $draws[$i]
@@ -609,8 +642,9 @@ function Test-TraceOracle {
     $fixture.Add('MALL8 DEMO PRESENT phase=ground floor=0 visit=10 drawn=Normal presented=Normal saved=1')
     $fixture.Add('MALL8 DEMO STREET phase=completed floor=0 visit=10 drawn=Normal presented=Normal saved=1')
     Require ((Inspect 'Eight' $fixture.ToArray()).Verdicts -eq 8) 'La trace synthétique complète doit réussir.'
-    foreach ($fault in 'Verdict','Joint','Street','Link','Momentum','EarlyDestination') {
+    foreach ($fault in 'Gallery','Verdict','Joint','Street','Link','Momentum','EarlyDestination') {
         $variant = switch ($fault) {
+            'Gallery' { $fixture.ToArray() | Where-Object { $_ -notmatch 'MALL8 DEMO GALLERY ' } }
             'Verdict' { $fixture.ToArray() -replace 'choice=return presented=A05','choice=descend presented=A05' }
             'Joint' { $fixture.ToArray() | Where-Object { $_ -notmatch 'triggered visit=2 ' } }
             'Street' { $fixture.ToArray() | Where-Object { $_ -notmatch 'MALL8 DEMO STREET ' } }
@@ -628,11 +662,11 @@ function Test-TraceOracle {
         try { $null = Inspect 'Eight' $variant } catch { $rejected = $true }
         Require $rejected "L’oracle aurait accepté le défaut synthétique $fault."
     }
-    [pscustomobject]@{ scenario = 'Oracle synthétique'; frames = '-'; commands = '-'; controle = '1 positif et 6 refus' }
+    [pscustomobject]@{ scenario = 'Oracle synthétique'; frames = '-'; commands = '-'; controle = '1 positif et 7 refus' }
 }
 if ($DryRun) {
     Test-TraceOracle
-    foreach ($name in 'Fresh','Errors','Eight','ResumeWrite','ResumeRead','Anomaly','Walk','WalkReturn','Panneau') {
+    foreach ($name in 'Reperage','Fresh','Errors','Eight','ResumeWrite','ResumeRead','Anomaly','Walk','WalkReturn','Panneau') {
         $plan = Get-Calendar $name $PSScriptRoot
         Require ($plan.FrameCount -gt 95 -and $plan.Events[-1] -match '^\d+:FlushLog$') "Calendrier $name invalide."
         $downKeys = @($plan.Events | Where-Object { $_ -match ':Mall8DemoKey \w+ true$' })
@@ -649,7 +683,7 @@ if ($DryRun) {
             if ($Render) { Require (@($plan.Events -match ':Shot ').Count -eq 4) 'Quatre captures sont attendues.' }
         }
         if ($name -eq 'Walk' -and $Render) {
-            foreach ($frame in 526,548,578,755) {
+            foreach ($frame in 712,734,764,941) {
                 Require (@($plan.Events -match "^${frame}:Shot ").Count -eq 1 -and
                          ($plan.Events -contains "$($frame - 1):Mall8DemoState")) "Capture ou pose absente autour de la trame $frame."
             }
@@ -674,7 +708,7 @@ $pak = Join-Path $root 'Mall8Escalator\Content\Paks'
 $containers = @(Get-ChildItem -LiteralPath $pak -File | Where-Object Extension -in '.pak','.ucas','.utoc' |
     ForEach-Object { @{ path = $_.Name; bytes = $_.Length; sha256 = (Get-FileHash -LiteralPath $_.FullName).Hash } })
 Require ($containers.Count -ge 1) 'Aucun conteneur de contenu cuisiné.'
-$names = if ($Scenario -eq 'All') { @('Boot','Fresh','Errors','Eight','Resume','Anomaly') } else { @($Scenario) }
+$names = if ($Scenario -eq 'All') { @('Boot','Reperage','Fresh','Errors','Eight','Resume','Anomaly') } else { @($Scenario) }
 
 if ('Boot' -in $names) {
     $boot = Join-Path $bootTools 'Essayer-DemoWindows.ps1'

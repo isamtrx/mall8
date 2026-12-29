@@ -25,7 +25,8 @@ bool UMall8Lot1EyeHeight::ModifyCamera(float /*DeltaTime*/, FMinimalViewInfo& In
     if (CameraOwner && Cast<ACharacter>(CameraOwner->GetViewTarget()))
     {
         // The reused first-person rig rests 167.52 cm above the slab in this level.
-        InOutPOV.Location.Z -= 2.52;
+        // Eye height 130 cm, as measured on the reference picture of the opening view.
+        InOutPOV.Location.Z -= 37.52;
     }
     return false;
 }
