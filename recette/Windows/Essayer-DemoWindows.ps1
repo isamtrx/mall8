@@ -19,7 +19,8 @@ foreach ($file in $outer, $inner) {
     if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Paquet autonome incomplet : $file" }
 }
 
-if (Get-Process -Name 'UnrealEditor','UnrealEditor-Cmd','cl','UnrealPak','Mall8Escalator' -ErrorAction SilentlyContinue) {
+if (Get-Process -Name 'UnrealEditor','UnrealEditor-Cmd','cl','UnrealPak','Mall8Escalator' -ErrorAction SilentlyContinue |
+    Where-Object { "$($_.Id)" -notin ("$env:MALL8_PROCESSUS_BLOQUES" -split ',') }) {
     throw 'Un autre outil lourd existe. Attendre la fin avant cet essai.'
 }
 New-Item -ItemType Directory -Force -Path $qaRoot | Out-Null

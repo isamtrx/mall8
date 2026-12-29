@@ -720,7 +720,8 @@ if ('Boot' -in $names) {
 }
 if (!$names.Count) { return }
 
-if (Get-Process -Name 'UnrealEditor','UnrealEditor-Cmd','cl','UnrealPak','Mall8Escalator' -ErrorAction SilentlyContinue) {
+if (Get-Process -Name 'UnrealEditor','UnrealEditor-Cmd','cl','UnrealPak','Mall8Escalator' -ErrorAction SilentlyContinue |
+    Where-Object { "$($_.Id)" -notin ("$env:MALL8_PROCESSUS_BLOQUES" -split ',') }) {
     throw 'Fenêtre de recette indisponible : un processus de jeu ou de fabrication existe.'
 }
 New-Item -ItemType Directory -Force -Path $qaRoot | Out-Null

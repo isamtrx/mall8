@@ -11,6 +11,7 @@ Les sources utilisées par la scène se trouvent dans `local\mall8\Escalator\Sou
 | Subway Entrance, HDR 1K | Échantillonnage de l’ambiance dans les reflets du métal et du verre. | [Poly Haven, CC0](https://polyhaven.com/a/subway_entrance) |
 | Potted Plant 01, 1K | Plante optimisée à 22 802 triangles, utilisée aux deux paliers. | [Poly Haven, CC0](https://polyhaven.com/a/potted_plant_01) |
 | Full Form Mannequin | Coque ivoire transformée en trois mannequins habillés, en volume dans les vitrines. | [3D Assets, CC0](https://3dassets.dev/assets/clothing-rail-and-wardrobe-mannequin-full-form-e937795f) |
+| Mannequins R10, trois modèles | Vitrines depuis R10, à la place des précédents. Corps et vêtements entièrement modélisés pour Mall8, tombé du tissu simulé dans Blender. | Création Mall8, aucun maillage tiers |
 
 L’escalator est modélisé pour Mall8. Les maillages du verre, de l’inox et du caoutchouc suivent les volées. Le maillage d’une marche rainurée en volume avec ses liserés jaunes est instancié 19 fois par volée. Les marches défilent à 0,50 m/s puis disparaissent sous les peignes fixes. Sur les mains courantes, le motif du caoutchouc défile à la même vitesse grâce à des UV qui mesurent la distance le long de la courbe. Une pente de collision continue porte le joueur sous les marches mobiles. Des protections latérales épousent le verre jusqu’aux paliers.
 

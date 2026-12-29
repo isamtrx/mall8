@@ -1,6 +1,6 @@
 @echo off
 rem Un seul bouton : installe la demo dans "jeu\" a cote de ce fichier si besoin, puis la lance.
-rem Si une demo plus recente (Demo-R9) est deja dans "jeu\", c'est elle qui s'ouvre. Le depot public contient R7.
+rem Si une demo plus recente (Demo-R10) est deja dans "jeu\", c'est elle qui s'ouvre. Le depot public contient R7.
 rem Tout est dans ce depot (dossier "installation") : aucun telechargement, aucun autre disque.
 rem   --check   : dit si le jeu est installe, sans rien installer ni lancer
 rem   --install : installe sans lancer
@@ -17,9 +17,9 @@ set "TMPDIR8=%JEU%\%VERSION%.partiel"
 set "SYS=%SystemRoot%\System32"
 set "NOM=Demo R7"
 
-if not exist "%JEU%\Demo-R9\Mall8Escalator.exe" goto publique
-set "MALL8_HOME=%JEU%\Demo-R9"
-set "NOM=Demo R9"
+if not exist "%JEU%\Demo-R10\Mall8Escalator.exe" goto publique
+set "MALL8_HOME=%JEU%\Demo-R10"
+set "NOM=Demo R10"
 goto installe
 
 :publique

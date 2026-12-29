@@ -2,21 +2,25 @@
 
 Dernière mise à jour : 29 décembre 2026. Périmètre : [SCOPE.md](SCOPE.md). Preuves : [VALIDATION.md](VALIDATION.md).
 
-## Lot actif · R9, installée le 29 décembre, acceptation de L attendue (G7)
+## Lot actif · R10, installée le 29 décembre, avis de L attendu
 
-Mandat de L : « Fabrique R9 », puis « installe R9 dès que la recette passe et push » ([décisions](docs/DECISIONS.md)).
+Mandat de L : « Oui, continue » sur l'essai aux six effets, puis « installe R10 dès que la recette passe et push » ([décisions](docs/DECISIONS.md)).
 
 | Élément | État |
 | --- | --- |
-| Contenu | Hall de départ conforme au cahier, aller-retour obligatoire, regard à 1,30 m, champ de vision 78, sons de pas préchargés |
-| Fabrication | Session `r9b`, script [Fabriquer-R9.ps1](local/dossiers/r9-20261229/Fabriquer-R9.ps1) ; scène : [r9-depart](local/dossiers/r9-depart-20261227/LISEZMOI.md) |
-| Recette | 23 étapes réussies, 1 000 tirages ; un essai recalé puis rejoué : [recette R9](local/dossiers/r9-20261229/recette-r9.md) |
-| Version active | `Demo-R9` sur le poste de L ; partie et réglages copiés depuis R7, originaux gardés |
-| Dépôt public | Code et documents de R9 ; le jeu installable y reste R7 |
+| Contenu | Galerie refaite et éclaircie, atrium visible sur toute la marche, réflexion plane au sol, halo des lampes, trois mannequins habillés, réglage d'image plus fluide. Même parcours, mêmes anomalies |
+| Fabrication | Session `r10`, script [Fabriquer-R10.ps1](local/dossiers/r10-lumiere-20261229/fabrication/Fabriquer-R10.ps1) ; scène : [r10-lumiere](local/dossiers/r10-lumiere-20261229/LISEZMOI.md) |
+| Recette | 23 étapes réussies au dernier passage, 1 000 tirages ; trois étapes rejouées : [recette R10](local/dossiers/r10-lumiere-20261229/fabrication/recette-r10.md) |
+| Version active | `Demo-R10` sur le poste de L ; partie et réglages copiés depuis R9, originaux gardés |
+| Dépôt public | Code et documents de R10 ; le jeu installable y reste R7 |
 
-**Prochaine action.** Essai de R9 par L, puis sa décision d'acceptation. Reste ouvert : contre-revue indépendante, publication du paquet R9 (non décidée), tache au sol sous la fontaine avec A03, teinte plus jaune de l'ancienne galerie.
+**Prochaine action.** Avis de L en jeu sur R10 (G7). Défauts connus : panneau sombre dans le vide de l'atrium, rez-de-chaussée plus jaune, tache au sol sous la fontaine en A03.
 
-## Lot précédent · R7, acceptée par L le 23 décembre (G7)
+## Lot précédent · R9, installée puis rejetée par L le 29 décembre
+
+Hall de départ du cahier, aller-retour obligatoire, regard à 1,30 m. L : « c'est de pire en pire ». [Recette](local/dossiers/r9-20261229/recette-r9.md). Paquet et partie conservés.
+
+## Lot antérieur · R7, acceptée par L le 23 décembre (G7)
 
 Mandat de L : « corrige les vitrines, le sol et les bruits de pas », puis « installe R7 dès que la recette passe et push ».
 

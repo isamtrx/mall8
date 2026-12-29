@@ -1,5 +1,29 @@
 # Mall8 · découverte
 
+## Reprise du 29 décembre 2026 · L rejette R9
+
+**Fait.** L a ouvert R9 environ 50 secondes, puis : « c'est de pire en pire », « t'as rien fait » au sujet des effets demandés le 26 décembre (instances procédurales, matières PBR, réflexions planes, émissif et halo, lumière volumétrique, dégradé de couleur). Vérification : ces effets avaient été essayés sur une copie, puis laissés hors de R9, sans que ce soit dit clairement. Reproche fondé.
+
+**Fait.** R9 colle deux lieux : un hall neuf, clair, et l'ancienne galerie, sombre et jaune. Les six anomalies et l'essentiel de la marche sont du côté ancien. Une partie en cours y reprend directement : le hall neuf peut ne pas être vu.
+
+**Lectures sur *The Exit 8*.**
+
+| Observé | Comportement recherché | Mall8 R9 |
+| --- | --- | --- |
+| Un seul couloir, sans menu ni titre au lancement ([Hon](https://adrianhon.substack.com/p/the-exit-8)) | Mémoriser le lieu dès les premières secondes | Deux lieux, plus un aller-retour imposé |
+| Carrelage blanc, néons durs, rendu proche de la photo (même source) | Toute ligne déplacée paraît fausse | Pénombre jaune : l'œil ne distingue pas défaut et anomalie |
+| Affiches d'un côté, portes de l'autre, un passant qui revient (même source) | Des repères comptables, toujours à la même place | Rideaux presque identiques, vide sombre à droite |
+| Surtout des anomalies discrètes, quelques-unes violentes, sans répétition (même source) | Entretenir le doute, puis la peur | Six anomalies, aucune menace |
+| Un passage, une règle, un prix ([note.com](https://note.com/bespfjapan/n/na1c701c5b4ab?hl=en)) | Finir un petit jeu très soigné | Beaucoup de versions, un lieu jamais fini |
+
+**Concurrents dans un centre commercial.** [False Mall](https://store.steampowered.com/app/3095550), [Escape: Mall](https://store.steampowered.com/app/3639220) (plus de 40 anomalies, descente d'étage en étage par ascenseur), [Lawncrest Mall](https://store.steampowered.com/app/5376020) (50 annoncées). Le thème seul ne distingue donc pas Mall8. La descente par escalator et l'atrium restent ses signes propres : *hypothèse*.
+
+**Modèle retenu (inférence forte).** Un seul lieu, court, net et uniformément éclairé, au rendu des images du cahier. La beauté sert la règle : sans rendu crédible, une anomalie ressemble à un défaut du jeu.
+
+**Inconnues critiques.** Dimensions du couloir d'*Exit 8* et méthode d'éclairage : aucune page lue ne les donne. Fluidité sur la carte cible. Coût des réflexions planes : Epic conseille de prévoir [la moitié du temps d'image](https://dev.epicgames.com/documentation/en-us/unreal-engine/planar-reflections-in-unreal-engine).
+
+**Ce qui ferait changer d'avis.** L préfère l'ancienne galerie, ou des joueurs trouvent les anomalies aussi bien dans la pénombre.
+
 ## Synthèse du modèle causal · 20 décembre 2026
 
 Condensé des sections datées ci-dessous, qui gardent leur portée d'origine. Aucune observation de joueur extérieur n'existe à ce jour.

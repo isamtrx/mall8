@@ -1,13 +1,13 @@
 # Mall8 · recette et livraison
 
-État au 23 décembre 2026. Critères : [SCOPE.md](SCOPE.md).
+État au 29 décembre 2026. Critères : [SCOPE.md](SCOPE.md).
 
 ## État de livraison
 
 | Question | Réponse |
 | --- | --- |
-| Prêt à essayer | Oui, `Demo-R9` par `Ouvrir Mall8.cmd` sur le poste de L depuis le 29 décembre, [recette R9](local/dossiers/r9-20261229/recette-r9.md) passée ; `Demo-R7`, `Demo-R6`, `Demo-R5`, `Demo-R4` et `Demo-R3` conservées |
-| Accepté par L | R9 : pas encore. R7 : oui, le 23 décembre : « J'accepte R7 ». R6, le 23 décembre : « J'accepte R6 ». R5, le 22 décembre : « J'accepte R5 » ([DECISIONS](docs/DECISIONS.md)). Fiche d'essai non remplie ; limites de la recette toujours ouvertes |
+| Prêt à essayer | Oui, `Demo-R10` par `Ouvrir Mall8.cmd` sur le poste de L depuis le 29 décembre, [recette R10](local/dossiers/r10-lumiere-20261229/fabrication/recette-r10.md) passée ; `Demo-R9`, `Demo-R7`, `Demo-R6`, `Demo-R5`, `Demo-R4` et `Demo-R3` conservées |
+| Accepté par L | R10 : pas encore. R9 : non, rejetée le 29 décembre. R7 : oui, le 23 décembre : « J'accepte R7 ». R6, le 23 décembre : « J'accepte R6 ». R5, le 22 décembre : « J'accepte R5 » ([DECISIONS](docs/DECISIONS.md)). Fiche d'essai non remplie ; limites de la recette toujours ouvertes |
 | Publié | Jeu : R7, le 24 décembre, dans [installation/](installation) et en [version demo-r7](https://github.com/isamtrx/mall8/releases/tag/demo-r7), sur décision de L ([DECISIONS](docs/DECISIONS.md)). Droits de la voix et licence Unreal non établis. Code et documents : dépôt public [isamtrx/mall8](https://github.com/isamtrx/mall8) depuis le 23 décembre |
 | Dossier de contrôle R7 | [qualification-r7-g7.json](local/dossiers/r7-20261223/qualification-r7-g7.json) : G3 et G7 enregistrés, [contre-revue](local/dossiers/r7-20261223/contre-revue-r7.md) conforme avec réserves |
 | Dossier de contrôle R6 | [qualification-r6-poc.json](local/dossiers/livraison-20261222/qualification-r6-poc.json) : G7 enregistré |
@@ -35,6 +35,7 @@
 | R6 | Recette de R5 rejouée, film continu jusqu'à la rue, visite muette sous-titrée, échec de restauration, 16 interruptions, 1 000 graines, contre-revue | Ombre du joueur à l'image, arrêt pendant une écriture, écoute, essai humain, cible | [recette R6](local/dossiers/livraison-20261222/recette-r6.md) |
 | R7 | Recette de R6 rejouée, plus bruits de pas, moiré du sol, images avant et après, niveau sonore des pas et contre-revue | Volume et rythme des pas à l'oreille, ombre du joueur, essai humain, cible | [recette R7](local/dossiers/r7-20261223/recette-r7.md) |
 | R9 | Recette de R7 rejouée et adaptée au nouveau départ, plus aller-retour obligatoire, obstacles en marche libre, fluidité comparée à R7 | Contre-revue, écoute, essai humain, cible | [recette R9](local/dossiers/r9-20261229/recette-r9.md) |
+| R10 | Recette de R9 rejouée. Comparaison d'images des anomalies adaptée au lissage temporel, avec contre-épreuves. Fluidité comparée à R9 | Contre-revue, écoute, netteté en mouvement à l'œil, essai humain, cible | [recette R10](local/dossiers/r10-lumiere-20261229/fabrication/recette-r10.md) |
 
 ### Contre-revue de R4 (21 décembre)
 
@@ -82,4 +83,4 @@ Verdict à consigner dans [docs/DECISIONS.md](docs/DECISIONS.md) : accepté, acc
 
 ## Retour arrière
 
-`jeu\Demo-R7` garde la version précédente et la partie de L d'avant R9 : `jeu\Demo-R7\Mall8Escalator.exe`. `local\mall8\Windows\Demo-R6` garde la version acceptée le 23 décembre, et sa partie ; `Demo-R5` garde celle acceptée le 22 décembre ; `Demo-R4` garde votre partie d'origine ; `archives\lanceurs\Ouvrir Mall8 - Reference R3.cmd` garde R3. Les paquets précédents restent sous `local\mall8\Windows`. Un profil V2 est refusé par un exécutable V1 : garder une copie de `run.a` et `run.b` avant de revenir à une version d'avant le format V2 ([détail](coeur/README.md#sauvegardes-v1-et-v2)).
+`jeu\Demo-R9` garde la version rejetée et la partie de L d'avant R10. `jeu\Demo-R7` garde la version acceptée et la partie de L d'avant R9 : `jeu\Demo-R7\Mall8Escalator.exe`. `local\mall8\Windows\Demo-R6` garde la version acceptée le 23 décembre, et sa partie ; `Demo-R5` garde celle acceptée le 22 décembre ; `Demo-R4` garde votre partie d'origine ; `archives\lanceurs\Ouvrir Mall8 - Reference R3.cmd` garde R3. Les paquets précédents restent sous `local\mall8\Windows`. Un profil V2 est refusé par un exécutable V1 : garder une copie de `run.a` et `run.b` avant de revenir à une version d'avant le format V2 ([détail](coeur/README.md#sauvegardes-v1-et-v2)).

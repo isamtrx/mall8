@@ -29,7 +29,7 @@ Dans les documents, `local/…` désigne des dossiers de fabrication et de preuv
 
 **Sauvegarde :** deux emplacements alternés `run.a` et `run.b`, sous `Saved\SaveGames\Mall8` du paquet. La partie reprend à la visite en cours.
 
-**État :** ce dépôt installe et ouvre `Demo-R7`, acceptée par L le 23 décembre et publiée le 24. Sur le poste de L, le bouton ouvre `Demo-R9` depuis le 29 décembre (nouveau hall de départ) ; elle n'est ni acceptée ni publiée, et le code de `unreal/` est celui de R9. `Demo-R6` est la version antérieure à R7 ; le code et les documents sont dans un dépôt public. `Demo-R3` reste la référence (`archives\lanceurs\Ouvrir Mall8 - Reference R3.cmd`). Mall8 reste un POC, par décision de L du 23 décembre.
+**État :** ce dépôt installe et ouvre `Demo-R7`, acceptée par L le 23 décembre et publiée le 24. Sur le poste de L, le bouton ouvre `Demo-R10` depuis le 29 décembre (galerie refaite, reflets au sol, atrium prolongé) ; elle n'est ni acceptée ni publiée, et le code de `unreal/` est celui de R10. `Demo-R9`, rejetée par L, est conservée. `Demo-R6` est la version antérieure à R7 ; le code et les documents sont dans un dépôt public. `Demo-R3` reste la référence (`archives\lanceurs\Ouvrir Mall8 - Reference R3.cmd`). Mall8 reste un POC, par décision de L du 23 décembre.
 
 ## Où chercher
 

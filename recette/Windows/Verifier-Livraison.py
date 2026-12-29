@@ -40,9 +40,11 @@ def wait_memory(phys=0.9, commit=3.0, limit=60):
 
 def foreign_game(own):
     """Un jeu ouvert par quelqu'un d'autre a priorité : ne rien lancer à côté."""
+    # Processus terminés que Windows ne libère pas : numéros donnés à la main, un redémarrage les efface.
+    bloques = {int(n) for n in os.environ.get("MALL8_PROCESSUS_BLOQUES", "").split(",") if n}
     listing = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, errors="replace").stdout
     busy = [line for line in listing.splitlines() if re.match(r'"(Mall8Escalator|UnrealEditor(-Cmd)?|UnrealPak|cl)\.exe"', line) and
-            int(line.split('","')[1]) not in own]
+            int(line.split('","')[1]) not in own | bloques]
     if busy: raise RuntimeError("Jeu ou fabrication déjà actif, contrôle reporté : " + "; ".join(busy))
 
 
@@ -346,7 +348,7 @@ JOINT = {"A04": "JointCurtain", "A05": "JointAnnounce", "A06": "JointTicket"}
 
 
 def paires(bench, jobs, names):
-    from PIL import Image
+    from PIL import Image, ImageFilter
     import numpy as np
 
     def one(item):
@@ -377,8 +379,13 @@ def paires(bench, jobs, names):
         for view, *_ in views:
             a, b, c = (np.asarray(Image.open(run / f"{l}-{view}.png").convert("RGB"), np.int16)
                        for l in ("1-temoin", "2-anomalie", "3-suivante"))
-            changed = lambda p, q: float((np.abs(p - q).max(2) > 24).mean() * 100)
-            result[view] = {"anomalie_%": round(changed(a, b), 3), "retabli_%": round(changed(a, c), 3)}
+            # Le lissage temporel (depuis R10) fait trembler les contours d'un pixel d'une photo à l'autre :
+            # seuls comptent les écarts d'au moins 3 x 3 pixels. Les valeurs brutes restent consignées.
+            mask = lambda p, q: np.abs(p - q).max(2) > 24
+            solid = lambda m: np.asarray(Image.fromarray(m.astype("uint8") * 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))) > 0
+            pct = lambda m: round(float(m.mean() * 100), 3)
+            m, r = mask(a, b), mask(a, c)
+            result[view] = {"anomalie_%": pct(solid(m)), "retabli_%": pct(solid(r)), "brut_%": [pct(m), pct(r)]}
             sheet = Image.new("RGB", (1920, 360))
             for i, p in enumerate((a, b, c)): sheet.paste(Image.fromarray(p.astype("uint8")).resize((640, 360)), (640 * i, 0))
             sheet.save(bench.proof / f"planche-{name}-{view}.jpg", quality=85)
