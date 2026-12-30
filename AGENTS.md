@@ -8,7 +8,7 @@ Rédigé le 20 décembre 2026. Complète les règles communes sans les remplacer
 |---|---|
 | Ce dépôt | Découverte, documentation, lanceurs, fiches et maquettes, recette, tests du cœur |
 | `local\mall8\Escalator` | Projet Unreal 5.9 éditable. Source unique du cœur C++ : `Source\Mall8Escalator\mall8` |
-| `jeu\Demo-R10` | Démo active sur le poste de L, ouverte par `Ouvrir Mall8.cmd` si elle est présente, avec la partie de L. Hors Git, non publiée |
+| `jeu\Demo-R10` | Démo active sur le poste de L, acceptée le 30 décembre, ouverte par `Ouvrir Mall8.cmd` si elle est présente, avec la partie de L. Hors Git, non publiée |
 | `local\mall8\Windows\Demo-R10` | Paquet d'origine de R10, conservé |
 | `jeu\Demo-R9` | Version rejetée par L le 29 décembre, avec sa partie. Hors Git, non publiée |
 | `local\mall8\Windows\Demo-R9` | Paquet d'origine de R9, conservé |

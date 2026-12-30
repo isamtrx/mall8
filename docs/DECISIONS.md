@@ -39,6 +39,7 @@
 | 29 déc. | R9 : « c'est de pire en pire », « t'as rien fait » ; lectures sur *The Exit 8* et six effets demandés à nouveau | R9 n'est pas acceptée. Essai des six effets et de la galerie refaite sur une copie, images à valider avant toute fabrication | [essai](../local/dossiers/r10-lumiere-20261229/LISEZMOI.md), [découverte](DISCOVERY.md) |
 | 29 déc. | « Oui, continue », en réponse à « Est-ce que cette direction te va, pour que je corrige ces défauts et que j'en fasse la prochaine version ? » | Direction de l'essai aux six effets retenue (G2). R10 : défauts corrigés, fabrication et recette. Ne vaut ni acceptation de R10 (G7), ni publication de son paquet | [essai](../local/dossiers/r10-lumiere-20261229/LISEZMOI.md) |
 | 29 déc. | « installe R10 dès que la recette passe et push » | R10 remplace R9 derrière le bouton du poste après une recette sans échec restant, puis sources et documents sont poussés. Ne vaut ni G7, ni publication du paquet R10 : le dépôt public garde le paquet R7 | [recette](../local/dossiers/r10-lumiere-20261229/fabrication/recette-r10.md) |
+| 30 déc. | « J'accepte R10 », en réponse à « Après y avoir joué, est-ce que tu acceptes R10 ? » (G7) | Démo `Demo-R10`, jeu SHA-256 `68FA6E811409ADC1…`. Aucune réserve exprimée. Aucun compte rendu d'essai ou d'écoute joint. Les limites et défauts annoncés avant la réponse restent ouverts. Ne vaut ni publication du paquet R10, ni dépense | Session Claude du 30 décembre |
 
 **Jamais décidé à ce jour :** dépense. La publication du jeu a été décidée le 24 décembre, pour R7 seulement.
 

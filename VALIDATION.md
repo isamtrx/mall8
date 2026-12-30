@@ -1,13 +1,13 @@
 # Mall8 · recette et livraison
 
-État au 29 décembre 2026. Critères : [SCOPE.md](SCOPE.md).
+État au 30 décembre 2026. Critères : [SCOPE.md](SCOPE.md).
 
 ## État de livraison
 
 | Question | Réponse |
 | --- | --- |
 | Prêt à essayer | Oui, `Demo-R10` par `Ouvrir Mall8.cmd` sur le poste de L depuis le 29 décembre, [recette R10](local/dossiers/r10-lumiere-20261229/fabrication/recette-r10.md) passée ; `Demo-R9`, `Demo-R7`, `Demo-R6`, `Demo-R5`, `Demo-R4` et `Demo-R3` conservées |
-| Accepté par L | R10 : pas encore. R9 : non, rejetée le 29 décembre. R7 : oui, le 23 décembre : « J'accepte R7 ». R6, le 23 décembre : « J'accepte R6 ». R5, le 22 décembre : « J'accepte R5 » ([DECISIONS](docs/DECISIONS.md)). Fiche d'essai non remplie ; limites de la recette toujours ouvertes |
+| Accepté par L | R10 : oui, le 30 décembre : « J'accepte R10 ». R9 : non, rejetée le 29 décembre. R7 : oui, le 23 décembre : « J'accepte R7 ». R6, le 23 décembre : « J'accepte R6 ». R5, le 22 décembre : « J'accepte R5 » ([DECISIONS](docs/DECISIONS.md)). Fiche d'essai non remplie ; limites de la recette toujours ouvertes |
 | Publié | Jeu : R7, le 24 décembre, dans [installation/](installation) et en [version demo-r7](https://github.com/isamtrx/mall8/releases/tag/demo-r7), sur décision de L ([DECISIONS](docs/DECISIONS.md)). Droits de la voix et licence Unreal non établis. Code et documents : dépôt public [isamtrx/mall8](https://github.com/isamtrx/mall8) depuis le 23 décembre |
 | Dossier de contrôle R7 | [qualification-r7-g7.json](local/dossiers/r7-20261223/qualification-r7-g7.json) : G3 et G7 enregistrés, [contre-revue](local/dossiers/r7-20261223/contre-revue-r7.md) conforme avec réserves |
 | Dossier de contrôle R6 | [qualification-r6-poc.json](local/dossiers/livraison-20261222/qualification-r6-poc.json) : G7 enregistré |

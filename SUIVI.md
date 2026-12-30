@@ -1,8 +1,8 @@
 # Mall8 · suivi et reprise
 
-Dernière mise à jour : 29 décembre 2026. Périmètre : [SCOPE.md](SCOPE.md). Preuves : [VALIDATION.md](VALIDATION.md).
+Dernière mise à jour : 30 décembre 2026. Périmètre : [SCOPE.md](SCOPE.md). Preuves : [VALIDATION.md](VALIDATION.md).
 
-## Lot actif · R10, installée le 29 décembre, avis de L attendu
+## Lot actif · R10, acceptée par L le 30 décembre (G7)
 
 Mandat de L : « Oui, continue » sur l'essai aux six effets, puis « installe R10 dès que la recette passe et push » ([décisions](docs/DECISIONS.md)).
 
@@ -14,7 +14,7 @@ Mandat de L : « Oui, continue » sur l'essai aux six effets, puis « installe R
 | Version active | `Demo-R10` sur le poste de L ; partie et réglages copiés depuis R9, originaux gardés |
 | Dépôt public | Code et documents de R10 ; le jeu installable y reste R7 |
 
-**Prochaine action.** Avis de L en jeu sur R10 (G7). Défauts connus : panneau sombre dans le vide de l'atrium, rez-de-chaussée plus jaune, tache au sol sous la fontaine en A03.
+**Prochaine action.** Aucune en cours ; le prochain lot revient à L. Défauts connus, non corrigés : panneau sombre dans le vide de l'atrium, rez-de-chaussée plus jaune, tache au sol sous la fontaine en A03.
 
 ## Lot précédent · R9, installée puis rejetée par L le 29 décembre
 
