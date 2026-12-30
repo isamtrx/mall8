@@ -2,7 +2,22 @@
 
 Dernière mise à jour : 30 décembre 2026. Périmètre : [SCOPE.md](SCOPE.md). Preuves : [VALIDATION.md](VALIDATION.md).
 
-## Lot actif · R10, acceptée par L le 30 décembre (G7)
+## Lot actif · R11, corrections de R10 sur une copie de la scène
+
+Mandat de L : « ouais » à la question sur une R11 corrigeant quatre défauts ([décisions](docs/DECISIONS.md)). Responsable : session Claude du 30 décembre. Aucun fork.
+
+| Élément | État |
+| --- | --- |
+| Quatre défauts annoncés | Panneau sombre, rez-de-chaussée jaune, rue noire, tache sous la fontaine : corrigés sur la copie |
+| Trouvés par la revue du parcours | Reste de fontaine dans le couloir du bas, mot SORTIE caché par une lampe, trou au plafond, immeuble central invisible, jonction ouverte entre les deux salles, écriteau vide côté galerie : corrigés sur la copie |
+| Preuve | [Comparaison R10 et essai](local/dossiers/r11-20261230/R10-et-R11.jpg), 65 images de tout le parcours |
+| Coût d'affichage | Neuf vues mesurées à la suite : 42,1 ms pour R10, 40,4 ms pour l'essai |
+| Reste visible | Fin liseré noir en haut de la jonction des deux salles ; noir au-delà des immeubles sur les côtés de la rue ; sol un peu plus clair à la place de la fontaine |
+| Non fait | Report dans le projet principal, fabrication, recette. Collisions à contrôler par la recette |
+
+**Prochaine action.** Accord de L sur les images, puis `Reporter.py`, `Fabriquer-R11.ps1` et `Suite-R11.sh` du [dossier R11](local/dossiers/r11-20261230/). Installation sur demande de L.
+
+## Lot précédent · R10, acceptée par L le 30 décembre (G7)
 
 Mandat de L : « Oui, continue » sur l'essai aux six effets, puis « installe R10 dès que la recette passe et push » ([décisions](docs/DECISIONS.md)).
 
@@ -14,9 +29,9 @@ Mandat de L : « Oui, continue » sur l'essai aux six effets, puis « installe R
 | Version active | `Demo-R10` sur le poste de L ; partie et réglages copiés depuis R9, originaux gardés |
 | Dépôt public | Code et documents de R10 ; le jeu installable y reste R7 |
 
-**Prochaine action.** Aucune en cours ; le prochain lot revient à L. Défauts connus, non corrigés : panneau sombre dans le vide de l'atrium, rez-de-chaussée plus jaune, tache au sol sous la fontaine en A03.
+Ses défauts connus sont traités par R11.
 
-## Lot précédent · R9, installée puis rejetée par L le 29 décembre
+## Lot antérieur · R9, installée puis rejetée par L le 29 décembre
 
 Hall de départ du cahier, aller-retour obligatoire, regard à 1,30 m. L : « c'est de pire en pire ». [Recette](local/dossiers/r9-20261229/recette-r9.md). Paquet et partie conservés.
 

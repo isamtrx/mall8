@@ -1,5 +1,11 @@
 # Mall8 · découverte
 
+## Leçon du 30 décembre 2026 · des défauts annoncés trop tard
+
+*Établi.* Avant de fabriquer R10, l'agent avait vu le rez-de-chaussée jaune, la rue noire et la tache sous la fontaine. Il les a jugés mineurs et ne les a dits à L qu'après l'installation. Le panneau sombre n'a été vu que dans le film du jeu fini, car seules des vues choisies étaient contrôlées. Une revue de tout le parcours, quatre regards par point, a montré d'autres défauts dès le premier passage.
+
+**Règle.** Avant toute fabrication : rendre tout le parcours, regarder chaque image, corriger, puis donner à L la liste de ce qui reste. Un défaut connu ne s'annonce jamais après la livraison.
+
 ## Reprise du 29 décembre 2026 · L rejette R9
 
 **Fait.** L a ouvert R9 environ 50 secondes, puis : « c'est de pire en pire », « t'as rien fait » au sujet des effets demandés le 26 décembre (instances procédurales, matières PBR, réflexions planes, émissif et halo, lumière volumétrique, dégradé de couleur). Vérification : ces effets avaient été essayés sur une copie, puis laissés hors de R9, sans que ce soit dit clairement. Reproche fondé.
