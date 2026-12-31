@@ -13,10 +13,10 @@ Mandat de L : « Fabrique et installe R11 » ([décisions](docs/DECISIONS.md)). 
 | Recette | 23 étapes réussies au dernier passage, 1 000 tirages dont 7 parties rejouées après un dépassement de délai : [recette R11](local/dossiers/r11-20261230/fabrication/recette-r11.md) |
 | Version active | `Demo-R11` sur le poste de L ; partie et réglages copiés depuis R10, originaux gardés |
 | Reste visible | Liseré noir à la jonction des deux salles ; noir sur les côtés de la rue ; sol plus clair à la place de la fontaine ; vêtement du mannequin A02 noirci au bord ; comptoir A06 sans ombre au sol |
-| Fluidité | Mesures contradictoires face à R10 (égale, puis plus lente de 14 à 37 %) : à remesurer |
+| Fluidité | Égale à R10 à 1 ms près (médianes de quatre passages alternés), 20 à 26 images/s sur le poste |
 | Dépôt public | Code et documents ; le jeu installable y reste R7 |
 
-**Prochaine action.** Essais d'images pour R12 sur une copie, demandés par L (« Oui, prépare-les ») : usure des surfaces, ombres de contact, écho par lieu, fluidité, avec le coût mesuré de chacun. Aucune fabrication de R12 sans accord de L.
+**Prochaine action.** Accord de L sur les [essais R12](local/dossiers/r12-20261230/LISEZMOI.md), faits sur une copie : usure, ombres de contact, écho, fluidité. Aucune fabrication de R12 sans cet accord. Avis de L sur R11 attendu.
 
 ## Lot précédent · R10, acceptée par L le 30 décembre (G7)
 
