@@ -1,21 +1,22 @@
 # Mall8 · suivi et reprise
 
-Dernière mise à jour : 30 décembre 2026. Périmètre : [SCOPE.md](SCOPE.md). Preuves : [VALIDATION.md](VALIDATION.md).
+Dernière mise à jour : 31 décembre 2026. Périmètre : [SCOPE.md](SCOPE.md). Preuves : [VALIDATION.md](VALIDATION.md).
 
-## Lot actif · R11, corrections de R10 sur une copie de la scène
+## Lot actif · R11, installée le 31 décembre, en attente de l'avis de L (G7)
 
-Mandat de L : « ouais » à la question sur une R11 corrigeant quatre défauts ([décisions](docs/DECISIONS.md)). Responsable : session Claude du 30 décembre. Aucun fork.
+Mandat de L : « Fabrique et installe R11 » ([décisions](docs/DECISIONS.md)). Responsable : session Claude du 30 décembre. Aucun fork.
 
 | Élément | État |
 | --- | --- |
-| Quatre défauts annoncés | Panneau sombre, rez-de-chaussée jaune, rue noire, tache sous la fontaine : corrigés sur la copie |
-| Trouvés par la revue du parcours | Reste de fontaine dans le couloir du bas, mot SORTIE caché par une lampe, trou au plafond, immeuble central invisible, jonction ouverte entre les deux salles, écriteau vide côté galerie : corrigés sur la copie |
-| Preuve | [Comparaison R10 et essai](local/dossiers/r11-20261230/R10-et-R11.jpg), 65 images de tout le parcours |
-| Coût d'affichage | Neuf vues mesurées à la suite : 42,1 ms pour R10, 40,4 ms pour l'essai |
-| Reste visible | Fin liseré noir en haut de la jonction des deux salles ; noir au-delà des immeubles sur les côtés de la rue ; sol un peu plus clair à la place de la fontaine |
-| Non fait | Report dans le projet principal, fabrication, recette. Collisions à contrôler par la recette |
+| Contenu | Panneau sombre, rez-de-chaussée jaune, rue noire, tache sous la fontaine et défauts trouvés par la revue du parcours corrigés. Même parcours, mêmes anomalies |
+| Preuve à l'image | [Comparaison R10 et R11](local/dossiers/r11-20261230/R10-et-R11.jpg) |
+| Recette | 23 étapes réussies au dernier passage, 1 000 tirages dont 7 parties rejouées après un dépassement de délai : [recette R11](local/dossiers/r11-20261230/fabrication/recette-r11.md) |
+| Version active | `Demo-R11` sur le poste de L ; partie et réglages copiés depuis R10, originaux gardés |
+| Reste visible | Liseré noir à la jonction des deux salles ; noir sur les côtés de la rue ; sol plus clair à la place de la fontaine ; vêtement du mannequin A02 noirci au bord ; comptoir A06 sans ombre au sol |
+| Fluidité | Mesures contradictoires face à R10 (égale, puis plus lente de 14 à 37 %) : à remesurer |
+| Dépôt public | Code et documents ; le jeu installable y reste R7 |
 
-**Prochaine action.** Accord de L sur les images, puis `Reporter.py`, `Fabriquer-R11.ps1` et `Suite-R11.sh` du [dossier R11](local/dossiers/r11-20261230/). Installation sur demande de L.
+**Prochaine action.** Essais d'images pour R12 sur une copie, demandés par L (« Oui, prépare-les ») : usure des surfaces, ombres de contact, écho par lieu, fluidité, avec le coût mesuré de chacun. Aucune fabrication de R12 sans accord de L.
 
 ## Lot précédent · R10, acceptée par L le 30 décembre (G7)
 
@@ -26,7 +27,7 @@ Mandat de L : « Oui, continue » sur l'essai aux six effets, puis « installe R
 | Contenu | Galerie refaite et éclaircie, atrium visible sur toute la marche, réflexion plane au sol, halo des lampes, trois mannequins habillés, réglage d'image plus fluide. Même parcours, mêmes anomalies |
 | Fabrication | Session `r10`, script [Fabriquer-R10.ps1](local/dossiers/r10-lumiere-20261229/fabrication/Fabriquer-R10.ps1) ; scène : [r10-lumiere](local/dossiers/r10-lumiere-20261229/LISEZMOI.md) |
 | Recette | 23 étapes réussies au dernier passage, 1 000 tirages ; trois étapes rejouées : [recette R10](local/dossiers/r10-lumiere-20261229/fabrication/recette-r10.md) |
-| Version active | `Demo-R10` sur le poste de L ; partie et réglages copiés depuis R9, originaux gardés |
+| Version | `Demo-R10`, active du 29 au 31 décembre ; partie et réglages copiés depuis R9, originaux gardés |
 | Dépôt public | Code et documents de R10 ; le jeu installable y reste R7 |
 
 Ses défauts connus sont traités par R11.
@@ -92,4 +93,4 @@ Spécification, plan et tâches tirés du cahier, extension `asef`, contrôle `o
 
 ## Décisions attendues de L
 
-Accepter ou non R9 après essai ; publier ou non son paquet. R7 publiée le 24 décembre sur décision de L ; dépense jamais décidée ([DECISIONS](docs/DECISIONS.md)).
+Accepter ou non R11 après essai ; publier ou non un paquet plus récent que R7. R7 publiée le 24 décembre sur décision de L ; dépense jamais décidée ([DECISIONS](docs/DECISIONS.md)).
