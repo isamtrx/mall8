@@ -16,7 +16,7 @@ Mandat de L : « Fabrique et installe R11 » ([décisions](docs/DECISIONS.md)). 
 | Fluidité | Égale à R10 à 1 ms près (médianes de quatre passages alternés), 20 à 26 images/s sur le poste |
 | Dépôt public | Code et documents ; le jeu installable y reste R7 |
 
-**Prochaine action.** Accord de L sur les [essais R12](local/dossiers/r12-20261230/LISEZMOI.md), faits sur une copie : usure, ombres de contact, écho, fluidité. Aucune fabrication de R12 sans cet accord. Avis de L sur R11 attendu.
+**Prochaine action.** Accord de L pour fabriquer R12, à partir des planches de tout le parcours envoyées le 31 décembre ([essais](local/dossiers/r12-20261230/LISEZMOI.md)). Direction retenue le même jour, sans l'écho. Corrigés sur la copie : rayures, tache, vêtements, sol de la salle de départ, lampadaire flottant, bouts de rue noirs. Aucune fabrication de R12 sans cet accord. Avis de L sur R11 attendu.
 
 ## Lot précédent · R10, acceptée par L le 30 décembre (G7)
 
