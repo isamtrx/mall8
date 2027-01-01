@@ -55,4 +55,4 @@ L'essai de L sur le paquet désigné, selon la [fiche d'essai](VALIDATION.md#fic
 
 ## Retour arrière
 
-Les paquets `Demo-R1` à `Demo-R7`, `Demo-R9` à `Demo-R11` et `Lot1-Development*` restent sous `local\mall8\Windows`. Le bouton désigne explicitement sa version.
+Les paquets `Demo-R1` à `Demo-R7`, `Demo-R9` à `Demo-R12` et `Lot1-Development*` restent sous `local\mall8\Windows`. Le bouton désigne explicitement sa version.

@@ -2,7 +2,23 @@
 
 Dernière mise à jour : 1er janvier 2027. Périmètre : [SCOPE.md](SCOPE.md). Preuves : [VALIDATION.md](VALIDATION.md).
 
-## Lot actif · R11, installée le 31 décembre, en attente de l'avis de L (G7)
+## Lot actif · R12, installée le 1er janvier 2027, en attente de l'avis de L (G7)
+
+Mandat de L : « Oui, sans l'écho », « Fabrique R12 », « Installe R12 » ([décisions](docs/DECISIONS.md)). Responsable : session Claude du 31 décembre. Aucun fork.
+
+| Élément | État |
+| --- | --- |
+| Contenu | Usure des sols et des murs, ombres posées, vêtements remodelés, lampadaire reposé, rue prolongée, brume et reflet allégés. Même parcours, mêmes anomalies, même code |
+| Preuve à l'image | [Avant et après](local/dossiers/r12-20261230/R12-0-avant-apres.jpg), tout le parcours dans le même dossier |
+| Recette | 23 étapes réussies au dernier passage, dont sept reprises expliquées : [recette R12](local/dossiers/r12-20261230/fabrication/recette-r12.md) |
+| Version active | `Demo-R12` sur le poste de L ; partie et réglages copiés depuis R11, originaux gardés |
+| Reste visible | Défauts annoncés à L avant la fabrication : [essais](local/dossiers/r12-20261230/LISEZMOI.md) |
+| Fluidité | 34 à 42 images/s contre 28 à 37 pour R11, passages alternés avec les réglages de L |
+| Dépôt public | Code et documents ; le jeu installable y reste R7 |
+
+**Prochaine action.** Essai et avis de L sur R12. Aucune autre version sans demande de L.
+
+## Lot précédent · R11, installée le 31 décembre, sans avis de L
 
 Mandat de L : « Fabrique et installe R11 » ([décisions](docs/DECISIONS.md)). Responsable : session Claude du 30 décembre. Aucun fork.
 
@@ -15,10 +31,6 @@ Mandat de L : « Fabrique et installe R11 » ([décisions](docs/DECISIONS.md)). 
 | Reste visible | Liseré noir à la jonction des deux salles ; noir sur les côtés de la rue ; sol plus clair à la place de la fontaine ; vêtement du mannequin A02 noirci au bord ; comptoir A06 sans ombre au sol |
 | Fluidité | Égale à R10 à 1 ms près (médianes de quatre passages alternés), 20 à 26 images/s sur le poste |
 | Dépôt public | Code et documents ; le jeu installable y reste R7 |
-
-**R12, candidate.** Fabriquée le 31 décembre (« Fabrique R12 »), recette passée le 1er janvier : 23 étapes réussies au dernier passage, dont sept reprises expliquées dans la [recette R12](local/dossiers/r12-20261230/fabrication/recette-r12.md). 34 à 42 images/s contre 28 à 37 pour R11. Défauts connus : [essais](local/dossiers/r12-20261230/LISEZMOI.md).
-
-**Prochaine action.** Demande de L pour installer R12 (`Installer-R12.sh`, prêt). Avis de L sur R11 attendu, ou directement sur R12.
 
 ## Lot précédent · R10, acceptée par L le 30 décembre (G7)
 
@@ -95,4 +107,4 @@ Spécification, plan et tâches tirés du cahier, extension `asef`, contrôle `o
 
 ## Décisions attendues de L
 
-Accepter ou non R11 après essai ; publier ou non un paquet plus récent que R7. R7 publiée le 24 décembre sur décision de L ; dépense jamais décidée ([DECISIONS](docs/DECISIONS.md)).
+Accepter ou non R12 après essai ; publier ou non un paquet plus récent que R7. R7 publiée le 24 décembre sur décision de L ; dépense jamais décidée ([DECISIONS](docs/DECISIONS.md)).
