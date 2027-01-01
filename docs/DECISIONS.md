@@ -44,6 +44,7 @@
 | 30 déc. | « Fabrique et installe R11 » | R11 remplace R10 derrière le bouton du poste après une recette sans échec restant, puis sources et documents sont poussés. Ne vaut ni G7, ni publication du paquet R11 | [recette](../local/dossiers/r11-20261230/fabrication/recette-r11.md) |
 | 30 déc. | « Oui, prépare-les », en réponse à une question sur des images d'essai de quatre points, sur une copie et avec le coût de chacun, avant toute R12 | Essais préparés après R11 : usure, ombres de contact, écho, fluidité. Ne vaut pas accord de fabriquer R12 | Session Claude du 30 décembre |
 | 31 déc. | « Oui, sans l'écho », en réponse à « Est-ce que cette direction te va pour R12, écho compris ? » | Direction de R12 retenue (G2) : usure, ombres de contact, brume et reflets allégés. Écho écarté. Annoncé avant toute fabrication : rayures, tache, vêtement et salle de départ corrigés sur la copie, puis tout le parcours en images. Ne vaut ni fabrication, ni G7, ni publication | [essais](../local/dossiers/r12-20261230/LISEZMOI.md) |
+| 31 déc. | « Fabrique R12 », en réponse à « Est-ce que je fabrique R12 telle que tu la vois sur ces images ? », planches de tout le parcours et liste des défauts restants jointes | Fabrication et recette de R12 (G2). Couvre aussi le lampadaire reposé et les immeubles ajoutés dans la rue, signalés comme non prévus. Ne vaut ni installation, ni G7, ni publication | [essais](../local/dossiers/r12-20261230/LISEZMOI.md) |
 
 **Jamais décidé à ce jour :** dépense. La publication du jeu a été décidée le 24 décembre, pour R7 seulement.
 

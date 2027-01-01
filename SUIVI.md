@@ -1,6 +1,6 @@
 # Mall8 · suivi et reprise
 
-Dernière mise à jour : 31 décembre 2026. Périmètre : [SCOPE.md](SCOPE.md). Preuves : [VALIDATION.md](VALIDATION.md).
+Dernière mise à jour : 1er janvier 2027. Périmètre : [SCOPE.md](SCOPE.md). Preuves : [VALIDATION.md](VALIDATION.md).
 
 ## Lot actif · R11, installée le 31 décembre, en attente de l'avis de L (G7)
 
@@ -16,7 +16,9 @@ Mandat de L : « Fabrique et installe R11 » ([décisions](docs/DECISIONS.md)). 
 | Fluidité | Égale à R10 à 1 ms près (médianes de quatre passages alternés), 20 à 26 images/s sur le poste |
 | Dépôt public | Code et documents ; le jeu installable y reste R7 |
 
-**Prochaine action.** Accord de L pour fabriquer R12, à partir des planches de tout le parcours envoyées le 31 décembre ([essais](local/dossiers/r12-20261230/LISEZMOI.md)). Direction retenue le même jour, sans l'écho. Corrigés sur la copie : rayures, tache, vêtements, sol de la salle de départ, lampadaire flottant, bouts de rue noirs. Aucune fabrication de R12 sans cet accord. Avis de L sur R11 attendu.
+**R12, candidate.** Fabriquée le 31 décembre (« Fabrique R12 »), recette passée le 1er janvier : 23 étapes réussies au dernier passage, dont sept reprises expliquées dans la [recette R12](local/dossiers/r12-20261230/fabrication/recette-r12.md). 34 à 42 images/s contre 28 à 37 pour R11. Défauts connus : [essais](local/dossiers/r12-20261230/LISEZMOI.md).
+
+**Prochaine action.** Demande de L pour installer R12 (`Installer-R12.sh`, prêt). Avis de L sur R11 attendu, ou directement sur R12.
 
 ## Lot précédent · R10, acceptée par L le 30 décembre (G7)
 

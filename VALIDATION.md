@@ -37,6 +37,7 @@
 | R9 | Recette de R7 rejouée et adaptée au nouveau départ, plus aller-retour obligatoire, obstacles en marche libre, fluidité comparée à R7 | Contre-revue, écoute, essai humain, cible | [recette R9](local/dossiers/r9-20261229/recette-r9.md) |
 | R10 | Recette de R9 rejouée. Comparaison d'images des anomalies adaptée au lissage temporel, avec contre-épreuves. Fluidité comparée à R9 | Contre-revue, écoute, netteté en mouvement à l'œil, essai humain, cible | [recette R10](local/dossiers/r10-lumiere-20261229/fabrication/recette-r10.md) |
 | R11 | Recette de R10 rejouée, sept parties relancées après dépassement de délai. Fluidité comparée à R10 | Contre-revue, écoute, essai humain, cible | [recette R11](local/dossiers/r11-20261230/fabrication/recette-r11.md) |
+| R12, candidate | Recette de R11 rejouée, sept étapes reprises. Fluidité comparée à R11 | Installation, contre-revue, écoute, essai humain, cible | [recette R12](local/dossiers/r12-20261230/fabrication/recette-r12.md) |
 
 ### Contre-revue de R4 (21 décembre)
 
